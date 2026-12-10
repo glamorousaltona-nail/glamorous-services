@@ -11,7 +11,7 @@ Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops)
 | Scroll | Dotted leader runs from the name to its price | This price belongs to this name (the printed menu's leader) | Ends when the row is fully in view | Drawn |
 | Scroll | Gold rule under each type name draws out | A new type of service starts | Ends when the heading is fully in view | Drawn |
 | Scroll / chip tap | Dark pill slides between type chips (clip-path on a dark copy) | Which type you are looking at | 420ms ease-out, retargets mid-flight | Jumps |
-| Text size tap | Pill slides to the new size; page cross-fades; reading row kept in place | The size changed, you did not lose your place | View transition 300ms | Instant swap |
+| Language change | Page cross-fades from the old words to the new; the row you were reading stays in place | The words changed, you did not lose your place | View transition 300ms | Instant swap, place still kept |
 | Search focus | Field ring turns gold, lens grows 10% and turns gold | The box is ready for typing | 240ms | Colour only |
 | Typing | Rows that come back rise in (first 12, 30ms apart); "N services found" rolls in; Clear pops in | The list changed because of what you typed | 300ms / 280ms / 260ms spring | Instant |
 | Add | Button sinks on press; tick draws itself; photo arcs down into "My choices"; bar bumps; count and total roll | It was added, and this is where it went | Press 160ms, tick 340ms, flight 620ms, bump 360ms | Swap only |
@@ -24,6 +24,9 @@ Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops)
 Removed or refused: hover lift on rows (rows are not clickable), image zoom, looping or
 ambient motion, staggered entrances on every section, number tickers.
 
+Merged with main's language picker (it replaced the text-size control, so the text-size pill
+was dropped and the cross-fade moved to the language switch).
+
 Checked: rest states (every fully visible row has opacity 1 and a full leader at three scroll
 positions), chip pill strip, flight frames, dialog Esc and remove, bar exit, reduced motion,
-390 and 1440 wide, no console errors, no horizontal overflow at the largest text size.
+390 and 1440 wide, no console errors, no horizontal overflow, Vietnamese with the type chips wrapping onto two lines.

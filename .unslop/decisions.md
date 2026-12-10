@@ -42,6 +42,6 @@
 ## Motion pass (Dec 2026)
 - Owner: "enhance UI effect and motion and animation". Mode: polish (motion), size S, solo.
 - Added purposeful motion only, inventoried in motion.md: opening entrance, scroll-driven rows,
-  leaders and type rules, sliding pills for type chips and text size, add-to-choices flight,
-  rolling counts and totals, quiet dialog and bar exits, text-size cross-fade that keeps the
-  reading place. All of it is off under reduced motion; nothing loops.
+  leaders and type rules, a sliding pill for the type chips, add-to-choices flight,
+  rolling counts and totals, quiet dialog and bar exits, a language-switch cross-fade that
+  keeps the reading place (merged onto main's language picker). All of it is off under reduced motion; nothing loops.
