@@ -118,7 +118,7 @@ window.CATEGORIES = [
     photo: "img/nails-filing.webp",
     alt: "A nail being shaped with a nail file",
     what: "Quick, simple services for your own nails: a cut, buff and shape, with or without polish. Also gel colour and gel extensions for toenails.",
-    lasts: "A tidy-up keeps nails neat until they grow. Gel on toes usually lasts 3 to 4 weeks.",
+    lasts: "A tidy-up keeps nails neat until they grow. Gel colour on toes usually lasts 2 to 3 weeks.",
     goodFor: "Keeping nails short and neat, or a quick refresh between full treatments.",
     note: "Kids service is for ages 13 and under. Ages 14 and over are charged standard adult prices.",
     services: [
@@ -347,7 +347,7 @@ window.CHOOSER = [
         why: "Soak, scrub, heel care and massage, finished in normal polish. Normal polish usually lasts about a week.",
         also: [{ id: "toe-cbs-polish", why: "Only need a quick tidy and polish?" }],
         extras: ["extra-deluxe", "glove-sock"] },
-      { label: "Gel colour", hint: "Lasts longer than normal polish", best: "gel-spa-pedicure",
+      { label: "Gel colour", hint: "Usually lasts 2 to 3 weeks", best: "gel-spa-pedicure",
         why: "The full spa pedicure (soak, scrub, heel care and massage), finished in gel colour.",
         also: [{ id: "gel-toe-nails", why: "Only want gel colour on your toenails?" },
                { id: "toe-gel-full-set", why: "Would you like longer toenails?" }],

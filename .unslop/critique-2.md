@@ -34,5 +34,4 @@ pair AA or better, lowest 6.39:1 (gold text on card).
 ## Open
 - Pedicure and waxing still have no real photos (gold water image, diagrams).
 - Gallery photos are 174px originals and look soft on retina screens.
-- The menu data says gel lasts 2 to 3 weeks on hands/feet and 3 to 4 weeks on toes: the
-  salon should say which is right.
+- Resolved by the owner: gel colour lasts 2 to 3 weeks everywhere, toes included.
