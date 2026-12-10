@@ -14,6 +14,7 @@
    area:       waxing only: which body area the diagram highlights.
    ===================================================================== */
 
+/* Salons and opening hours: not shown on the page at the moment. */
 window.SALONS = [
   {
     id: "sanctuary-lakes",
@@ -307,22 +308,137 @@ window.CATEGORIES = [
   }
 ];
 
-/* "Help me choose": each choice suggests a few services by their id. */
-window.GOALS = [
-  { id: "tidy", label: "Neat nails, no colour", hint: "A simple, natural look",
-    picks: ["manicure-no-polish", "nail-cbs-no-polish", "pedicure-no-polish"] },
-  { id: "colour", label: "Colour that lasts", hint: "Gel lasts 2 to 3 weeks",
-    picks: ["gel-manicure", "gel-spa-pedicure", "gel-pedi-gel-mani"] },
-  { id: "strong", label: "Stronger natural nails", hint: "For soft or breaking nails",
-    picks: ["biab-manicure", "sns-overlay", "acrylic-overlay"] },
-  { id: "long", label: "Longer nails", hint: "Extensions in any shape",
-    picks: ["gelx-full-set", "acrylic-full-set", "biab-extension"] },
-  { id: "relax", label: "Relaxing foot care", hint: "Soak, scrub and massage",
-    picks: ["spa-pedicure-normal-polish", "gel-spa-pedicure", "extra-deluxe"] },
-  { id: "wax", label: "Hair removal", hint: "Face, arms, legs and more",
-    picks: ["wax-eyebrow", "wax-upper-lip", "wax-half-legs"] }
+/* =====================================================================
+   THE CHOOSER at the top of the page: "What would you like done today?"
+   Each answer can ask one more question (ask + options). Each option shows:
+     best:   the service id that suits best, with "why" in plain words
+     vs:     (packages) the single services it replaces; the saving is worked out
+     also:   other services worth a look, each with a short reason
+     list:   instead of one best match, show all of these (waxing areas, removals)
+     extras: add-ons people often choose with it
+     note:   one extra line of help
+   Service ids are the id: values in CATEGORIES above.
+   ===================================================================== */
+window.CHOOSER = [
+  { id: "hands", label: "My hands", hint: "Manicure", photo: "img/nails-mocha-gel.webp",
+    ask: "How would you like your nails finished?",
+    options: [
+      { label: "Clean and natural", hint: "No polish", best: "manicure-no-polish",
+        why: "Shaping, cuticle care and a relaxing hand massage, with no polish. A clean, natural look.",
+        also: [{ id: "nail-cbs-no-polish", why: "Only need a quick cut and shape?" }],
+        extras: ["glove-sock", "extra-deluxe"] },
+      { label: "Normal polish", hint: "Usually lasts about a week", best: "manicure-normal-polish",
+        why: "Shaping, cuticle care and a hand massage, finished in your choice of classic polish. Normal polish usually lasts about a week.",
+        also: [{ id: "nail-cbs-polish", why: "Only need a quick tidy and polish?" }],
+        extras: ["glove-sock", "extra-deluxe", "french-tips"] },
+      { label: "Gel colour", hint: "Usually lasts 2 to 3 weeks", best: "gel-manicure",
+        why: "Colour that stays glossy without chipping, with shaping, cuticle care and a relaxing hand massage.",
+        also: [{ id: "biab-manicure", why: "Nails soft or breaking? BIAB adds strength under the colour." }],
+        extras: ["french-tips", "chrome", "cat-eye", "nail-art"] }
+    ] },
+  { id: "feet", label: "My feet", hint: "Pedicure", photo: "img/gold-water.webp",
+    ask: "How would you like your toenails finished?",
+    options: [
+      { label: "Clean and natural", hint: "No polish", best: "pedicure-no-polish",
+        why: "A relaxing soak, nail and cuticle care, scrub, heel care and massage, with no polish.",
+        also: [{ id: "toe-cbs-no-polish", why: "Only need your toenails cut and shaped?" }],
+        extras: ["extra-deluxe", "glove-sock"] },
+      { label: "Normal polish", hint: "Usually lasts about a week", best: "spa-pedicure-normal-polish",
+        why: "Soak, scrub, heel care and massage, finished in normal polish. Normal polish usually lasts about a week.",
+        also: [{ id: "toe-cbs-polish", why: "Only need a quick tidy and polish?" }],
+        extras: ["extra-deluxe", "glove-sock"] },
+      { label: "Gel colour", hint: "Lasts longer than normal polish", best: "gel-spa-pedicure",
+        why: "The full spa pedicure (soak, scrub, heel care and massage), finished in gel colour.",
+        also: [{ id: "gel-toe-nails", why: "Only want gel colour on your toenails?" },
+               { id: "toe-gel-full-set", why: "Would you like longer toenails?" }],
+        extras: ["extra-deluxe", "glove-sock"] }
+    ] },
+  { id: "both", label: "Hands and feet", hint: "Package price", photo: "img/nails-nude-sparkle.webp",
+    ask: "How would you like them finished?",
+    options: [
+      { label: "Clean and natural", hint: "No polish", best: "pedi-mani-no-polish",
+        vs: ["manicure-no-polish", "pedicure-no-polish"],
+        why: "A manicure and a pedicure together, with no polish.",
+        extras: ["extra-deluxe", "glove-sock"] },
+      { label: "Normal polish", hint: "Usually lasts about a week", best: "pedi-mani-normal-polish",
+        vs: ["manicure-normal-polish", "spa-pedicure-normal-polish"],
+        why: "A manicure and a spa pedicure together, finished in normal polish.",
+        extras: ["extra-deluxe", "glove-sock"] },
+      { label: "Gel colour", hint: "Usually lasts 2 to 3 weeks", best: "gel-pedi-gel-mani",
+        vs: ["gel-manicure", "gel-spa-pedicure"],
+        why: "A gel manicure and a gel spa pedicure together.",
+        extras: ["extra-deluxe", "glove-sock", "french-tips"] }
+    ] },
+  { id: "stronger", label: "Stronger nails", hint: "My own nails break or split", photo: "img/nails-natural-builder.webp",
+    ask: "What matters most to you?",
+    options: [
+      { label: "A natural look and feel", hint: "BIAB builder gel", best: "biab-manicure",
+        why: "It keeps the look of your own nails while making them stronger, so they can grow without breaking.",
+        also: [{ id: "sns-overlay", why: "Rather not use a UV lamp? SNS is hard-wearing too." }],
+        extras: ["biab-removal-redone", "french-tips", "chrome", "nail-art"] },
+      { label: "Hard-wearing, no UV lamp", hint: "SNS dip powder", best: "sns-overlay",
+        why: "Hard-wearing colour that feels light, and no UV lamp is used. It stands up well to housework and busy hands.",
+        also: [{ id: "sns-removal-new", why: "Wearing SNS now? Removal and a fresh set together." }],
+        extras: ["french-tips", "nail-art"] },
+      { label: "As strong as possible", hint: "Acrylic overlay", best: "acrylic-overlay",
+        why: "The strongest option: a smooth acrylic layer over your own nails, with no added length.",
+        also: [{ id: "biab-manicure", why: "Would you like something lighter and more natural?" }],
+        extras: ["acrylic-removal-redone", "french-tips", "nail-art"] },
+      { label: "A refill of my set", hint: "I already have BIAB or acrylic",
+        list: ["biab-refill", "acrylic-refill", "acrylic-ombre-refill"],
+        note: "Choose the refill that matches the set you have now." }
+    ] },
+  { id: "longer", label: "Longer nails", hint: "Extensions, any shape", photo: "img/nails-long-almond.webp",
+    ask: "How would you like them to feel?",
+    options: [
+      { label: "Light and natural", hint: "Soft gel / Gel-X", best: "gelx-full-set",
+        why: "Instant length that feels lighter and more flexible than acrylic.",
+        also: [{ id: "biab-extension", why: "Want extra strength as well? BIAB extensions." }],
+        extras: ["extra-long", "french-tips", "chrome", "cat-eye", "nail-art", "gelx-removal-redone"] },
+      { label: "As strong as possible", hint: "Acrylic, any shape", best: "acrylic-full-set",
+        why: "The strongest option for long nails, and you can choose any shape.",
+        also: [{ id: "acrylic-ombre-full", why: "Love the soft pink-to-white look? Ombre full set." }],
+        extras: ["extra-long", "french-tips", "chrome", "3d-flower", "nail-art", "acrylic-removal-redone"] },
+      { label: "Hard-wearing, no UV lamp", hint: "SNS extensions", best: "sns-extensions",
+        why: "Added length that is hard-wearing and light, with no UV lamp needed.",
+        also: [{ id: "biab-extension", why: "Prefer gel? BIAB extensions add length and strength." }],
+        extras: ["extra-long", "french-tips", "nail-art"] },
+      { label: "A refill of my set", hint: "I already have acrylic or BIAB",
+        list: ["acrylic-refill", "acrylic-ombre-refill", "biab-refill"],
+        note: "Choose the refill that matches the set you have now." }
+    ] },
+  { id: "extras", label: "Nail art and extras", hint: "French tips, chrome, designs", photo: "img/nails-art-flowers.webp",
+    list: ["french-tips", "chrome", "coloured-chrome", "cat-eye", "ombre", "3d-flower", "nail-art", "extra-long", "nail-repair"],
+    note: "These are added to a nail service, so choose your main service as well." },
+  { id: "removal", label: "Take off or fix", hint: "Removal, a broken nail", photo: "img/nails-filing.webp",
+    ask: "What do you have on your nails now?",
+    options: [
+      { label: "Gel polish", hint: "Also called shellac", list: ["shellac-removal"] },
+      { label: "BIAB", hint: "Builder gel", list: ["biab-removal", "biab-removal-redone"],
+        note: "Getting a new set straight after? Removal & Redone is added to the price of the new set." },
+      { label: "SNS", hint: "Dip powder", list: ["sns-removal", "sns-removal-new"] },
+      { label: "Soft gel / Gel-X", hint: "Soft gel tips", list: ["gelx-removal", "gelx-removal-redone"],
+        note: "Getting a new set straight after? Removal & Redone is added to the price of the new set." },
+      { label: "Acrylic", hint: "Hard extensions or overlay", list: ["acrylic-removal", "acrylic-removal-redone"],
+        note: "Getting a new set straight after? Removal & Redone is added to the price of the new set." },
+      { label: "A broken nail", hint: "Chipped or snapped", list: ["nail-repair"] }
+    ] },
+  { id: "waxing", label: "Waxing", hint: "Face, body and legs", area: "brows",
+    ask: "Which area would you like waxed?",
+    options: [
+      { label: "Face", hint: "Brows, lip, chin, cheeks", list: ["wax-eyebrow", "wax-upper-lip", "wax-chin", "wax-cheek-side", "wax-full-face"],
+        note: "Doing several areas? Full Face covers eyebrows, upper lip, chin, cheeks and sides." },
+      { label: "Arms and underarms", hint: "Half or full arms", list: ["wax-under-arms", "wax-half-arms", "wax-full-arms"] },
+      { label: "Legs", hint: "Half, 3/4 or full legs", list: ["wax-half-legs", "wax-34-legs", "wax-full-legs"] },
+      { label: "Stomach and back", hint: "Body", list: ["wax-stomach", "wax-back"] },
+      { label: "Bikini area", hint: "Bikini line to Brazilian", list: ["wax-bikini", "wax-g-string", "wax-brazilian", "wax-xxx"] }
+    ] },
+  { id: "kids", label: "For a child", hint: "Ages 13 and under", photo: "img/hand-scrub.webp",
+    list: ["kids-cbs"],
+    note: "Kids service is for ages 13 and under. Ages 14 and over are charged standard adult prices." }
 ];
 
+/* Not shown on the page at the moment (kept here in case you want them back). */
 /* Google reviews already published on the salon's own website. */
 window.REVIEWS = [
   { name: "Ben P.", service: "Spa pedicure",

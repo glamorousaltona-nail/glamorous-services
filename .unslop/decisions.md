@@ -18,3 +18,13 @@
   calling became secondary actions.
 - Added store mode (?store) that resets after 3 minutes idle for the next customer.
 - Critique total 37/48 after three fix loops. See critique-1.md and build-notes.md.
+
+## Redesign v2 (Dec 2026): straight-to-the-point chooser
+- Mode: redesign. Size M, run solo (no subagents requested).
+- Owner: "just a browsing service page, no hero, no booking, go straight to the point, help
+  them choose which suits them; it does not need to follow the template".
+- Removed: hero, search, open-now card, Book/Call everywhere, salons and hours band, reviews,
+  "what the prices mean" section (now a one-line legend), big footer, phone action bar,
+  service dialog (cards now carry everything).
+- Kept: brand tokens, logo, Onest, text size, all data, waxing diagrams, My choices, ?store.
+- New: a two-question chooser (CHOOSER in services.js, editable) and the menu as a price list.

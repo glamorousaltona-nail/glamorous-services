@@ -1,31 +1,33 @@
-# Brief
+# Brief (v2, redesign)
 
-Scene: a regular from Point Cook, maybe in her seventies, holds her phone at arm's length on the
-couch, wants to know what "BIAB" is and how much a pedicure costs before ringing the salon.
-Or a younger client on an iPad in the salon waiting area, choosing an add-on.
+Scene: a client in the salon waiting area with the iPad, or at home on her phone. She knows
+roughly what she wants ("something on my nails that lasts", "my feet done") but not what it is
+called here or what it costs.
 
-Job: find a service, understand what it is in plain words, see a photo and the price, then
-book online or call the nearest salon. Nothing else.
+Job: answer one or two plain questions and see the service that suits her, why it suits her,
+the price, and the add-ons people choose with it. Or skip the questions and read the full price
+list. Add choices to show the team. Nothing else: no hero, no booking, no calling, no salons,
+hours or reviews.
 
-Voice: warm, plain, unhurried. Like the receptionist explaining it at the counter.
-Words I can picture: "counter-side", "large print", "calm".
+Voice: warm, plain, unhurried; the receptionist asking "what are you after today?".
+Words I can picture: "counter-side", "consultation", "printed price list".
 
-Reference: a printed salon price card (their own menu) made touchable, with a pharmacy-label
-level of clarity.
+Reference: the receptionist's two questions at the counter, then the salon's printed price card.
 
-Content inventory (all real): 9 categories, 62 menu lines from the printed menu; descriptions
-from the website feed; 3 salons (address, phone, Zenoti booking link); opening hours; Google
-reviews shown on their site; their photos (9 nail photos, salon interior, storefront, hand).
+Content inventory: 9 categories, 62 services, all prices and descriptions in services.js
+(unchanged). Category "what is it / good for / how long it lasts" (already written, marked as
+general guidance). Photos in img/. New: the chooser tree (CHOOSER in services.js), written only
+from facts already in the menu data. Package savings are computed from menu prices.
 
-IA: header (logo, text size, call, book) / hero with search / "help me choose" / all services by
-category (sticky category bar) / price words explained / salons + hours / reviews / footer.
-Phone: a fixed bottom bar with Call and Book.
+IA: slim header (logo, text size) / chooser: question, answer tiles, follow-up question,
+suggestion (best match, also worth a look, good to add on) / every service and price (sticky
+category jump, one list per category) / one line of small print. "My choices" bar when used.
 
-States: search with no results (offer to call), dialog open, open-now / closed / opens-at,
-text size 3 steps, images loading (fixed aspect boxes), no-JS fallback (phone numbers).
+States: nothing chosen yet; first answer chosen (follow-up shown, answer summarised with
+Change); suggestion shown; list-type answers (waxing areas, removals) with no single best;
+choices bar empty/filled; choices dialog empty/filled; text size 3 steps; store-mode reset;
+no-JS message.
 
-Success: an older first-time visitor can find the price and meaning of "SNS overlay" in under
-30 seconds and book or call in one more tap. Text 18px+ base, targets 48px+, AA contrast.
-
-Assumptions: same hours at all three salons (the site lists one set). "Usually lasts" guidance
-is general industry guidance and marked as approximate.
+Success: from the first screen, a first-time visitor reaches a priced suggestion in two taps,
+and can find "SNS Overlay" and its price in the full list in under 30 seconds.
+Text 18px+ base, targets 44px+, AA contrast, no horizontal overflow at any size.

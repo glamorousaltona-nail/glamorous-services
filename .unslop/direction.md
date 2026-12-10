@@ -1,21 +1,27 @@
-# Direction
+# Direction (v2)
 
-Seeds rolled (roll.mjs, 3): Industrial/Memphis, Maximalist/Document, Bauhaus/Industrial.
-Kept: search-first hero (A), "a visible grid that organises real content" (A), choice-of-path
-CTA (B, becomes "Help me choose"). Discarded: dark themes, script and banknote type, saturated
-red/yellow: they fight the salon's warm gold brand and an older audience.
+Template no longer binds (owner's note). Brand still wins: gold, cream, brown, logo, Onest.
 
-1. Counter card (chosen). The printed menu made touchable: cream paper ground, gold hairlines,
-   big brown type, photo-led service cards in even grids, one dark mocha band. Search first.
-2. Gallery wall. Photo-first masonry of nails, prices revealed on tap. Rejected: hides prices
-   behind taps and uneven grids confuse older readers.
-3. Concierge chat. A question-by-question picker only. Rejected: too slow for regulars who
-   know what they want; kept as the optional "Help me choose" panel instead.
+1. Counter consultation (chosen). The page opens on the question itself, with nine photo answer
+   tiles. A tap folds the answer into a "You chose" trail and asks one follow-up in big text
+   buttons. The suggestion is one large card (best match, why it suits you, what it is, how long
+   it lasts, price, Add) with smaller "also worth a look" cards and an add-on list. Below, the
+   full menu as a printed price list: one row per service, dotted leaders to the price, category
+   notes in a side column. Layout families: question tiles, stepped trail, feature card,
+   two-column price list.
+2. Comparison table. Nail systems side by side (feel, strength, lamp, lasts, price). Rejected as
+   the frame: wide tables fail on phones and only cover half the menu; its facts live on in the
+   suggestion card instead.
+3. Filter wall. Every service visible with filters for area, finish and length. Rejected: too
+   many controls at once for an older first-time visitor; the owner asked for straight to the
+   point.
 
 Contract
-- Prices always visible on the card, never behind a tap. Large tabular numbers.
-- Every jargon word (BIAB, SNS, Gel-X, overlay, refill, ombre, chrome, cat eye) explained.
-- Base text 18px, three text sizes, targets 48px+, every icon has a word next to it.
-- Gold for lines, dots and selected state only; actions are deep brown with white text.
-- Will not: hide content in hover, carousels that move by themselves, tiny grey text,
-  icon-only buttons, invented reviews, durations or prices.
+- The first screen asks "What would you like done today?". No hero photo, no marketing line.
+- No booking, calling, salons, hours or reviews anywhere on the page.
+- Every suggestion shows the price and a plain reason; nothing invented (savings computed).
+- Prices always visible, tabular numbers. Every jargon word explained where it is suggested.
+- 18px base, three text sizes, targets 44px+, every icon has a word next to it.
+- Gold for lines, dots, leaders and selected state; actions deep brown.
+- Will not: hero, carousels, hover-only content, tiny grey text, icon-only buttons, invented
+  reviews, durations or prices, a template pill-with-arrow-chip on every button.
