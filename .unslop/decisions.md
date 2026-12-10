@@ -28,3 +28,13 @@
   service dialog (cards now carry everything).
 - Kept: brand tokens, logo, Onest, text size, all data, waxing diagrams, My choices, ?store.
 - New: a two-question chooser (CHOOSER in services.js, editable) and the menu as a price list.
+
+## v3 (Dec 2026): price list first, with a search box
+- Owner: remove "What would you like done today?"; show the services and prices heading first,
+  then a search bar for services; the My choices box sat in the top corner.
+- Removed the chooser (CHOOSER stays in services.js, unused). The page opens on
+  "Services and prices", the legend, then a search box that filters services by name,
+  description and type, hides empty types and their jump chips, and hides the type notes while
+  searching so results come straight up.
+- Fixed: the My choices dialog lost the browser's centring to the global margin reset
+  (`* { margin: 0 }`); it now has `margin: auto`.

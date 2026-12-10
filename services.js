@@ -309,7 +309,8 @@ window.CATEGORIES = [
 ];
 
 /* =====================================================================
-   THE CHOOSER at the top of the page: "What would you like done today?"
+   THE CHOOSER: not shown on the page at the moment (the owner asked for a
+   plain price list with a search box). Kept so it can come back.
    Each answer can ask one more question (ask + options). Each option shows:
      best:   the service id that suits best, with "why" in plain words
      vs:     (packages) the single services it replaces; the saving is worked out
