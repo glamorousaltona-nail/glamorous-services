@@ -1,0 +1,29 @@
+# Motion (Dec 2026)
+
+Owner asked for more effect, motion and animation. Stance: calm, warm, purposeful. Every
+movement says something; nothing loops; with reduced motion the page is complete and still.
+Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops), 160/240/420ms.
+
+| Trigger | What moves | What it tells you | Spec | Reduced motion |
+|---|---|---|---|---|
+| Page opens | Heading, price key, search rise 14px, 80ms apart; type bar fades in | Where to start reading | 640ms ease-out, once | Static |
+| Scroll | Rows settle up 20px from 20% opacity as they enter (CSS scroll-driven, own row timeline) | The list continues | Ends by 80% entry, so a row at rest is never faded | Static |
+| Scroll | Dotted leader runs from the name to its price | This price belongs to this name (the printed menu's leader) | Ends when the row is fully in view | Drawn |
+| Scroll | Gold rule under each type name draws out | A new type of service starts | Ends when the heading is fully in view | Drawn |
+| Scroll / chip tap | Dark pill slides between type chips (clip-path on a dark copy) | Which type you are looking at | 420ms ease-out, retargets mid-flight | Jumps |
+| Text size tap | Pill slides to the new size; page cross-fades; reading row kept in place | The size changed, you did not lose your place | View transition 300ms | Instant swap |
+| Search focus | Field ring turns gold, lens grows 10% and turns gold | The box is ready for typing | 240ms | Colour only |
+| Typing | Rows that come back rise in (first 12, 30ms apart); "N services found" rolls in; Clear pops in | The list changed because of what you typed | 300ms / 280ms / 260ms spring | Instant |
+| Add | Button sinks on press; tick draws itself; photo arcs down into "My choices"; bar bumps; count and total roll | It was added, and this is where it went | Press 160ms, tick 340ms, flight 620ms, bump 360ms | Swap only |
+| Last item removed | Bar sinks away | Nothing chosen now | 200ms ease-in | Hidden at once |
+| See my choices | Dialog rises with a slight scale; backdrop fades | A layer opened over the list | 320ms ease-out | Instant |
+| Remove in dialog | Item slides 16px left and fades, then the total rolls | That item left the list | 180ms ease-in | Instant |
+| Close / Esc | Dialog and backdrop fade quicker than they opened | Back to the list | 200ms ease-in | Instant |
+| Hover (mouse only) | Plus icon turns 90 degrees | This button adds | 240ms spring | Static |
+
+Removed or refused: hover lift on rows (rows are not clickable), image zoom, looping or
+ambient motion, staggered entrances on every section, number tickers.
+
+Checked: rest states (every fully visible row has opacity 1 and a full leader at three scroll
+positions), chip pill strip, flight frames, dialog Esc and remove, bar exit, reduced motion,
+390 and 1440 wide, no console errors, no horizontal overflow at the largest text size.

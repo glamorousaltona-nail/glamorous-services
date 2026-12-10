@@ -38,3 +38,10 @@
   searching so results come straight up.
 - Fixed: the My choices dialog lost the browser's centring to the global margin reset
   (`* { margin: 0 }`); it now has `margin: auto`.
+
+## Motion pass (Dec 2026)
+- Owner: "enhance UI effect and motion and animation". Mode: polish (motion), size S, solo.
+- Added purposeful motion only, inventoried in motion.md: opening entrance, scroll-driven rows,
+  leaders and type rules, sliding pills for type chips and text size, add-to-choices flight,
+  rolling counts and totals, quiet dialog and bar exits, text-size cross-fade that keeps the
+  reading place. All of it is off under reduced motion; nothing loops.
