@@ -66,3 +66,17 @@
   photo or waxing diagram, type, name, price with its note, time, "What you get" ticks, and
   "Add to my choices". Add on the card still adds without opening it.
 - Critique: critique-1-v4.md, 37/48 after two fix loops.
+
+## v4.1 (Dec 2026): one card per service, versions picked in the sheet
+- Owner: "manicure services are all the same with different colour type, no / normal / shellac:
+  combine those 3; same for pedicure and with deluxe treatment"; then "combine packages and other
+  services with the same thing"; extras (Deluxe, Glove / Sock) go inside the cards.
+- Combined (64 cards to 46): Manicure, Spa Pedicure, Pedicure & Manicure (No polish / Normal polish /
+  Gel colour (shellac)); Nail and Toe Nail Cut, Buff & Shape (Gel Toe Nails is the toe gel version);
+  Full Set Acrylic and Acrylic Refill (Gel colour / Ombre); Chrome (Classic / Coloured); BIAB, SNS,
+  Soft Gel / Gel-X and Acrylic removals (Removal only / Before a new set, or with a new SNS set).
+- Each version keeps its old id, name, price and time, so "My choices" still names it exactly
+  ("Gel Manicure") for the team. The card shows the versions as small price tags (dark when chosen)
+  and a Choose button; the sheet asks "Choose one" (radio cards with time and price), then
+  "Add an extra treatment" (tick boxes) and adds or updates in one press, then closes.
+- Search finds a card by its versions and extras too ("deluxe" finds Manicure, Spa Pedicure, Package).

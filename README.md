@@ -25,7 +25,15 @@ Access so customers stay on this page.
 Everything is in `services.js`. Find the service, change the number after `price:`, or the
 bullet points after `gets:` (what the customer gets, one short line each, for example
 `gets: ["Nail shaping", "Cuticle care", "Gel colour of your choice"]`), save, and push to GitHub.
-Each type of service has two to four bullet points of its own after `points:`. To change a photo, put the new picture in
+Each type of service has two to four bullet points of its own after `points:`.
+
+Services that come in versions (Manicure, Spa Pedicure, Pedicure & Manicure, the nail and toe
+tidy-ups, acrylic full set and refill, chrome, and the removals) are one entry with `options:`,
+one line per version, each with its own `label:` (for example "No polish"), `price:` and `time:`.
+The customer taps the service and picks one. The `name:` of each version is what shows in
+"My choices" for the team. Extra Deluxe and Glove / Sock are listed after `extras:` in Manicure,
+Spa Pedicure and Pedicure & Manicure, and offered as tick boxes there; they have `extra: true`,
+so they do not show in the list on their own. To change a photo, put the new picture in
 `img/` and change the file name after `photo:`.
 
 ## Translations
@@ -37,6 +45,7 @@ Each language has its own file in `lang/` (`vi.js`, `zh.js`, `hi.js`, `ja.js`, `
 - Bullet points (`gets:` and `points:`) are translated in `bul:` in each `lang/` file, by their
   exact English words, the same way as times. A new or changed bullet shows in English until
   you add it there. Bullets shared by several services (such as "Cuticle care") are written once.
+  The version labels (`label:` in `options:`) are translated there too.
 - Appointment times are translated by their exact English wording, in `time:` at the top of
   each `lang/` file. A new or changed time shows in English until you add it there.
 - The search finds words in the chosen language and in English, so "gel" works everywhere.
