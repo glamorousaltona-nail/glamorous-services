@@ -45,3 +45,24 @@
   leaders and type rules, a sliding pill for the type chips, add-to-choices flight,
   rolling counts and totals, quiet dialog and bar exits, a language-switch cross-fade that
   keeps the reading place (merged onto main's language picker). All of it is off under reduced motion; nothing loops.
+
+## v4 (Dec 2026): phone and iPad pass, bullets, tap for details
+- Owner: "optimise for phone and iPad, everything is quite big; make long text bullet points and
+  only show what the customer gets, for services and categories; allow clicking a service for a
+  detailed look". Mode: redesign within the existing direction (evolve), size M, run solo.
+- Baseline: critique-0-v4.md. Phone page 20,700px tall, category paragraphs a full screen deep.
+- Content: every service `desc` sentence became `gets` bullets (what you get, nothing added that
+  was not in the old text). Category What / Good for / How long / note paragraphs became 2 to 4
+  `points` bullets. All 120 bullet phrases translated into the 7 languages in `bul:`, keyed by the
+  English words (like `time:`). Old paragraphs are in git history.
+- Scale: 16px base (17px from 1200px), smaller header, legend on one line, search label visually
+  hidden (the placeholder fits now), 2.5rem chips and Add.
+- Layout: phone one column; 700px+ (iPad portrait) services two per row; 1100px+ (iPad landscape,
+  desktop) a narrow sticky type column beside two columns of services. Type chips are one
+  sideways-scrolling line everywhere (the "Go to" select is gone); the current chip scrolls into view.
+- Card: name, leader, price; bullets across the card, each bullet kept whole; time with Add beside
+  it, or Add beside the bullets when there is no time.
+- New: the whole card opens a service sheet (bottom sheet on phones, centred on iPad and desktop):
+  photo or waxing diagram, type, name, price with its note, time, "What you get" ticks, and
+  "Add to my choices". Add on the card still adds without opening it.
+- Critique: critique-1-v4.md, 37/48 after two fix loops.

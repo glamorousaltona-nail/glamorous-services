@@ -14,6 +14,11 @@
    area:       waxing only: which body area the diagram highlights.
    time:       optional: how long it takes, shown with a clock, for example
                time: "About 45 min, 55 min with shellac"
+   gets:       what the customer gets, one short bullet point each, for example
+               gets: ["Nail shaping", "Cuticle care", "Gel colour of your choice"]
+               The list shows the first two lines; tapping the service shows them all.
+   points:     (each type of service) two to four short bullet points under its name.
+   Bullets are translated in lang/*.js under bul:, by their exact English words.
    ===================================================================== */
 
 /* Salons and opening hours: not shown on the page at the moment. */
@@ -69,29 +74,26 @@ window.CATEGORIES = [
     short: "Manicures and pedicures",
     photo: "img/hand-scrub.webp",
     alt: "A hand with natural pink nails during a sugar scrub",
-    what: "A manicure is care for your hands and fingernails. A pedicure is the same for your feet and toenails. Both include cuticle care and a massage, and you can finish with no polish, normal polish or gel colour.",
-    lasts: "Normal polish usually lasts a few days. Gel colour usually lasts 2 to 3 weeks without chipping.",
-    note: "Normal polish takes 15 to 20 minutes to dry before you go. Add-on treatments can add some time.",
-    goodFor: "Neat, cared-for hands and feet, and a relaxing break for yourself.",
+    points: ["Cuticle care and a massage in every manicure and pedicure", "Normal polish lasts a few days", "Gel colour lasts 2 to 3 weeks", "Normal polish needs 15 to 20 min to dry"],
     services: [
       { id: "gel-manicure", name: "Gel Manicure", price: 40, priceType: "fixed", time: "About 35 to 50 min", photo: "img/nails-mocha-gel.webp",
-        desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage, finished in your choice of gel colour." },
+        gets: ["Nail shaping", "Cuticle care", "Hand massage", "Gel colour of your choice"] },
       { id: "gel-spa-pedicure", name: "Gel Spa Pedicure", price: 60, priceType: "fixed", time: "About 50 to 60 min", photo: "img/gold-water.webp",
-        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in your choice of gel colour." },
+        gets: ["Cuticle care", "Foot scrub", "Foot massage", "Warm towel wrap", "Gel colour of your choice"] },
       { id: "manicure-no-polish", name: "Manicure – No Polish", price: 25, priceType: "fixed", time: "About 15 to 20 min", photo: "img/nails-care-tools.webp",
-        desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage. A clean, natural look with no polish." },
+        gets: ["Nail shaping", "Cuticle care", "Hand massage", "No polish"] },
       { id: "manicure-normal-polish", name: "Manicure + Normal Polish", price: 28, priceType: "fixed", time: "About 25 to 35 min, plus 15 to 20 min to dry", photo: "img/hand-scrub.webp",
-        desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage, finished in your choice of classic polish." },
+        gets: ["Nail shaping", "Cuticle care", "Hand massage", "Normal polish of your choice"] },
       { id: "pedicure-no-polish", name: "Pedicure – No Polish", price: 40, priceType: "fixed", time: "About 30 min", photo: "img/gold-water.webp",
-        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap. No polish." },
+        gets: ["Cuticle care", "Foot scrub", "Foot massage", "Warm towel wrap", "No polish"] },
       { id: "spa-pedicure-normal-polish", name: "Spa Pedicure + Normal Polish", price: 45, priceType: "fixed", time: "About 40 to 45 min, plus 15 to 20 min to dry", photo: "img/gold-water.webp",
-        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in your choice of normal polish." },
+        gets: ["Cuticle care", "Foot scrub", "Foot massage", "Warm towel wrap", "Normal polish of your choice"] },
       { id: "extra-deluxe", name: "Extra Deluxe Treatment", price: 20, priceType: "fixed", photo: "img/hand-scrub.webp",
-        desc: "An indulgent upgrade with an organic detox soak, sugar scrub and collagen mask. Add it to any manicure or pedicure." },
+        gets: ["Organic detox soak", "Sugar scrub", "Collagen mask", "Add to any manicure or pedicure"] },
       { id: "glove-sock", name: "Extra Glove / Sock Treatment", price: 14, priceType: "fixed", photo: "img/nails-care-tools.webp",
-        desc: "Extra care for dry skin: your hands or feet rest in treatment gloves or socks to soften and moisturise. Add it to any manicure or pedicure." },
+        gets: ["Treatment gloves or socks", "Softens and moisturises dry skin", "Add to any manicure or pedicure"] },
       { id: "shellac-removal", name: "Shellac Removal Only", price: 15, priceType: "fixed", photo: "img/nails-filing.webp",
-        desc: "Gentle removal of your existing shellac (gel polish), with no new colour applied." }
+        gets: ["Shellac (gel polish) gently removed", "No new colour"] }
     ]
   },
   {
@@ -101,17 +103,14 @@ window.CATEGORIES = [
     short: "Hands and feet together",
     photo: "img/nails-nude-sparkle.webp",
     alt: "Two hands resting on satin with soft nude nails",
-    what: "A package is a manicure and a pedicure booked together, at a lower price than booking them one by one.",
-    lasts: "Normal polish usually lasts a few days. Gel colour usually lasts 2 to 3 weeks.",
-    note: "Normal polish takes 15 to 20 minutes to dry before you go.",
-    goodFor: "A full pamper, a special occasion, or before a holiday.",
+    points: ["A manicure and a pedicure together", "Costs less than booking them one by one", "Normal polish needs 15 to 20 min to dry"],
     services: [
       { id: "gel-pedi-gel-mani", name: "Gel Pedicure & Gel Manicure", price: 99, priceType: "fixed", time: "About 1 hr to 1 hr 20 min", photo: "img/nails-nude-sparkle.webp",
-        desc: "The perfect pairing for beautifully polished hands and feet, finished in your choice of gel colour." },
+        gets: ["Gel manicure", "Gel spa pedicure", "Gel colour of your choice"] },
       { id: "pedi-mani-no-polish", name: "Pedicure & Manicure – No Polish", price: 60, priceType: "fixed", time: "About 1 hr to 1 hr 20 min", photo: "img/hand-scrub.webp",
-        desc: "Complete hand and foot care with a natural look and no polish." },
+        gets: ["Manicure", "Pedicure", "No polish"] },
       { id: "pedi-mani-normal-polish", name: "Pedicure & Manicure + Normal Polish", price: 65, priceType: "fixed", time: "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry", photo: "img/nails-care-tools.webp",
-        desc: "Complete hand and foot care, finished in your choice of normal polish." }
+        gets: ["Manicure", "Spa pedicure", "Normal polish of your choice"] }
     ]
   },
   {
@@ -121,25 +120,22 @@ window.CATEGORIES = [
     short: "Quick tidy-ups and toe gel",
     photo: "img/nails-filing.webp",
     alt: "A nail being shaped with a nail file",
-    what: "Quick, simple services for your own nails: a cut, buff and shape, with or without polish. Also gel colour and gel extensions for toenails.",
-    lasts: "A tidy-up keeps nails neat until they grow. Gel colour on toes usually lasts 2 to 3 weeks.",
-    goodFor: "Keeping nails short and neat, or a quick refresh between full treatments.",
-    note: "Normal polish takes 15 to 20 minutes to dry before you go. Kids service is for ages 13 and under. Ages 14 and over are charged standard adult prices.",
+    points: ["Quick tidy-ups for your own nails", "Gel colour and gel extensions for toes", "Kids price is for ages 13 and under"],
     services: [
       { id: "gel-toe-nails", name: "Gel Toe Nails", price: 40, priceType: "fixed", photo: "img/nails-gel-kit.webp",
-        desc: "Toenails beautifully shaped and finished in your choice of gel colour." },
+        gets: ["Toenail shaping", "Gel colour of your choice"] },
       { id: "toe-gel-full-set", name: "Toe Nail Gel Full Set", price: 75, priceType: "fixed", photo: "img/nails-gel-kit.webp",
-        desc: "Gel extensions on your toenails for added length, beautifully shaped and finished in your choice of gel colour." },
+        gets: ["Gel extensions for longer toenails", "Toenail shaping", "Gel colour of your choice"] },
       { id: "nail-cbs-no-polish", name: "Nail Cut, Buff & Shape – No Polish", price: 15, priceType: "fixed", photo: "img/nails-filing.webp",
-        desc: "A simple tidy-up for neat, beautifully shaped natural fingernails." },
+        gets: ["Fingernails cut, buffed and shaped", "No polish"] },
       { id: "nail-cbs-polish", name: "Nail Cut, Buff & Shape + Normal Polish", price: 20, priceType: "fixed", photo: "img/nails-care-tools.webp",
-        desc: "A simple tidy-up for neat, beautifully shaped natural fingernails, finished with normal polish." },
+        gets: ["Fingernails cut, buffed and shaped", "Normal polish"] },
       { id: "toe-cbs-no-polish", name: "Toe Nail Cut, Buff & Shape – No Polish", price: 20, priceType: "fixed", photo: "img/nails-filing.webp",
-        desc: "A simple tidy-up for neat, beautifully shaped natural toenails." },
+        gets: ["Toenails cut, buffed and shaped", "No polish"] },
       { id: "toe-cbs-polish", name: "Toe Nail Cut, Buff & Shape + Normal Polish", price: 25, priceType: "fixed", photo: "img/gold-water.webp",
-        desc: "A simple tidy-up for neat, beautifully shaped natural toenails, finished with normal polish." },
+        gets: ["Toenails cut, buffed and shaped", "Normal polish"] },
       { id: "kids-cbs", name: "Kids Cut, Buff, Shape & Polish", price: 15, priceType: "fixed", photo: "img/nails-nude-sparkle.webp",
-        desc: "A gentle nail tidy for children, finished with their choice of classic polish. For ages 13 and under." }
+        gets: ["Nails cut, buffed and shaped", "Normal polish of their choice", "For ages 13 and under"] }
     ]
   },
   {
@@ -149,20 +145,18 @@ window.CATEGORIES = [
     short: "Stronger natural nails",
     photo: "img/nails-natural-builder.webp",
     alt: "A hand with short, natural-looking nude nails",
-    what: "BIAB means “Builder In A Bottle”. It is a thicker gel brushed over your own nails to make them stronger, so they can grow without breaking. It can also add a little length.",
-    lasts: "Usually 3 to 4 weeks. Most people come back for a refill as their nails grow.",
-    goodFor: "Thin, soft or breaking nails, and growing your own nails longer.",
+    points: ["Builder gel that makes your own nails stronger", "Helps nails grow without breaking", "Lasts 3 to 4 weeks, then a refill"],
     services: [
       { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", time: "About 45 min, 55 min with shellac", photo: "img/nails-natural-builder.webp",
-        desc: "Cuticle care and strengthening builder gel on your own nails, shaped and finished in your choice of gel colour." },
+        gets: ["Cuticle care", "Builder gel on your own nails", "Nail shaping", "Gel colour of your choice"] },
       { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", time: "About 50 min, 60 min with shellac", photo: "img/nails-long-almond.webp",
-        desc: "Tips for extra length, cuticle care and builder gel, shaped and finished in your choice of gel colour." },
+        gets: ["Tips for extra length", "Cuticle care", "Builder gel", "Nail shaping", "Gel colour of your choice"] },
       { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", time: "About 40 min, 50 min with shellac", photo: "img/nails-nude-sparkle.webp",
-        desc: "Your old colour removed, cuticle care and a fresh layer of builder gel, shaped and finished in your choice of gel colour." },
+        gets: ["Old colour removed", "Cuticle care", "Fresh layer of builder gel", "Nail shaping", "Gel colour of your choice"] },
       { id: "biab-removal-redone", name: "BIAB Gel Removal & Redone", price: 10, priceType: "add", photo: "img/nails-filing.webp",
-        desc: "Removal of your existing BIAB before a fresh BIAB service. This is added to the price of your new BIAB service." },
+        gets: ["Your BIAB removed before a new BIAB", "Added to the price of your new service"] },
       { id: "biab-removal", name: "BIAB Gel Removal Only", price: 15, priceType: "fixed", photo: "img/nails-care-tools.webp",
-        desc: "Gentle removal of your existing BIAB, with nothing new applied." }
+        gets: ["Your BIAB gently removed", "Nothing new applied"] }
     ]
   },
   {
@@ -172,18 +166,16 @@ window.CATEGORIES = [
     short: "Dip powder nails",
     photo: "img/nails-mocha-gel.webp",
     alt: "A hand with glossy mocha-brown nails",
-    what: "SNS is a “dip powder” system. Coloured powder is layered onto your nails and sealed, with no UV lamp needed. It is hard-wearing and feels light.",
-    lasts: "Usually 3 to 4 weeks.",
-    goodFor: "Long-lasting colour that stands up to housework and busy hands.",
+    points: ["Dip powder colour, no UV lamp", "Hard-wearing and light", "Lasts 3 to 4 weeks"],
     services: [
       { id: "sns-overlay", name: "SNS Overlay", price: 50, priceType: "fixed", photo: "img/nails-mocha-gel.webp",
-        desc: "Durable SNS over your natural nails, beautifully shaped and finished in your choice of SNS colour." },
+        gets: ["SNS over your own nails", "Nail shaping", "SNS colour of your choice"] },
       { id: "sns-extensions", name: "SNS Extensions", price: 60, priceType: "fixed", photo: "img/nails-long-almond.webp",
-        desc: "Added length with SNS extensions, beautifully shaped and finished in your choice of SNS colour." },
+        gets: ["SNS extensions for length", "Nail shaping", "SNS colour of your choice"] },
       { id: "sns-removal-new", name: "SNS Removal + New SNS", price: 55, priceType: "fixed", photo: "img/nails-gel-kit.webp",
-        desc: "Removal of your existing SNS, then a fresh set of SNS in your choice of colour." },
+        gets: ["Your SNS removed", "A fresh set of SNS", "SNS colour of your choice"] },
       { id: "sns-removal", name: "SNS Removal Only", price: 15, priceType: "fixed", photo: "img/nails-filing.webp",
-        desc: "Gentle removal of your existing SNS, with nothing new applied." }
+        gets: ["Your SNS gently removed", "Nothing new applied"] }
     ]
   },
   {
@@ -193,16 +185,14 @@ window.CATEGORIES = [
     short: "Light, natural-feeling extensions",
     photo: "img/nails-long-almond.webp",
     alt: "Long, glossy peach almond-shaped nails",
-    what: "Soft gel (often called Gel-X) uses ready-shaped soft gel tips glued on with gel to make your nails longer. They feel lighter and more flexible than acrylic.",
-    lasts: "Usually 3 to 4 weeks.",
-    goodFor: "Instant length that feels light and natural.",
+    points: ["Ready-shaped soft gel tips for length", "Lighter and more flexible than acrylic", "Lasts 3 to 4 weeks"],
     services: [
       { id: "gelx-full-set", name: "Soft Gel / Gel-X Full Set", price: 65, priceType: "fixed", photo: "img/nails-long-almond.webp",
-        desc: "Lightweight soft gel extensions, beautifully shaped and finished in your choice of gel colour." },
+        gets: ["Soft gel extensions", "Nail shaping", "Gel colour of your choice"] },
       { id: "gelx-removal-redone", name: "Soft Gel / Gel-X Removal & Redone", price: 15, priceType: "add", photo: "img/nails-filing.webp",
-        desc: "Removal of your existing Soft Gel / Gel-X before a fresh set. This is added to the price of your new set." },
+        gets: ["Your Soft Gel / Gel-X removed before a new set", "Added to the price of your new service"] },
       { id: "gelx-removal", name: "Soft Gel / Gel-X Removal Only", price: 20, priceType: "fixed", photo: "img/nails-care-tools.webp",
-        desc: "Gentle removal of your existing Soft Gel / Gel-X, with nothing new applied." }
+        gets: ["Your Soft Gel / Gel-X gently removed", "Nothing new applied"] }
     ]
   },
   {
@@ -212,24 +202,22 @@ window.CATEGORIES = [
     short: "Strong, long nails",
     photo: "img/nails-ombre.webp",
     alt: "Almond nails with a soft pink-to-white ombre",
-    what: "Acrylic is a liquid and powder mixed into a strong paste, shaped on your nails or on an extension to add length. It is the strongest option and lets you choose any shape.",
-    lasts: "Usually 2 to 3 weeks before a refill.",
-    goodFor: "Long nails, strong shapes, and nail art that needs a solid base.",
+    points: ["The strongest option, in any shape", "Length with an extension", "Lasts 2 to 3 weeks before a refill"],
     services: [
       { id: "acrylic-full-set", name: "Full Set Acrylic with Extension", price: 65, priceType: "fixed", time: "About 40 to 45 min", photo: "img/nails-long-almond.webp",
-        desc: "Tips for length, built up with acrylic, shaped and finished in your choice of gel colour." },
+        gets: ["Tips for extra length", "Built up with acrylic", "Nail shaping", "Gel colour of your choice"] },
       { id: "acrylic-ombre-full", name: "Full Set Ombre on Acrylic", price: 75, priceType: "fixed", time: "About 40 to 45 min", photo: "img/nails-ombre.webp",
-        desc: "Tips for length, built up with acrylic, shaped and finished with a soft ombre blend." },
+        gets: ["Tips for extra length", "Built up with acrylic", "Nail shaping", "Soft ombre blend"] },
       { id: "acrylic-overlay", name: "Overlay Acrylic", price: 60, priceType: "fixed", time: "About 40 to 45 min", photo: "img/nails-natural-builder.webp",
-        desc: "Strength and structure over your natural nails with a smooth acrylic overlay, with no added length." },
+        gets: ["Smooth acrylic over your own nails", "Extra strength", "No added length"] },
       { id: "acrylic-refill", name: "Acrylic Refill + Gel Colour", price: 55, priceType: "fixed", time: "About 40 to 45 min", photo: "img/nails-mocha-gel.webp",
-        desc: "Your old colour removed and your set built back up, shaped and finished in your choice of gel colour." },
+        gets: ["Old colour removed", "Your set built back up", "Nail shaping", "Gel colour of your choice"] },
       { id: "acrylic-ombre-refill", name: "Refill Ombre on Acrylic", price: 60, priceType: "fixed", time: "About 40 to 45 min", photo: "img/nails-ombre.webp",
-        desc: "Your old colour removed and your set built back up, shaped and finished with a soft ombre blend." },
+        gets: ["Old colour removed", "Your set built back up", "Nail shaping", "Soft ombre blend"] },
       { id: "acrylic-removal-redone", name: "Acrylic Removal & Redone", price: 15, priceType: "add", photo: "img/nails-filing.webp",
-        desc: "Removal of your existing acrylic before a fresh acrylic service. This is added to the price of your new set." },
+        gets: ["Your acrylic removed before a new set", "Added to the price of your new service"] },
       { id: "acrylic-removal", name: "Acrylic Removal Only", price: 20, priceType: "fixed", photo: "img/nails-care-tools.webp",
-        desc: "Gentle removal of your existing acrylic, with nothing new applied." }
+        gets: ["Your acrylic gently removed", "Nothing new applied"] }
     ]
   },
   {
@@ -239,29 +227,26 @@ window.CATEGORIES = [
     short: "Finishing touches",
     photo: "img/nails-art-flowers.webp",
     alt: "A woman showing nails painted with small flowers",
-    what: "Extras you add on top of a nail service: a French tip, a mirror shine, a shimmer, or a hand-painted design. Prices with a + are added to the price of your main service.",
-    lasts: "As long as the nail service underneath.",
-    note: "Each add-on adds some time to your appointment. How much depends on the design, so ask us.",
-    goodFor: "Birthdays, weddings, holidays, or just because.",
+    points: ["Extras on top of a nail service", "Prices with + are added to your main service", "Each extra adds some time"],
     services: [
       { id: "french-tips", name: "French Tips", price: 10, priceType: "from", photo: "img/nails-ombre.webp",
-        desc: "The timeless French finish: a clean white tip along the end of each nail. Coloured tips are also available." },
+        gets: ["A white tip on each nail", "Coloured tips also available"] },
       { id: "chrome", name: "Chrome", price: 25, priceType: "add", photo: "img/nails-nude-sparkle.webp",
-        desc: "A mirror-like metallic shine buffed over your gel colour." },
+        gets: ["Mirror-like metallic shine", "Over your gel colour"] },
       { id: "coloured-chrome", name: "Coloured Chrome", price: 30, priceType: "add", photo: "img/nails-mocha-gel.webp",
-        desc: "The same mirror-like shine, in a coloured tint of your choice." },
+        gets: ["Mirror-like shine", "In a colour of your choice"] },
       { id: "cat-eye", name: "Cat Eye", price: 25, priceType: "add", photo: "img/nails-long-almond.webp",
-        desc: "A magnetic gel polish with a shimmering band of light that moves as your hand moves, like a cat’s eye." },
+        gets: ["Magnetic gel polish", "A band of light that moves with your hand"] },
       { id: "ombre", name: "Ombre", price: 20, priceType: "add", photo: "img/nails-ombre.webp",
-        desc: "Two colours blended softly from one into the other, often pink fading to white." },
+        gets: ["Two colours blended softly", "Often pink fading to white"] },
       { id: "3d-flower", name: "3D Flower", price: 10, priceType: "each", photo: "img/nails-art-flowers.webp",
-        desc: "Small raised flowers sculpted onto the nail. Priced per flower." },
+        gets: ["Small raised flowers", "Priced per flower"] },
       { id: "nail-art", name: "Nail Art", price: 5, priceType: "from", photo: "img/nails-art-flowers.webp",
-        desc: "Custom details to make your set uniquely yours. The price depends on the design; show us a picture and we will tell you." },
+        gets: ["Your own custom design", "Price depends on the design: show us a picture"] },
       { id: "nail-repair", name: "Nail Repair", price: 5, priceType: "fixed", photo: "img/nails-filing.webp",
-        desc: "A broken or chipped nail fixed for a flawless finish." },
+        gets: ["A broken or chipped nail fixed"] },
       { id: "extra-long", name: "Extra Long", price: 10, priceType: "from", photo: "img/nails-long-almond.webp",
-        desc: "For those who love a little extra length. The price depends on how long you would like them." }
+        gets: ["Extra length", "Price depends on the length"] }
     ]
   },
   {
@@ -271,44 +256,42 @@ window.CATEGORIES = [
     short: "Smooth skin, face and body",
     photo: "img/salon-reception.webp",
     alt: "The Glamorous reception desk with a lit sign",
-    what: "Warm wax is spread on the skin and lifted away, removing hair from the root. Each picture shows the area that is waxed.",
-    lasts: "Usually 3 to 6 weeks, depending on how fast your hair grows.",
-    goodFor: "Smooth skin that lasts longer than shaving.",
+    points: ["Warm wax removes hair from the root", "The picture shows the area waxed", "Lasts 3 to 6 weeks"],
     services: [
       { id: "wax-eyebrow", name: "Eyebrow", price: 15, priceType: "fixed", area: "brows",
-        desc: "Eyebrows shaped and tidied with wax." },
+        gets: ["Eyebrows shaped and tidied"] },
       { id: "wax-upper-lip", name: "Upper Lip", price: 7, priceType: "fixed", area: "lip",
-        desc: "Fine hair above the top lip removed." },
+        gets: ["Above the top lip"] },
       { id: "wax-chin", name: "Chin", price: 10, priceType: "fixed", area: "chin",
-        desc: "Hair on and under the chin removed." },
+        gets: ["On and under the chin"] },
       { id: "wax-cheek-side", name: "Cheek and Side", price: 10, priceType: "fixed", area: "cheeks",
-        desc: "Fine hair on the cheeks and the sides of the face removed." },
+        gets: ["Cheeks and sides of the face"] },
       { id: "wax-full-face", name: "Full Face", price: 38, priceType: "fixed", area: "face",
-        desc: "The whole face: eyebrows, upper lip, chin, cheeks and sides." },
+        gets: ["Eyebrows", "Upper lip", "Chin", "Cheeks and sides of the face"] },
       { id: "wax-under-arms", name: "Under Arms", price: 20, priceType: "fixed", area: "underarms",
-        desc: "Both underarms waxed smooth." },
+        gets: ["Both underarms"] },
       { id: "wax-half-arms", name: "Half Arms", price: 25, priceType: "fixed", area: "halfarms",
-        desc: "Both arms from the elbow down to the wrist." },
+        gets: ["Both arms, elbow to wrist"] },
       { id: "wax-full-arms", name: "Full Arms", price: 35, priceType: "fixed", area: "fullarms",
-        desc: "Both arms from the shoulder down to the wrist." },
+        gets: ["Both arms, shoulder to wrist"] },
       { id: "wax-stomach", name: "Stomach", price: 30, priceType: "fixed", area: "stomach",
-        desc: "The stomach area waxed smooth." },
+        gets: ["The stomach area"] },
       { id: "wax-back", name: "Back", price: 35, priceType: "fixed", area: "back",
-        desc: "The whole back waxed smooth." },
+        gets: ["The whole back"] },
       { id: "wax-bikini", name: "Bikini Line", price: 20, priceType: "fixed", area: "bikini",
-        desc: "Hair outside a regular swimsuit line removed." },
+        gets: ["Outside a regular swimsuit line"] },
       { id: "wax-g-string", name: "G-String", price: 30, priceType: "fixed", area: "gstring",
-        desc: "More than a bikini line: hair removed down to a narrow g-string line." },
+        gets: ["Down to a narrow g-string line"] },
       { id: "wax-brazilian", name: "Brazilian", price: 40, priceType: "fixed", area: "brazilian",
-        desc: "Hair removed from the whole bikini area, front to back. A small strip can be left if you prefer." },
+        gets: ["The whole bikini area, front to back", "A small strip can be left if you like"] },
       { id: "wax-xxx", name: "XXX", price: 50, priceType: "fixed", area: "brazilian",
-        desc: "Our most complete intimate wax. Please ask our team and they will explain it privately." },
+        gets: ["Our most complete intimate wax", "Ask our team: they will explain privately"] },
       { id: "wax-half-legs", name: "Half Legs", price: 30, priceType: "fixed", area: "halflegs",
-        desc: "Both legs from the knee down to the ankle." },
+        gets: ["Both legs, knee to ankle"] },
       { id: "wax-34-legs", name: "3/4 Legs", price: 40, priceType: "fixed", area: "threequarterlegs",
-        desc: "Both legs from the ankle up to the middle of the thigh." },
+        gets: ["Both legs, ankle to mid-thigh"] },
       { id: "wax-full-legs", name: "Full Legs", price: 45, priceType: "fixed", area: "fulllegs",
-        desc: "Both legs from the top of the thigh down to the ankle." }
+        gets: ["Both legs, top of thigh to ankle"] }
     ]
   }
 ];

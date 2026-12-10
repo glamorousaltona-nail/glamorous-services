@@ -21,7 +21,11 @@ Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops)
 | Close / Esc | Dialog and backdrop fade quicker than they opened | Back to the list | 200ms ease-in | Instant |
 | Hover (mouse only) | Plus icon turns 90 degrees | This button adds | 240ms spring | Static |
 
-Removed or refused: hover lift on rows (rows are not clickable), image zoom, looping or
+| Tap a service | Card sinks 1%; on phones the sheet rises from the bottom edge, elsewhere it rises and scales like the choices dialog | A layer with this service opened | 380ms ease-out / 320ms | Instant |
+| Close the sheet | Drops back down on phones (240ms ease-in), fades elsewhere | Back to the list | 240 / 200ms | Instant |
+| Scroll to a new type | The type bar scrolls sideways to keep the current chip in view | Where you are in the menu | Smooth scroll | Jumps |
+
+Removed or refused: hover lift on rows (the scroll-in animation owns translate), image zoom, looping or
 ambient motion, staggered entrances on every section, number tickers.
 
 Merged with main's language picker (it replaced the text-size control, so the text-size pill

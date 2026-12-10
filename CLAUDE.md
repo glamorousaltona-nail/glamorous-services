@@ -1,10 +1,11 @@
 # Glamorous services browser
 
-Static site for GitHub Pages: index.html, services.js (all prices, descriptions, times and
-photos), lang/ (one translation file per language, loaded when chosen, English falls back for
-anything missing), img/, fonts/. Edit services.js to change the menu, and the matching text in
-lang/*.js when a name, description or time changes.
-The page is only a price list with a search box and a language picker: no chooser questions,
+Static site for GitHub Pages: index.html, services.js (all prices, bullet points (gets: per
+service, points: per type), times and photos), lang/ (one translation file per language, loaded
+when chosen, English falls back for anything missing; bullets and times are keyed by their English
+text), img/, fonts/. Edit services.js to change the menu, and the matching text in lang/*.js when
+a name, bullet point or time changes.
+The page is only a price list with a search box, a language picker and a tap-for-details sheet: no chooser questions,
 hero, booking, calling, salons or reviews.
 
 Design process: unslop, installed at .claude/skills/unslop, copied from

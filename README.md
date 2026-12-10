@@ -3,7 +3,8 @@
 A simple, large-print service and price list for customers in the salon (on an iPad) and online.
 It opens straight on "Services and prices", with a search box: type a word such as "gel" or
 "brows" and only the matching services stay on the page. Below that is every service and price,
-grouped by type. There is no booking, calling or salon information on the page. Customers can
+grouped by type, each with short bullet points of what you get. Tap a service to see it in full:
+a bigger photo, the price, the time and every bullet point, with a button to add it. There is no booking, calling or salon information on the page. Customers can
 add services to "My choices" and show the list to the team at the counter.
 
 ## Languages
@@ -20,17 +21,22 @@ back to English) for the next customer after 3 minutes without a touch.
 Tip: add it to the iPad home screen (Share, then Add to Home Screen) and turn on Guided
 Access so customers stay on this page.
 
-## Changing a price, description or photo
-Everything is in `services.js`. Find the service, change the number after `price:` or the
-text after `desc:`, save, and push to GitHub. To change a photo, put the new picture in
+## Changing a price, bullet point or photo
+Everything is in `services.js`. Find the service, change the number after `price:`, or the
+bullet points after `gets:` (what the customer gets, one short line each, for example
+`gets: ["Nail shaping", "Cuticle care", "Gel colour of your choice"]`), save, and push to GitHub.
+Each type of service has two to four bullet points of its own after `points:`. To change a photo, put the new picture in
 `img/` and change the file name after `photo:`.
 
 ## Translations
 Each language has its own file in `lang/` (`vi.js`, `zh.js`, `hi.js`, `ja.js`, `ko.js`,
 `pt.js`, `es.js`). English is the text in `services.js` and `index.html`.
 - Changing a price or photo needs nothing in `lang/`: prices and photos come from `services.js`.
-- Changing a name or description in `services.js`: also change it in each `lang/` file, found
-  by the service id (for example `"gel-manicure": ["name", "description"]`).
+- Changing a name in `services.js`: also change it in each `lang/` file, found by the service id
+  (for example `"gel-manicure": ["Manicura en gel"]`).
+- Bullet points (`gets:` and `points:`) are translated in `bul:` in each `lang/` file, by their
+  exact English words, the same way as times. A new or changed bullet shows in English until
+  you add it there. Bullets shared by several services (such as "Cuticle care") are written once.
 - Appointment times are translated by their exact English wording, in `time:` at the top of
   each `lang/` file. A new or changed time shows in English until you add it there.
 - The search finds words in the chosen language and in English, so "gel" works everywhere.

@@ -35,7 +35,8 @@
   --ease-out: cubic-bezier(.23,1,.32,1); --ease-in: cubic-bezier(.4,0,1,1); --spring: cubic-bezier(.34,1.4,.64,1);
   --sec: clamp(3rem, 6vw, 5rem); --pad: clamp(1rem, 3.4vw, 2.6rem);
 }
-html { font-size: 18px; }
+html { font-size: 16px; }
+@media (min-width: 1200px) { html { font-size: 17px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 * { box-sizing: border-box; margin: 0; min-width: 0; }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -44,7 +45,7 @@ button, select { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; text-align: inherit; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-[id] { scroll-margin-top: 5.5rem; }
+[id] { scroll-margin-top: 4rem; }
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0.6rem; }
 svg.i { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -58,31 +59,31 @@ p { text-wrap: pretty; }
 .price small { display: block; font-size: 0.78rem; font-weight: 500; letter-spacing: 0; color: var(--ink-2); text-align: right; }
 
 /* buttons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem; min-height: 3rem; padding: 0 1.3rem; border-radius: var(--r-pill); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color var(--t1) var(--ease), box-shadow var(--t1) var(--ease), transform var(--t1) var(--ease); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0 1.2rem; border-radius: var(--r-pill); font-weight: 600; line-height: 1.2; text-decoration: none; transition: background-color var(--t1) var(--ease), box-shadow var(--t1) var(--ease), transform var(--t1) var(--ease); }
 .btn:active { transform: scale(0.97); }
 .btn-dark { background: var(--dark); color: var(--on-dark); }
 .btn-line { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); }
 .btn-light { background: var(--on-dark); color: var(--dark); }
 @media (hover: hover) { .btn-dark:hover { background: var(--dark-h); } .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink-3); } }
-.add { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.75rem; padding: 0 1rem 0 0.8rem; border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 0.95rem; white-space: nowrap; transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), box-shadow var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
+.add { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-height: 2.5rem; padding: 0 0.85rem 0 0.65rem; border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 0.875rem; white-space: nowrap; transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), box-shadow var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
 .add[aria-pressed="true"] { background: var(--dark); color: var(--on-dark); box-shadow: none; }
 @media (hover: hover) { .add[aria-pressed="false"]:hover { box-shadow: inset 0 0 0 1.5px var(--ink-3); } }
-.add { min-width: 6.4rem; }
+.add svg.i { width: 1.05rem; height: 1.05rem; }
 .add .on, .add .off { display: inline-flex; align-items: center; gap: 0.4rem; } .add .on { display: none; } .add[aria-pressed="true"] .on { display: inline-flex; } .add[aria-pressed="true"] .off { display: none; }
 
 /* ---------- header ---------- */
-.head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.head .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 12px; }
 .logo { display: block; line-height: 0; flex: none; }
-.logo img { height: 44px; width: auto; }
+.logo img { height: 38px; width: auto; }
 /* language: a native select (the iPad and phones show their own picker), globe in front */
 .lang { position: relative; display: inline-flex; align-items: center; flex: none; }
 .lang svg.i { position: absolute; left: 13px; width: 20px; height: 20px; stroke-width: 1.7; color: var(--ink-2); pointer-events: none; }
 .lang svg.chev { left: auto; right: 13px; width: 16px; height: 16px; stroke-width: 2.2; }
-.lang select { appearance: none; -webkit-appearance: none; height: 46px; max-width: 13.5rem; padding: 0 36px 0 41px; border: 0; border-radius: var(--r-pill); background: var(--panel); font-size: 16px; font-weight: 600; line-height: 1; color: var(--ink); text-overflow: ellipsis; cursor: pointer; transition: background-color var(--t1) var(--ease); }
+.lang select { appearance: none; -webkit-appearance: none; height: 42px; max-width: 13.5rem; padding: 0 34px 0 40px; border: 0; border-radius: var(--r-pill); background: var(--panel); font-size: 15px; font-weight: 600; line-height: 1; color: var(--ink); text-overflow: ellipsis; cursor: pointer; transition: background-color var(--t1) var(--ease); }
 .lang option { font-family: system-ui, sans-serif; font-weight: 400; }
 @media (hover: hover) { .lang select:hover { background: var(--panel-2); } }
-@media (max-width: 640px) { .logo img { height: 34px; } .head .wrap { padding-block: 10px; } }
-@media (max-width: 400px) { .logo img { height: 28px; } .lang svg.i { left: 11px; } .lang svg.chev { right: 11px; } .lang select { padding: 0 30px 0 36px; } }
+@media (max-width: 640px) { .logo img { height: 30px; } .head .wrap { padding-block: 8px; } .lang select { height: 40px; } }
+@media (max-width: 400px) { .logo img { height: 26px; } .lang svg.i { left: 11px; } .lang svg.chev { right: 11px; } .lang select { padding: 0 30px 0 36px; } }
 
 /* thumbnails (photo or waxing diagram) */
 .th { position: relative; overflow: hidden; background: var(--panel); }
@@ -91,94 +92,144 @@ p { text-wrap: pretty; }
 .wax { display: block; background: var(--panel); }
 .wax .b { fill: #DCCFC0; } .wax .h { fill: #8A5F38; } .wax .ln { fill: none; stroke: #9C8670; stroke-width: 1.2; stroke-linecap: round; }
 
-.note { margin-top: 1rem; padding: 0.9rem 1.1rem; border-radius: var(--r); background: var(--gold-l); font-weight: 500; max-width: 46rem; }
-
 /* ---------- price list ---------- */
-.menu { padding-top: clamp(1rem, 3vw, 2.4rem); }
-.menu-head h1 { font-size: clamp(2rem, 1.3rem + 2.8vw, 3.5rem); line-height: 1.04; letter-spacing: -0.04em; }
-.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.6rem; margin-top: 0.9rem; color: var(--ink-2); }
+.menu { padding-top: clamp(0.4rem, 2vw, 1.6rem); }
+.menu-head h1 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); line-height: 1.05; letter-spacing: -0.035em; }
+.legend { display: flex; flex-wrap: wrap; gap: 0.1rem 1.1rem; margin-top: 0.5rem; color: var(--ink-2); font-size: 0.875rem; }
 .legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
-.search { position: relative; margin-top: clamp(1.2rem, 2.6vw, 1.8rem); max-width: 46rem; }
-.search label { display: block; font-weight: 600; margin-bottom: 0.45rem; }
-.search .i-s { position: absolute; left: 1.15rem; bottom: 1.05rem; width: 1.4rem; height: 1.4rem; color: var(--ink-3); pointer-events: none; transition: color var(--t2) var(--ease-out), scale var(--t2) var(--spring); }
+.search { position: relative; margin-top: clamp(0.8rem, 2vw, 1.2rem); max-width: 40rem; }
+.search .i-s { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; width: 1.25rem; height: 1.25rem; color: var(--ink-3); pointer-events: none; transition: color var(--t2) var(--ease-out), scale var(--t2) var(--spring); }
 .search:focus-within .i-s { color: var(--gold-text); scale: 1.1; }
-.search input { width: 100%; height: 3.5rem; padding: 0 7.2rem 0 3.3rem; border: 0; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font: inherit; font-size: 1.1rem; box-shadow: inset 0 0 0 1.5px var(--line), var(--sh); -webkit-appearance: none; appearance: none; transition: box-shadow var(--t2) var(--ease-out); }
+.search input { width: 100%; height: 3rem; padding: 0 1rem 0 2.85rem; border: 0; border-radius: var(--r-pill); background: var(--card); color: var(--ink); font: inherit; font-size: 1rem; box-shadow: inset 0 0 0 1.5px var(--line), var(--sh); -webkit-appearance: none; appearance: none; transition: box-shadow var(--t2) var(--ease-out); }
+.search:has(.clr:not([hidden])) input { padding-right: 6.2rem; }
 .search input:focus { box-shadow: inset 0 0 0 1.5px var(--gold), var(--sh-hover); }
 .search input::placeholder { color: var(--ink-3); }
 .search input::-webkit-search-cancel-button { display: none; }
 .search input:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; border-radius: var(--r-pill); }
-.search .clr { position: absolute; right: 0.4rem; bottom: 0.4rem; display: inline-flex; align-items: center; gap: 0.3rem; height: 2.7rem; padding: 0 0.95rem 0 0.75rem; border-radius: var(--r-pill); background: var(--panel); font-weight: 600; font-size: 0.95rem; transition: background-color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
+.search .clr { position: absolute; right: 0.3rem; top: 50%; translate: 0 -50%; display: inline-flex; align-items: center; gap: 0.3rem; height: 2.4rem; padding: 0 0.85rem 0 0.65rem; border-radius: var(--r-pill); background: var(--panel); font-weight: 600; font-size: 0.875rem; transition: background-color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
+.search .clr svg.i { width: 1rem; height: 1rem; }
 .search .clr[hidden] { display: none; }
 @media (hover: hover) { .search .clr:hover { background: var(--panel-2); } }
-.found { margin-top: 0.7rem; min-height: 1.55em; color: var(--ink-2); font-weight: 500; font-variant-numeric: tabular-nums; }
-.empty { padding-block: 2.4rem; font-size: 1.1rem; }
-.searching .cat-side dl, .searching .cat-side .note { display: none; }
+.found { margin-top: 0.45rem; color: var(--ink-2); font-size: 0.9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.found:empty { margin: 0; }
+.empty { padding-block: 2rem; }
 .empty[hidden], .cat[hidden], .row[hidden], .jump-chips a[hidden] { display: none; }
-.jump { position: sticky; top: 0; z-index: 10; margin-top: 1.4rem; padding-block: 0.6rem; background: rgb(245 239 232 / 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
-.jump-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.jump-chips a { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 0.95rem; border-radius: var(--r-pill); font-size: 0.92rem; font-weight: 500; color: var(--ink-2); text-decoration: none; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
-.ink-copy.jump-chips span { display: inline-flex; align-items: center; min-height: 2.6rem; padding: 0 0.95rem; border-radius: var(--r-pill); font-size: 0.92rem; font-weight: 500; }
+
+/* type bar: one line of chips that scrolls sideways; it lines up with the page on wide screens */
+.jump { position: sticky; top: 0; z-index: 10; margin-top: 0.9rem; padding-block: 0.5rem; background: rgb(245 239 232 / 0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); }
+.jump-scroll { --edge: max(var(--pad), calc((100% - 76rem) / 2 + var(--pad))); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-inline: var(--edge); -webkit-mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2.2rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1rem, #000 calc(100% - 2.2rem), transparent); }
+.jump-scroll::-webkit-scrollbar { display: none; }
+.jump-track { position: relative; width: max-content; }
+.jump-chips { display: flex; gap: 0.3rem; }
+.jump-chips a, .ink-copy.jump-chips span { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.9rem; border-radius: var(--r-pill); font-size: 0.875rem; font-weight: 500; white-space: nowrap; }
+.jump-chips a { color: var(--ink-2); text-decoration: none; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
 .ink-copy.jump-chips span[hidden] { display: none; }
 .jump-chips a[aria-current="true"] { background: var(--dark); color: var(--on-dark); box-shadow: none; }
 @media (hover: hover) { .jump-chips a:not([aria-current="true"]):hover { background: var(--panel); color: var(--ink); } }
-.jump-select { display: none; align-items: center; gap: 0.6rem; }
-.jump-select label { font-weight: 600; flex: none; }
-.jump-select select { flex: 1; height: 3rem; padding: 0 2.6rem 0 1rem; border-radius: var(--r-pill); border: 0; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232A201A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.2rem; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 500; -webkit-appearance: none; appearance: none; }
-@media (max-width: 1100px) { .jump-track { display: none; } .jump-select { display: flex; } }
 
-.cat { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: clamp(1.2rem, 4vw, 3.5rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+/* a type of service: its name, then two to four bullet points, then its services */
+.cat { display: grid; gap: 0.85rem; padding-block: 1.3rem 1.5rem; border-bottom: 1px solid var(--line); }
 .cat:last-child { border-bottom: 0; }
-.cat-side h3 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 500; letter-spacing: -0.03em; }
-.cat-side h3::after { content: ""; display: block; width: 2.4rem; height: 3px; margin-top: 0.6rem; border-radius: 2px; background: var(--gold); transform-origin: left; }
-.cat-side .short { color: var(--ink-2); margin-top: 0.3rem; }
-.cat-side dl { margin-top: 1rem; display: grid; gap: 0.7rem; font-size: 0.96rem; }
-.cat-side dt { font-weight: 600; } .cat-side dd { margin: 0.1rem 0 0; color: var(--ink-2); }
-.cat-side .note { font-size: 0.96rem; }
-@media (min-width: 1001px) { .cat-side { position: sticky; top: 5rem; align-self: start; } }
-@media (max-width: 1000px) { .cat { grid-template-columns: 1fr; } .cat-side dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 0.7rem 1.6rem; } }
-.rows { list-style: none; padding: 0; display: grid; gap: 0.4rem; }
-.row { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; align-items: center; gap: 1rem; padding: 0.5rem 0.6rem 0.5rem 0.5rem; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); transition: box-shadow var(--t2) var(--ease-out); }
-.row .th { width: 4rem; height: 4rem; border-radius: calc(var(--r) - 0.5rem); align-self: start; }
+.cat-head h3 { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.7rem); font-weight: 500; letter-spacing: -0.03em; }
+.cat-head h3::after { content: ""; display: block; width: 2rem; height: 3px; margin-top: 0.45rem; border-radius: 2px; background: var(--gold); transform-origin: left; }
+.cat-head .short { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.95rem; }
+.pts { list-style: none; padding: 0; margin-top: 0.55rem; display: grid; gap: 0.2rem 1.6rem; font-size: 0.875rem; line-height: 1.45; color: var(--ink-2); }
+.pts li { position: relative; padding-left: 0.95rem; }
+.pts li::before { content: ""; position: absolute; left: 0.1rem; top: 0.58em; width: 0.36rem; height: 0.36rem; border-radius: 50%; background: var(--gold); }
+.searching .pts { display: none; }
+@media (min-width: 700px) { .pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) {
+  .cat { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 2.2rem; padding-block: 1.8rem; }
+  .cat-head { position: sticky; top: 4.4rem; align-self: start; }
+  .pts { grid-template-columns: 1fr; }
+}
+
+/* a service: the whole card opens its details; Add sits on top of that */
+.rows { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+@media (min-width: 700px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } }
+.row { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.6rem 0.7rem 0.6rem 0.6rem; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); transition: box-shadow var(--t2) var(--ease-out), scale var(--t1) var(--ease-out); }
+.row .th { width: 3.5rem; height: 3.5rem; border-radius: calc(var(--r) - 0.6rem); }
 .row.is-added { box-shadow: 0 0 0 2.5px var(--dark), var(--sh); }
-.rline { display: flex; align-items: baseline; gap: 0.6rem; }
-.rname { font-weight: 600; font-size: 1.05rem; line-height: 1.3; }
-.lead { flex: 1; min-width: 1.2rem; border-bottom: 2px dotted rgb(160 122 86 / 0.55); transform: translateY(-0.25em); transform-origin: left; }
-.row .price { font-size: 1.12rem; line-height: 1.3; }
-.time { display: flex; align-items: center; gap: 0.4rem; margin-top: 0.25rem; font-size: 0.94rem; font-weight: 600; color: var(--gold-text); }
-.time svg.i { width: 1.05rem; height: 1.05rem; }
-.rdesc { margin-top: 0.15rem; color: var(--ink-2); font-size: 0.94rem; line-height: 1.45; }
-@media (max-width: 560px) { .row { grid-template-columns: 3.4rem minmax(0, 1fr); gap: 0.8rem; } .row .th { width: 3.4rem; height: 3.4rem; } .row .add { grid-column: 2; justify-self: start; } .rline { flex-direction: column; align-items: flex-start; gap: 0.1rem; } .lead { display: none; } .row .price small { display: inline; margin-left: 0.3rem; } }
-.small-print { margin-block: 1.6rem 2.4rem; color: var(--ink-2); font-size: 0.95rem; }
+@media (hover: hover) { .row:hover { box-shadow: var(--sh-hover); } .row.is-added:hover { box-shadow: 0 0 0 2.5px var(--dark), var(--sh-hover); } }
+/* name and price across the top, bullets across the card, then the time with Add beside it.
+   With no time, Add sits beside the bullets instead, so it never takes a line of its own. */
+.rbody { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; grid-template-areas: "line line" "gets gets" "time add"; column-gap: 0.6rem; }
+.rbody.no-time { grid-template-rows: auto 1fr; grid-template-areas: "line line" "gets add"; }
+.rline { grid-area: line; display: flex; align-items: baseline; align-items: last baseline; gap: 0.5rem; }
+.open { padding: 0; font-weight: 600; font-size: 1rem; line-height: 1.3; }
+.open::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+.open:focus-visible { outline: none; }
+.open:focus-visible::after { outline: 3px solid var(--ink); outline-offset: 2px; }
+.lead { flex: 1; min-width: 0.8rem; border-bottom: 2px dotted rgb(160 122 86 / 0.55); transform: translateY(-0.25em); transform-origin: left; }
+.row .price { font-size: 1.02rem; line-height: 1.3; }
+.row .price small { display: none; }
+/* each bullet stays whole: it moves to the next line rather than breaking in two */
+.gets { grid-area: gets; align-self: start; align-content: flex-start; list-style: none; padding: 0; margin-top: 0.25rem; display: flex; flex-wrap: wrap; gap: 0 0.75rem; color: var(--ink-2); font-size: 0.85rem; line-height: 1.45; }
+.gets li::before { content: "•\00a0"; color: var(--gold); font-weight: 700; }
+.time { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; font-weight: 600; line-height: 1.3; color: var(--gold-text); }
+.time svg.i { width: 0.95rem; height: 0.95rem; flex: none; }
+.rbody > .time { grid-area: time; align-self: end; margin-top: 0.4rem; padding-bottom: 0.45rem; }
+.rbody > .add { grid-area: add; align-self: end; position: relative; z-index: 1; margin-top: 0.4rem; }
+@media (max-width: 380px) { .row { grid-template-columns: 3rem minmax(0, 1fr); gap: 0.6rem; } .row .th { width: 3rem; height: 3rem; } }
+.small-print { margin-block: 1.4rem 2rem; color: var(--ink-2); font-size: 0.85rem; }
+
+/* ---------- one service, in full ---------- */
+#dlg-svc { width: min(28rem, calc(100vw - 2rem)); }
+#dlg-svc .d-top { padding-top: 0; } #dlg-svc .close { margin-top: 0.7rem; }
+.sv-media { aspect-ratio: 16 / 10; max-height: 38dvh; width: 100%; background: var(--panel); }
+.sv-media img { width: 100%; height: 100%; object-fit: cover; }
+.sv-media .wax { width: 100%; height: 100%; padding: 1rem; }
+.sv-body { padding: 1.1rem clamp(1.1rem, 3vw, 1.6rem) 1.3rem; }
+.sv-cat { font-size: 0.85rem; font-weight: 600; color: var(--gold-text); }
+.sv-body h2 { margin-top: 0.15rem; font-size: clamp(1.35rem, 1.15rem + 0.9vw, 1.75rem); }
+.sv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 1.1rem; margin-top: 0.55rem; }
+.sv-meta .price { font-size: 1.45rem; }
+.sv-meta .price small { display: inline; margin-left: 0.4rem; font-size: 0.85rem; }
+.sv-meta .time { font-size: 0.9rem; }
+.sv-body h3 { margin-top: 1.1rem; font-size: 0.95rem; }
+.sv-gets { list-style: none; padding: 0; margin-top: 0.45rem; display: grid; gap: 0.4rem; }
+.sv-gets li { display: flex; align-items: flex-start; gap: 0.55rem; }
+.sv-gets svg.i { margin-top: 0.15em; color: var(--gold); stroke-width: 2.4; }
+.sv-add { width: 100%; margin-top: 1.2rem; background: var(--dark); color: var(--on-dark); }
+.sv-add .on, .sv-add .off { display: inline-flex; align-items: center; gap: 0.5rem; } .sv-add .on { display: none; }
+.sv-add[aria-pressed="true"] { background: var(--gold-l); color: var(--ink); }
+.sv-add[aria-pressed="true"] .on { display: inline-flex; } .sv-add[aria-pressed="true"] .off { display: none; }
+@media (hover: hover) { .sv-add[aria-pressed="false"]:hover { background: var(--dark-h); } }
+/* phones: it rises from the bottom like a sheet */
+@media (max-width: 640px) {
+  #dlg-svc { width: 100%; max-width: 100%; margin: auto 0 0; max-height: 92dvh; border-radius: var(--r-big) var(--r-big) 0 0; }
+  #dlg-svc .sv-body { padding-bottom: calc(1.3rem + env(safe-area-inset-bottom)); }
+}
 
 /* ---------- my choices ---------- */
 .choices { position: fixed; z-index: 26; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(44rem, calc(100vw - 1.2rem)); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.6rem 0.6rem 1.3rem; border-radius: var(--r-pill); background: var(--dark); color: var(--on-dark); box-shadow: 0 20px 50px -18px rgb(28 20 14 / 0.6); }
 .choices[hidden] { display: none; }
-.choices b { display: block; font-size: 1.05rem; } .choices span { display: block; color: var(--on-dark-2); font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.choices b { display: block; font-size: 1rem; } .choices span { display: block; color: var(--on-dark-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .choices .btn { flex: none; }
-body.has-choices { padding-bottom: 6rem; }
+body.has-choices { padding-bottom: 5rem; }
 @media (max-width: 640px) { .choices { bottom: 0; left: 0; transform: none; width: 100%; border-radius: var(--r) var(--r) 0 0; padding-bottom: calc(0.6rem + env(safe-area-inset-bottom)); } }
 
 dialog { margin: auto; width: min(40rem, calc(100vw - 1.2rem)); max-height: calc(100dvh - 1.2rem); padding: 0; border: 0; border-radius: var(--r-big); background: var(--card); color: var(--ink); box-shadow: 0 30px 80px -20px rgb(28 20 14 / 0.55); overflow: auto; overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(28 20 14 / 0.55); }
 .d-top { position: sticky; top: 0; z-index: 2; display: flex; justify-content: flex-end; padding: 0.7rem 0.7rem 0; height: 0; }
-.close { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.9rem; padding: 0 1rem 0 0.8rem; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh); font-weight: 600; transition: background-color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
+.close { display: inline-flex; align-items: center; gap: 0.4rem; height: 2.6rem; padding: 0 1rem 0 0.8rem; border-radius: var(--r-pill); background: var(--card); box-shadow: var(--sh); font-weight: 600; transition: background-color var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
 @media (hover: hover) { .close:hover { background: var(--panel); } }
 .d-body { padding: 1.6rem clamp(1.2rem, 3vw, 2rem); }
-.d-body h2 { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); padding-right: 6rem; }
+.d-body h2 { font-size: clamp(1.45rem, 1.2rem + 1vw, 1.9rem); padding-right: 6rem; }
 .c-list { list-style: none; padding: 0; margin-top: 1.2rem; display: grid; gap: 0.5rem; }
-.c-item { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr) auto; gap: 0.9rem; align-items: center; padding: 0.5rem 0.6rem 0.5rem 0.5rem; border-radius: var(--r); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
-.c-item .th { width: 3.6rem; height: 3.6rem; border-radius: calc(var(--r) - 0.5rem); }
-.c-item b { display: block; font-size: 1.08rem; line-height: 1.3; }
-.c-item .cp { font-size: 1.1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.c-item { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; padding: 0.5rem 0.6rem 0.5rem 0.5rem; border-radius: var(--r); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); }
+.c-item .th { width: 3.2rem; height: 3.2rem; border-radius: calc(var(--r) - 0.5rem); }
+.c-item b { display: block; font-size: 1rem; line-height: 1.3; }
+.c-item .cp { font-size: 1rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .c-item .cc { color: var(--ink-2); font-size: 0.9rem; }
 .c-item .en { display: block; color: var(--ink-2); font-size: 0.9rem; line-height: 1.35; }
-.rm { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.75rem; padding: 0 0.9rem; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 0.92rem; background: var(--card); transition: box-shadow var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
+.rm { display: inline-flex; align-items: center; gap: 0.3rem; min-height: 2.5rem; padding: 0 0.9rem; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 0.92rem; background: var(--card); transition: box-shadow var(--t1) var(--ease), scale var(--t1) var(--ease-out); }
 @media (hover: hover) { .rm:hover { box-shadow: inset 0 0 0 1.5px var(--ink-3); } }
-@media (max-width: 520px) { .c-item .rm { grid-column: 2; justify-self: start; } }
+@media (max-width: 359px) { .c-item .rm { grid-column: 2; justify-self: start; } }
 .c-total { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1rem; padding: 1rem 1.2rem; border-radius: var(--r); background: var(--gold-l); }
-.c-total b { font-size: 1.15rem; } .c-total strong { display: inline-block; font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.c-total b { font-size: 1.15rem; } .c-total strong { display: inline-block; font-size: 1.6rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .c-note { margin-top: 0.9rem; color: var(--ink-2); font-size: 0.95rem; }
-.c-show { margin-top: 1rem; padding: 1.1rem 1.2rem; border-radius: var(--r); background: var(--dark); color: var(--on-dark); font-size: 1.12rem; font-weight: 500; display: flex; gap: 0.8rem; align-items: center; }
+.c-show { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: var(--r); background: var(--dark); color: var(--on-dark); font-size: 1rem; font-weight: 500; display: flex; gap: 0.8rem; align-items: center; }
 .c-show svg.i { width: 1.6rem; height: 1.6rem; }
 .c-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 noscript p { margin: 1rem 0; padding: 1rem; border-radius: var(--r); background: var(--gold-l); }
@@ -198,6 +249,7 @@ noscript p { margin: 1rem 0; padding: 1rem; border-radius: var(--r); background:
 @keyframes draw { from { stroke-dashoffset: 24; } }
 @keyframes up { from { opacity: 0; translate: 0 16px; } }
 @keyframes down { to { opacity: 0; translate: 0 12px; } }
+@keyframes sheet-in { from { translate: 0 100%; } }
 @keyframes dlg-in { from { opacity: 0; translate: 0 18px; scale: 0.98; } }
 @keyframes row-in { from { opacity: 0.2; translate: 0 20px; } }
 @keyframes grow-x { from { scale: 0 1; } }
@@ -208,23 +260,27 @@ noscript p { margin: 1rem 0; padding: 1rem; border-radius: var(--r); background:
   .menu-head > :nth-child(3) { animation-delay: 160ms; }
   .jump { animation: fade 640ms var(--ease-out) 260ms backwards; }
   /* press: every control sinks a little under the finger */
-  .add:active, .jump-chips a:active, .search .clr:active, .rm:active, .close:active { scale: 0.96; }
+  .add:active, .jump-chips a:active, .search .clr:active, .rm:active, .close:active, .sv-add:active { scale: 0.96; }
   .ink-copy { transition: clip-path var(--t3) var(--ease-out), opacity var(--t1) var(--ease-out); }
   .search .clr:not([hidden]) { animation: pop 260ms var(--spring); }
   .empty:not([hidden]) { animation: rise 360ms var(--ease-out); }
   /* added: the tick draws itself */
-  .add[aria-pressed="true"] .on svg path { stroke-dasharray: 24; animation: draw 340ms var(--ease-out) 40ms backwards; }
+  :is(.add, .sv-add)[aria-pressed="true"] .on svg path { stroke-dasharray: 24; animation: draw 340ms var(--ease-out) 40ms backwards; }
   @media (hover: hover) { .add .off svg { transition: rotate var(--t2) var(--spring); } .add[aria-pressed="false"]:hover .off svg { rotate: 90deg; } }
   .choices:not([hidden]) { animation: up 320ms var(--ease-out); }
   .choices.out { animation: down 200ms var(--ease-in) forwards; }
   dialog[open] { animation: dlg-in 320ms var(--ease-out); }
+  /* on a phone the service sheet rises from the bottom edge */
+  @media (max-width: 640px) { #dlg-svc[open] { animation: sheet-in 380ms var(--ease-out); } }
+  /* a card sinks a touch when pressed: it opens */
+  .row:has(.open:active) { scale: 0.99; }
   dialog[open]::backdrop { animation: fade 320ms var(--ease-out); }
   /* scrolling: rows settle in, and the dotted leader runs from the name to its price.
      Every range ends by the time the row is fully on screen, so nothing at rest is half drawn. */
   @supports (animation-timeline: view()) {
     .row { view-timeline: --row; animation: row-in linear both; animation-timeline: --row; animation-range: entry 0% entry 80%; }
     .lead { animation: grow-x linear both; animation-timeline: --row; animation-range: entry 25% entry 100%; }
-    .cat-side h3 { view-timeline: --cat; } .cat-side h3::after { animation: grow-x linear both; animation-timeline: --cat; animation-range: entry 0% entry 100%; }
+    .cat-head h3 { view-timeline: --cat; } .cat-head h3::after { animation: grow-x linear both; animation-timeline: --cat; animation-range: entry 0% entry 100%; }
   }
 }
 /* changing language: the page cross-fades from the old words to the new */
@@ -239,12 +295,12 @@ html:lang(hi) body { font-family: "Onest", "Kohinoor Devanagari", "Devanagari Sa
 /* accents stacked above capitals (Vietnamese), and Devanagari's tall marks, need taller lines */
 html:lang(vi) :is(h1, h2, h3) { line-height: 1.24; }
 html[data-script="deva"] body { line-height: 1.7; }
-html[data-script="deva"] :is(h1, h2, h3, .rname, .c-item b) { line-height: 1.45; letter-spacing: 0; }
+html[data-script="deva"] :is(h1, h2, h3, .open, .c-item b) { line-height: 1.45; letter-spacing: 0; }
 /* Chinese, Japanese, Korean: no tracking, a little more leading, headings one step bolder */
 html[data-script="cjk"] body { line-height: 1.65; }
 html[data-script="cjk"] :is(h1, h2, h3, .price) { letter-spacing: 0; }
 html[data-script="cjk"] :is(h1, h2, h3) { line-height: 1.3; }
-html[data-script="cjk"] :is(h1, h2, .cat-side h3) { font-weight: 600; }
+html[data-script="cjk"] :is(h1, h2, .cat-head h3) { font-weight: 600; }
 html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 </style>
 </head>
@@ -278,7 +334,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       <h1 id="menu-h" data-t="menuH">Services and prices</h1>
       <p class="legend" id="legend"><span><b>$40</b> the full price</span><span><b>From $10</b> a starting price</span><span><b>+$15</b> added to your main service</span></p>
       <form class="search" role="search" id="search">
-        <label for="q" data-t="searchLabel">Search for a service</label>
+        <label class="vh" for="q" data-t="searchLabel">Search for a service</label>
         <svg class="i i-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         <input type="search" id="q" name="q" data-t-ph="searchPh" placeholder="For example: gel, pedicure, eyebrows" autocomplete="off" spellcheck="false">
         <button class="clr" type="button" id="q-clear" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-t="clear">Clear</span></button>
@@ -286,14 +342,13 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       <p class="found" id="found" role="status"></p>
     </div>
     <div class="jump">
-      <div class="wrap">
+      <div class="jump-scroll" id="jump-scroll">
         <div class="jump-track" id="jump-track"><nav class="jump-chips" id="jump-chips" data-t-label="types" aria-label="Types of service"></nav><div class="ink-copy jump-chips" id="jump-ink" aria-hidden="true"></div></div>
-        <div class="jump-select"><label for="jump-sel" data-t="goTo">Go to:</label><select id="jump-sel"></select></div>
       </div>
     </div>
     <div class="wrap" id="cats"></div>
     <p class="wrap empty" id="empty" hidden><span id="empty-q"></span> <button class="btn btn-line" type="button" data-clear-q data-t="emptyB">see every service</button></p>
-    <p class="wrap small-print" data-t="small">Prices are in Australian dollars and can change. “How long it lasts” is a general guide. Prices from our December 2026 menu.</p>
+    <p class="wrap small-print" data-t="small">Prices are in Australian dollars and can change. How long a service lasts is a general guide. Prices from our December 2026 menu.</p>
   </section>
 </main>
 
@@ -301,6 +356,11 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   <div><b id="ch-count">1 service chosen</b><span id="ch-total">Estimated $40</span></div>
   <button class="btn btn-light" type="button" id="ch-open" data-t="seeChoices">See my choices</button>
 </div>
+
+<dialog id="dlg-svc" aria-labelledby="sv-title">
+  <div class="d-top"><button class="close" type="button" data-close><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-t="close">Close</span></button></div>
+  <div id="sv-body"></div>
+</dialog>
 
 <dialog id="dlg-choices" aria-labelledby="c-title">
   <div class="d-top"><button class="close" type="button" data-close><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span data-t="close">Close</span></button></div>
@@ -333,15 +393,15 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
     searchLabel: "Search for a service", searchPh: "For example: gel, pedicure, eyebrows", clear: "Clear",
     found1: "1 service found", foundN: "{n} services found",
     emptyA: "No services match “{q}”. Try another word, or", emptyB: "see every service",
-    types: "Types of service", goTo: "Go to:", chooseType: "Choose a type of service",
-    small: "Prices are in Australian dollars and can change. “How long it lasts” is a general guide. Prices from our December 2026 menu.",
+    types: "Types of service",
+    small: "Prices are in Australian dollars and can change. How long a service lasts is a general guide. Prices from our December 2026 menu.",
+    details: "see details", gets: "What you get", addLong: "Add to my choices", addedLong: "Added to my choices",
     close: "Close",
     pFrom: "From ${n}", pAdd: "+${n}", pEach: "+${n} each",
     nFrom: "starting price", nAdd: "added on",
     sFixed: "{n} dollars", sFrom: "from {n} dollars", sAdd: "{n} dollars added to your main service", sEach: "{n} dollars each, added to your main service",
     back: "BACK",
     add: "Add", addSr: "Add {name} to my choices", added: "Added", addedSr: "Added: {name}. Tap to remove",
-    what: "What is it?", lasts: "How long it lasts", goodFor: "Good for",
     catFrom: "{short}, from ${n}",
     count1: "1 service chosen", countN: "{n} services chosen",
     est: "Estimated ${n}", estFrom: "Estimated from ${n}",
@@ -372,9 +432,10 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   /* the menu in the chosen language (English wherever a translation is missing) */
   let CATS, ALL, byId;
   function localise() {
-    const cs = P.cats || {}, sv = P.svc || {}, tm = P.time || {};
-    CATS = BASE_CATS.map((c) => ({ ...c, en: c, ...pick(cs[c.id], ["name", "short", "what", "lasts", "goodFor", "note"]),
-      services: c.services.map((s) => { const x = sv[s.id] || []; return { ...s, en: s, name: nb(x[0] || s.name), desc: x[1] || s.desc, time: s.time && (tm[s.time] || s.time) }; }) }));
+    const cs = P.cats || {}, sv = P.svc || {}, tm = P.time || {}, bu = P.bul || {};
+    const bul = (list) => (list || []).map((b) => bu[b] || b);   // bullets are translated by their English words
+    CATS = BASE_CATS.map((c) => ({ ...c, en: c, ...pick(cs[c.id], ["name", "short"]), points: bul(c.points),
+      services: c.services.map((s) => { const x = sv[s.id] || []; return { ...s, en: s, name: nb(x[0] || s.name), gets: bul(s.gets), time: s.time && (tm[s.time] || s.time) }; }) }));
     CATS.forEach((c) => { c.name = nb(c.name); });
     ALL = CATS.flatMap((c) => c.services.map((s) => ({ ...s, cat: c })));
     byId = Object.fromEntries(ALL.map((s) => [s.id, s]));
@@ -464,10 +525,14 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
 
   /* ---------- building blocks ---------- */
   const timeHTML = (s) => (s.time ? `<p class="time">${ICON.clock}${esc(s.time)}</p>` : "");
+  /* the whole card is the name's button (it opens the details); Add sits above it */
   const row = (s) => `<li class="row${added(s)}" data-card="${s.id}">
       ${thumb(s)}
-      <div><p class="rline"><span class="rname">${esc(s.name)}</span><span class="lead" aria-hidden="true"></span>${priceHTML(s)}</p>${timeHTML(s)}<p class="rdesc">${esc(s.desc)}</p></div>
-      ${addBtn(s)}
+      <div class="rbody${s.time ? "" : " no-time"}">
+        <p class="rline"><button class="open" type="button" data-open="${s.id}" aria-haspopup="dialog">${esc(s.name)}<span class="vh">, ${esc(t("details"))}</span></button><span class="lead" aria-hidden="true"></span>${priceHTML(s)}</p>
+        <ul class="gets">${s.gets.map((g) => `<li>${esc(g)}</li>`).join(" ")}</ul>
+        ${timeHTML(s)}${addBtn(s)}
+      </div>
     </li>`;
 
   /* ---------- the price list ---------- */
@@ -475,41 +540,42 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
     if (!en.isIntersecting) return;
     const id = en.target.id.replace("cat-", "");
     document.querySelectorAll("#jump-chips a").forEach((a) => a.setAttribute("aria-current", String(a.getAttribute("href") === "#cat-" + id)));
-    $("#jump-sel").value = id;
     placeJumpInk();
+    showChip();
   }), { rootMargin: "-30% 0px -60% 0px" });
+  /* keep the current type's chip in view: the bar scrolls sideways, never the page */
+  const showChip = () => {
+    const sc = $("#jump-scroll"), a = $('#jump-chips a[aria-current="true"]');
+    if (!a || sc.scrollWidth <= sc.clientWidth) return;
+    sc.scrollTo({ left: a.offsetLeft - (sc.clientWidth - a.offsetWidth) / 2, behavior: moving() ? "smooth" : "auto" });
+  };
   const placeJumpInk = () => {
     const chips = [...document.querySelectorAll("#jump-chips a")], spans = $("#jump-ink").children;
     chips.forEach((a, i) => { if (spans[i]) spans[i].hidden = a.hidden; });
     inkTo($("#jump-ink"), $("#jump-track"), chips.find((a) => a.getAttribute("aria-current") === "true"));
   };
   function renderMenu() {
-    const was = $("#jump-sel").value;
     const cur = $('#jump-chips a[aria-current="true"]')?.getAttribute("href");
     $("#jump-chips").innerHTML = CATS.map((c) => `<a href="#cat-${c.id}"${cur === "#cat-" + c.id ? ' aria-current="true"' : ""}>${esc(c.name)}</a>`).join("");
     $("#jump-ink").innerHTML = CATS.map((c) => `<span>${esc(c.name)}</span>`).join("");
-    $("#jump-sel").innerHTML = `<option value="">${esc(t("chooseType"))}</option>` + CATS.map((c) => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
-    $("#jump-sel").value = was;
     io.disconnect();
     $("#cats").innerHTML = CATS.map((c) => `<section class="cat" id="cat-${c.id}" aria-labelledby="h-${c.id}">
-        <div class="cat-side">
+        <div class="cat-head">
           <h3 id="h-${c.id}">${esc(c.name)}</h3>
           <p class="short">${esc(t("catFrom", { short: c.short, n: c.from }))}</p>
-          <dl><div><dt>${esc(t("what"))}</dt><dd>${esc(c.what)}</dd></div><div><dt>${esc(t("goodFor"))}</dt><dd>${esc(c.goodFor)}</dd></div><div><dt>${esc(t("lasts"))}</dt><dd>${esc(c.lasts)}</dd></div></dl>
-          ${c.note ? `<p class="note">${esc(c.note)}</p>` : ""}
+          ${c.points.length ? `<ul class="pts">${c.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
         </div>
         <ul class="rows">${c.services.map(row).join("")}</ul>
       </section>`).join("");
     document.querySelectorAll(".cat").forEach((s) => io.observe(s));
   }
-  $("#jump-sel").addEventListener("change", (e) => { if (e.target.value) location.hash = "cat-" + e.target.value; });
 
   /* ---------- search ----------
      Matches the chosen language and English, so "gel" or "BIAB" works in every language.
      Accents are ignored ("mong" finds "móng"); Chinese, Japanese and Korean need no spaces. */
   const norm = (x) => String(x).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^\p{L}\p{M}\p{N}$+/ ]+/gu, " ");
   let hay = {};
-  const index = () => { hay = Object.fromEntries(ALL.map((s) => [s.id, norm([s.name, s.desc, s.cat.name, s.cat.short, s.en.name, s.en.desc, s.cat.en.name, s.cat.en.short].join(" "))])); };
+  const index = () => { hay = Object.fromEntries(ALL.map((s) => [s.id, norm([s.name, ...s.gets, s.cat.name, s.cat.short, s.en.name, ...s.en.gets, s.cat.en.name, s.cat.en.short].join(" "))])); };
   const q = $("#q");
   function search() {
     const words = norm(q.value).split(" ").filter(Boolean);
@@ -526,7 +592,6 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       });
       $("#cat-" + c.id).hidden = !shown;
       $(`#jump-chips a[href="#cat-${c.id}"]`).hidden = !shown;
-      $(`#jump-sel option[value="${c.id}"]`).hidden = !shown;
       n += shown;
     });
     $("#cats").classList.toggle("searching", words.length > 0);
@@ -599,19 +664,44 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       <div class="c-acts"><button class="btn btn-dark" type="button" data-close>${esc(t("keep"))}</button><button class="btn btn-line" type="button" id="c-clear">${esc(t("clear2"))}</button></div>`
       : `<p class="c-note" style="font-size:1.05rem">${esc(t("empty"))}</p><div class="c-acts"><button class="btn btn-dark" type="button" data-close>${esc(t("keep"))}</button></div>`}`;
   }
-  const dlg = $("#dlg-choices");
+  const dlg = $("#dlg-choices"), dlgSvc = $("#dlg-svc");
+  const sheet = matchMedia("(max-width: 640px)");
   $("#ch-open").addEventListener("click", () => { renderChoices(); dlg.showModal(); });
-  /* closing is quicker and quieter than opening */
-  function closeDlg() {
-    if (!dlg.open || dlg.dataset.closing) return;
-    if (!moving()) { dlg.close(); return; }
-    dlg.dataset.closing = "1";
-    const o = { duration: 200, easing: EASE_IN, fill: "forwards" };
-    const a = dlg.animate([{ opacity: 1 }, { opacity: 0, translate: "0 10px", scale: "0.985" }], o);
-    try { dlg.animate([{ opacity: 1 }, { opacity: 0 }], { ...o, pseudoElement: "::backdrop" }); } catch (err) {}
-    a.finished.then(() => { dlg.close(); dlg.getAnimations({ subtree: true }).forEach((x) => x.cancel()); delete dlg.dataset.closing; });
+  /* closing is quicker and quieter than opening; on a phone the service sheet drops back down */
+  function closeDlg(d = dlg) {
+    if (!d.open || d.dataset.closing) return;
+    if (!moving()) { d.close(); return; }
+    d.dataset.closing = "1";
+    const down = d === dlgSvc && sheet.matches;
+    const o = { duration: down ? 240 : 200, easing: EASE_IN, fill: "forwards" };
+    const a = d.animate(down ? [{ translate: "0 0" }, { translate: "0 100%" }] : [{ opacity: 1 }, { opacity: 0, translate: "0 10px", scale: "0.985" }], o);
+    try { d.animate([{ opacity: 1 }, { opacity: 0 }], { ...o, pseudoElement: "::backdrop" }); } catch (err) {}
+    a.finished.then(() => { d.close(); d.getAnimations({ subtree: true }).forEach((x) => x.cancel()); delete d.dataset.closing; });
   }
-  dlg.addEventListener("cancel", (e) => { if (moving()) { e.preventDefault(); closeDlg(); } });
+  [dlg, dlgSvc].forEach((d) => d.addEventListener("cancel", (e) => { if (moving()) { e.preventDefault(); closeDlg(d); } }));
+
+  /* ---------- one service, in full ---------- */
+  let showing = null;
+  function renderSvc() {
+    const s = byId[showing]; if (!s) return;
+    const media = s.area ? waxSVG(s.area, "") : `<img src="${s.photo}" alt="" decoding="async">`;
+    $("#sv-body").innerHTML = `<div class="sv-media">${media}</div>
+      <div class="sv-body">
+        <p class="sv-cat">${esc(s.cat.name)}</p>
+        <h2 id="sv-title">${esc(s.name)}</h2>
+        <div class="sv-meta">${priceHTML(s)}${timeHTML(s)}</div>
+        <h3>${esc(t("gets"))}</h3>
+        <ul class="sv-gets">${s.gets.map((g) => `<li>${ICON.tick}<span>${esc(g)}</span></li>`).join("")}</ul>
+        <button class="btn sv-add" type="button" data-add="${s.id}" aria-pressed="${isOn(s.id)}"><span class="off">${ICON.plus}${esc(t("addLong"))}</span><span class="on">${ICON.tick}${esc(t("addedLong"))}</span></button>
+      </div>`;
+  }
+  document.addEventListener("click", (e) => {
+    const o = e.target.closest("[data-open]"); if (!o) return;
+    showing = o.dataset.open; renderSvc();
+    dlgSvc.showModal(); dlgSvc.scrollTop = 0;
+  });
+  dlgSvc.addEventListener("click", (e) => { if (e.target === dlgSvc || e.target.closest("[data-close]")) closeDlg(dlgSvc); });
+
   dlg.addEventListener("click", (e) => {
     if (e.target === dlg || e.target.closest("[data-close]")) { closeDlg(); return; }
     const r = e.target.closest("[data-remove]");
@@ -661,13 +751,14 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       $("#lang-sel").value = code;
       localise(); paintStatic(); renderMenu(); index(); search(); renderBar();
       if (dlg.open) renderChoices();
+      if (dlgSvc.open) renderSvc();
       placeJumpInk();
     };
     /* a switch after the first paint cross-fades and keeps the row you were reading in place */
     if (!$("#cats").firstChild) paint();
     else {
       const keep = keepPlace();   // find the row before the cross-fade starts: it blocks hit-testing
-      if (moving() && document.startViewTransition && !dlg.open) document.startViewTransition(() => { paint(); keep(); });
+      if (moving() && document.startViewTransition && !dlg.open && !dlgSvc.open) document.startViewTransition(() => { paint(); keep(); });
       else { paint(); keep(); }
     }
     if (remember) try { localStorage.setItem("glam-lang", code); } catch (e) {}
@@ -686,7 +777,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
       if (now && !now.hidden && scrollY > 0) window.scrollTo({ top: docTop(now) - before, behavior: "instant" });
     };
   }
-  addEventListener("resize", placeJumpInk);
+  addEventListener("resize", () => { placeJumpInk(); showChip(); });
   document.fonts?.ready.then(placeJumpInk);
 
   /* first visit: the language this device asks for, if we have it; then whatever was picked last */
@@ -701,6 +792,7 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
     let idle;
     const reset = () => {
       if (dlg.open) dlg.close();
+      if (dlgSvc.open) dlgSvc.close();
       [...chosen].forEach((id) => setChosen(id, false));
       clearSearch();
       setLang("en", false).then(() => window.scrollTo({ top: 0, behavior: "auto" }));
