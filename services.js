@@ -12,6 +12,8 @@
    photo:      a file in the img/ folder. To use a new photo, put it in
                img/ and change the file name here.
    area:       waxing only: which body area the diagram highlights.
+   time:       optional: how long it takes, shown with a clock, for example
+               time: "About 45 min, 55 min with shellac"
    ===================================================================== */
 
 /* Salons and opening hours: not shown on the page at the moment. */
@@ -67,22 +69,22 @@ window.CATEGORIES = [
     short: "Manicures and pedicures",
     photo: "img/hand-scrub.webp",
     alt: "A hand with natural pink nails during a sugar scrub",
-    what: "A manicure is care for your hands and fingernails. A pedicure is the same for your feet and toenails. Both include shaping, cuticle care and a massage, and you can finish with no polish, normal polish or gel colour.",
+    what: "A manicure is care for your hands and fingernails. A pedicure is the same for your feet and toenails. Both include cuticle care and a massage, and you can finish with no polish, normal polish or gel colour.",
     lasts: "Normal polish usually lasts about a week. Gel colour usually lasts 2 to 3 weeks without chipping.",
     goodFor: "Neat, cared-for hands and feet, and a relaxing hour for yourself.",
     services: [
       { id: "gel-manicure", name: "Gel Manicure", price: 40, priceType: "fixed", photo: "img/nails-mocha-gel.webp",
         desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage, finished in your choice of gel colour." },
       { id: "gel-spa-pedicure", name: "Gel Spa Pedicure", price: 60, priceType: "fixed", photo: "img/gold-water.webp",
-        desc: "A relaxing foot soak, exfoliating scrub, heel care and massage, finished in your choice of gel colour." },
+        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in your choice of gel colour." },
       { id: "manicure-no-polish", name: "Manicure – No Polish", price: 25, priceType: "fixed", photo: "img/nails-care-tools.webp",
         desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage. A clean, natural look with no polish." },
       { id: "manicure-normal-polish", name: "Manicure + Normal Polish", price: 28, priceType: "fixed", photo: "img/hand-scrub.webp",
         desc: "Beautifully shaped nails, cuticle care and a relaxing hand massage, finished in your choice of classic polish." },
       { id: "pedicure-no-polish", name: "Pedicure – No Polish", price: 40, priceType: "fixed", photo: "img/gold-water.webp",
-        desc: "A relaxing soak, nail and cuticle care, exfoliating scrub, heel care and massage. Clean and natural, with no polish." },
+        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap. No polish." },
       { id: "spa-pedicure-normal-polish", name: "Spa Pedicure + Normal Polish", price: 45, priceType: "fixed", photo: "img/gold-water.webp",
-        desc: "A relaxing soak, nail and cuticle care, exfoliating scrub, heel care and massage, finished in your choice of normal polish." },
+        desc: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in your choice of normal polish." },
       { id: "extra-deluxe", name: "Extra Deluxe Treatment", price: 20, priceType: "fixed", photo: "img/hand-scrub.webp",
         desc: "An indulgent upgrade with an organic detox soak, sugar scrub and collagen mask. Add it to any manicure or pedicure." },
       { id: "glove-sock", name: "Extra Glove / Sock Treatment", price: 14, priceType: "fixed", photo: "img/nails-care-tools.webp",
@@ -149,12 +151,12 @@ window.CATEGORIES = [
     lasts: "Usually 3 to 4 weeks. Most people come back for a refill as their nails grow.",
     goodFor: "Thin, soft or breaking nails, and growing your own nails longer.",
     services: [
-      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", photo: "img/nails-natural-builder.webp",
-        desc: "A manicure with strengthening builder gel on your natural nails, finished in your choice of gel colour." },
-      { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", photo: "img/nails-long-almond.webp",
-        desc: "A manicure with BIAB extensions for added length and strength, finished in your choice of gel colour." },
-      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", photo: "img/nails-nude-sparkle.webp",
-        desc: "Your existing BIAB refreshed and rebalanced as your nails grow, finished in your choice of gel colour." },
+      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", time: "About 45 min, 55 min with shellac", photo: "img/nails-natural-builder.webp",
+        desc: "Cuticle care and strengthening builder gel on your own nails, shaped and finished in your choice of gel colour." },
+      { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", time: "About 50 min, 60 min with shellac", photo: "img/nails-long-almond.webp",
+        desc: "Tips for extra length, cuticle care and builder gel, shaped and finished in your choice of gel colour." },
+      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", time: "About 40 min, 50 min with shellac", photo: "img/nails-nude-sparkle.webp",
+        desc: "Your old colour removed, cuticle care and a fresh layer of builder gel, shaped and finished in your choice of gel colour." },
       { id: "biab-removal-redone", name: "BIAB Gel Removal & Redone", price: 10, priceType: "add", photo: "img/nails-filing.webp",
         desc: "Removal of your existing BIAB before a fresh BIAB service. This is added to the price of your new BIAB service." },
       { id: "biab-removal", name: "BIAB Gel Removal Only", price: 15, priceType: "fixed", photo: "img/nails-care-tools.webp",
@@ -213,15 +215,15 @@ window.CATEGORIES = [
     goodFor: "Long nails, strong shapes, and nail art that needs a solid base.",
     services: [
       { id: "acrylic-full-set", name: "Full Set Acrylic with Extension", price: 65, priceType: "fixed", photo: "img/nails-long-almond.webp",
-        desc: "Classic acrylic extensions for added length and strength, finished in your choice of gel colour." },
+        desc: "Tips for length, built up with acrylic, shaped and finished in your choice of gel colour." },
       { id: "acrylic-ombre-full", name: "Full Set Ombre on Acrylic", price: 75, priceType: "fixed", photo: "img/nails-ombre.webp",
-        desc: "A full set of acrylic extensions finished with our signature soft ombre blend." },
+        desc: "Tips for length, built up with acrylic, shaped and finished with a soft ombre blend." },
       { id: "acrylic-overlay", name: "Overlay Acrylic", price: 60, priceType: "fixed", photo: "img/nails-natural-builder.webp",
         desc: "Strength and structure over your natural nails with a smooth acrylic overlay, with no added length." },
       { id: "acrylic-refill", name: "Acrylic Refill + Gel Colour", price: 55, priceType: "fixed", photo: "img/nails-mocha-gel.webp",
-        desc: "Your existing acrylic refreshed and rebalanced as your nails grow, finished in your choice of gel colour." },
+        desc: "Your old colour removed and your set built back up, shaped and finished in your choice of gel colour." },
       { id: "acrylic-ombre-refill", name: "Refill Ombre on Acrylic", price: 60, priceType: "fixed", photo: "img/nails-ombre.webp",
-        desc: "Your existing acrylic refreshed and rebalanced with a soft ombre finish." },
+        desc: "Your old colour removed and your set built back up, shaped and finished with a soft ombre blend." },
       { id: "acrylic-removal-redone", name: "Acrylic Removal & Redone", price: 15, priceType: "add", photo: "img/nails-filing.webp",
         desc: "Removal of your existing acrylic before a fresh acrylic service. This is added to the price of your new set." },
       { id: "acrylic-removal", name: "Acrylic Removal Only", price: 20, priceType: "fixed", photo: "img/nails-care-tools.webp",
@@ -341,15 +343,15 @@ window.CHOOSER = [
     ask: "How would you like your toenails finished?",
     options: [
       { label: "Clean and natural", hint: "No polish", best: "pedicure-no-polish",
-        why: "A relaxing soak, nail and cuticle care, scrub, heel care and massage, with no polish.",
+        why: "Cuticle care, a foot scrub, massage and a warm towel wrap, with no polish.",
         also: [{ id: "toe-cbs-no-polish", why: "Only need your toenails cut and shaped?" }],
         extras: ["extra-deluxe", "glove-sock"] },
       { label: "Normal polish", hint: "Usually lasts about a week", best: "spa-pedicure-normal-polish",
-        why: "Soak, scrub, heel care and massage, finished in normal polish. Normal polish usually lasts about a week.",
+        why: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in normal polish. Normal polish usually lasts about a week.",
         also: [{ id: "toe-cbs-polish", why: "Only need a quick tidy and polish?" }],
         extras: ["extra-deluxe", "glove-sock"] },
       { label: "Gel colour", hint: "Usually lasts 2 to 3 weeks", best: "gel-spa-pedicure",
-        why: "The full spa pedicure (soak, scrub, heel care and massage), finished in gel colour.",
+        why: "Cuticle care, a foot scrub, massage and a warm towel wrap, finished in gel colour.",
         also: [{ id: "gel-toe-nails", why: "Only want gel colour on your toenails?" },
                { id: "toe-gel-full-set", why: "Would you like longer toenails?" }],
         extras: ["extra-deluxe", "glove-sock"] }
