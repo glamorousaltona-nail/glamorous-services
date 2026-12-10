@@ -106,11 +106,11 @@ window.CATEGORIES = [
     note: "Normal polish takes 15 to 20 minutes to dry before you go.",
     goodFor: "A full pamper, a special occasion, or before a holiday.",
     services: [
-      { id: "gel-pedi-gel-mani", name: "Gel Pedicure & Gel Manicure", price: 99, priceType: "fixed", photo: "img/nails-nude-sparkle.webp",
+      { id: "gel-pedi-gel-mani", name: "Gel Pedicure & Gel Manicure", price: 99, priceType: "fixed", time: "About 85 to 110 min", photo: "img/nails-nude-sparkle.webp",
         desc: "The perfect pairing for beautifully polished hands and feet, finished in your choice of gel colour." },
-      { id: "pedi-mani-no-polish", name: "Pedicure & Manicure – No Polish", price: 60, priceType: "fixed", photo: "img/hand-scrub.webp",
+      { id: "pedi-mani-no-polish", name: "Pedicure & Manicure – No Polish", price: 60, priceType: "fixed", time: "About 45 to 50 min", photo: "img/hand-scrub.webp",
         desc: "Complete hand and foot care with a natural look and no polish." },
-      { id: "pedi-mani-normal-polish", name: "Pedicure & Manicure + Normal Polish", price: 65, priceType: "fixed", photo: "img/nails-care-tools.webp",
+      { id: "pedi-mani-normal-polish", name: "Pedicure & Manicure + Normal Polish", price: 65, priceType: "fixed", time: "About 65 to 80 min, plus 15 to 20 min to dry", photo: "img/nails-care-tools.webp",
         desc: "Complete hand and foot care, finished in your choice of normal polish." }
     ]
   },
