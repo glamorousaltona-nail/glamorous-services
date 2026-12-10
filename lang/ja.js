@@ -1,8 +1,9 @@
 /* 日本語 (Japanese). English is in services.js and index.html; anything missing here shows in English.
-   svc: service id -> [name, description]. chooser: question id, and "question id:service id" for each answer. */
+   time: appointment times, by the English text in services.js. svc: service id -> [name, description].
+   chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "すっきりナチュラル", hint: "カラーなし" };
-const normal = { label: "通常のポリッシュ", hint: "持ちは約 1 週間" };
+const normal = { label: "通常のポリッシュ", hint: "持ちは数日" };
 const gel = { label: "ジェルカラー", hint: "持ちは約 2〜3 週間" };
 const refillNote = "今のネイルと同じ種類のリフィルを選んでください。";
 const redoNote = "オフの後すぐに新しくつけますか？「オフ＆付け替え」は新しいセットの料金に加算されます。";
@@ -12,10 +13,10 @@ ui: {
   title: "メニューと料金 | Glamorous Nails & Beauty",
   logo: "Glamorous Nails & Beauty、ページの先頭へ",
   language: "言語",
-  h1: "今日はどうなさいますか？",
-  intro: "ひとつ選ぶと、ぴったりのメニューを料金と一緒にご案内します。決まっている方は",
-  seeAll: "全メニューの料金を見る",
-  menuH: "全メニューと料金",
+  menuH: "メニューと料金",
+  searchLabel: "メニューを探す", searchPh: "例：ジェル、ペディキュア、眉", clear: "クリア",
+  found1: "1 件見つかりました", foundN: "{n} 件見つかりました",
+  emptyA: "「{q}」に合うメニューはありません。別の言葉で探すか、", emptyB: "すべてのメニューを見る",
   legFixed: "表示どおりの料金", legFrom: "最低料金（〜）", legAdd: "メインのメニューに追加",
   types: "メニューの種類", goTo: "移動：", chooseType: "メニューの種類を選ぶ",
   small: "料金はオーストラリアドルで、変更になる場合があります。「持ち」は一般的な目安です。2026 年 12 月のメニューの料金です。",
@@ -24,16 +25,8 @@ ui: {
   nFrom: "最低料金", nAdd: "追加料金",
   sFixed: "{n} ドル", sFrom: "{n} ドルから", sAdd: "{n} ドル、メインのメニューに追加", sEach: "1 つ {n} ドル、メインのメニューに追加",
   back: "背中",
-  diagram: "ワックスする部位の図：{name}",
   add: "追加", addSr: "{name}をマイリストに追加", added: "追加済み", addedSr: "追加済み：{name}。タップで取り消し",
   what: "どんなもの？", lasts: "持ち", goodFor: "おすすめの方",
-  chooseWhat: "ご希望のメニューを選んでください",
-  youChose: "選んだもの", change: "変更", again: "最初から",
-  saving: "別々に予約するより ${diff} お得です（別々だと ${sum}）。",
-  suggestion: "おすすめ：{name}", suits: "いちばんのおすすめ",
-  also: "こちらもおすすめ", extras: "一緒に追加できるもの",
-  one: "こちらがおすすめです", many: "この {n} つから選べます",
-  resSub: "それぞれに料金が表示されています。ご希望のものを追加してください。",
   catFrom: "{short}、${n}〜",
   count1: "1 件選択中", countN: "{n} 件選択中",
   est: "目安 ${n}", estFrom: "目安 ${n}〜",
@@ -42,36 +35,25 @@ ui: {
   total: "合計の目安", tot: "${n}", totFrom: "${n}〜",
   cNote: "「〜」や「+」がついた料金はデザインによって変わります。施術の前にスタッフが最終料金をお伝えします。",
   cShow: "サロンにいらっしゃいますか？この画面を受付のスタッフに見せてください。",
-  keep: "続けて見る", clear: "マイリストを空にする",
+  keep: "続けて見る", clear2: "マイリストを空にする",
   empty: "まだ何も選んでいません。気になるメニューの「追加」を押してください。"
-},
-alt: {
-  "img/hand-scrub.webp": "シュガースクラブ中の、自然なピンクの爪の手",
-  "img/nails-mocha-gel.webp": "つやのあるモカブラウンの爪の手",
-  "img/gold-water.webp": "温かい金色のお湯",
-  "img/nails-care-tools.webp": "整ったヌードカラーの爪の手と、ネイルケアの道具",
-  "img/nails-filing.webp": "ネイルファイルで形を整えている爪",
-  "img/nails-nude-sparkle.webp": "サテンの上の、やわらかなヌードカラーの爪の両手",
-  "img/nails-gel-kit.webp": "ジェルポリッシュのボトルと道具、そばにモカ色の爪の手",
-  "img/nails-natural-builder.webp": "短く自然なヌードカラーの爪の手",
-  "img/nails-long-almond.webp": "つやのあるピーチ色の長いアーモンド形の爪",
-  "img/nails-ombre.webp": "ピンクから白へのやわらかなグラデーションのアーモンド形の爪",
-  "img/nails-art-flowers.webp": "小さな花が描かれた爪"
 },
 cats: {
   "hand-foot": { name: "ハンド＆フットケア", short: "マニキュアとペディキュア",
     what: "マニキュアは手と手の爪のケア、ペディキュアは足と足の爪のケアです。どちらも甘皮ケアとマッサージ付きで、仕上げはカラーなし、通常のポリッシュ、ジェルカラーから選べます。",
-    lasts: "通常のポリッシュの持ちは約 1 週間です。ジェルカラーは約 2〜3 週間、欠けずに持ちます。",
-    goodFor: "手足をきれいに整えたい方、自分のためにゆっくりした 1 時間を過ごしたい方。" },
+    lasts: "通常のポリッシュの持ちは数日です。ジェルカラーは約 2〜3 週間、欠けずに持ちます。",
+    goodFor: "手足をきれいに整えたい方、自分のためにひと息つきたい方。",
+    note: "通常のポリッシュは、お帰り前に 15〜20 分ほど乾かす時間が必要です。 オプションを追加すると、少し時間が長くなることがあります。" },
   "packages": { name: "セットメニュー", short: "手と足を一緒に",
     what: "マニキュアとペディキュアを一緒に受けるセットで、別々に予約するよりお得です。",
-    lasts: "通常のポリッシュの持ちは約 1 週間です。ジェルカラーは約 2〜3 週間です。",
-    goodFor: "全身ご褒美ケア、特別な日、旅行の前に。" },
+    lasts: "通常のポリッシュの持ちは数日です。ジェルカラーは約 2〜3 週間です。",
+    goodFor: "全身ご褒美ケア、特別な日、旅行の前に。",
+    note: "通常のポリッシュは、お帰り前に 15〜20 分ほど乾かす時間が必要です。" },
   "toes-natural": { name: "足の爪と自爪のケア", short: "手早いお手入れと足のジェル",
     what: "自爪のための手早くシンプルなメニューです。カット、バフ、形を整えて、カラーありかなしを選べます。足の爪のジェルカラーやジェルの長さ出しもあります。",
     lasts: "お手入れ後は爪が伸びるまできれいに保てます。足の爪のジェルカラーは約 2〜3 週間持ちます。",
     goodFor: "爪を短くきれいに保ちたい方、本格的なケアの合間に手早く整えたい方。",
-    note: "キッズメニューは 13 歳以下のお子さま向けです。14 歳以上は大人の通常料金になります。" },
+    note: "通常のポリッシュは、お帰り前に 15〜20 分ほど乾かす時間が必要です。 キッズメニューは 13 歳以下のお子さま向けです。14 歳以上は大人の通常料金になります。" },
   "biab": { name: "BIAB ジェル", short: "自爪をもっと丈夫に",
     what: "BIAB は「Builder In A Bottle」の略です。厚みのあるジェルを自爪に塗って強くするので、折れずに伸ばせます。少しだけ長さを出すこともできます。",
     lasts: "約 3〜4 週間です。爪が伸びたらリフィルに来られる方がほとんどです。",
@@ -91,11 +73,26 @@ cats: {
   "nail-art": { name: "ネイルアートとオプション", short: "仕上げのひと工夫",
     what: "ネイルメニューに追加するオプションです。フレンチ、ミラーの輝き、きらめき、手描きのデザインなど。「+」のついた料金はメインのメニューの料金に加算されます。",
     lasts: "ベースのネイルメニューと同じだけ持ちます。",
-    goodFor: "誕生日、結婚式、旅行、またはなんとなく気分を上げたい日に。" },
+    goodFor: "誕生日、結婚式、旅行、またはなんとなく気分を上げたい日に。",
+    note: "オプションごとに施術時間が少し長くなります。どのくらいかはデザインによるので、お尋ねください。" },
   "waxing": { name: "ワックス脱毛", short: "顔もボディもなめらかに",
     what: "温かいワックスを肌に塗ってはがし、毛を根元から取り除きます。それぞれの図にワックスする部位が示されています。",
     lasts: "毛の伸びる速さによりますが、約 3〜6 週間です。",
     goodFor: "シェービングより長く続く、なめらかな肌に。" }
+},
+time: {
+  "About 35 to 50 min": "約 35〜50 分",
+  "About 50 to 60 min": "約 50〜60 分",
+  "About 15 to 20 min": "約 15〜20 分",
+  "About 25 to 35 min, plus 15 to 20 min to dry": "約 25〜35 分、乾燥に 15〜20 分",
+  "About 30 min": "約 30 分",
+  "About 40 to 45 min, plus 15 to 20 min to dry": "約 40〜45 分、乾燥に 15〜20 分",
+  "About 1 hr to 1 hr 20 min": "約 1 時間〜1 時間 20 分",
+  "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry": "約 1 時間〜1 時間 20 分、乾燥に 15〜20 分",
+  "About 45 min, 55 min with shellac": "約 45 分、シェラックありで 55 分",
+  "About 50 min, 60 min with shellac": "約 50 分、シェラックありで 60 分",
+  "About 40 min, 50 min with shellac": "約 40 分、シェラックありで 50 分",
+  "About 40 to 45 min": "約 40〜45 分"
 },
 svc: {
   "gel-manicure": ["ジェルマニキュア", "爪の形を美しく整え、甘皮ケアとリラックスできるハンドマッサージ。お好きなジェルカラーで仕上げます。"],
@@ -166,11 +163,11 @@ svc: {
 chooser: {
   "hands": { label: "手", hint: "マニキュア", ask: "爪の仕上げはどうしますか？" },
   "hands:manicure-no-polish": { ...clean, why: "形を整え、甘皮ケアとリラックスできるハンドマッサージ。カラーなしの清潔でナチュラルな仕上がりです。", also: ["カットと形整えだけでいいですか？"] },
-  "hands:manicure-normal-polish": { ...normal, why: "形を整え、甘皮ケアとハンドマッサージ。お好きなポリッシュで仕上げます。通常のポリッシュの持ちは約 1 週間です。", also: ["手早くお手入れとポリッシュだけでいいですか？"] },
+  "hands:manicure-normal-polish": { ...normal, why: "形を整え、甘皮ケアとハンドマッサージ。お好きなポリッシュで仕上げます。通常のポリッシュの持ちは数日です。", also: ["手早くお手入れとポリッシュだけでいいですか？"] },
   "hands:gel-manicure": { ...gel, why: "欠けにくく、つやが続くカラー。形整え、甘皮ケア、リラックスできるハンドマッサージ付きです。", also: ["爪がやわらかい、折れやすい？ BIAB ならカラーの下から強くします。"] },
   "feet": { label: "足", hint: "ペディキュア", ask: "足の爪の仕上げはどうしますか？" },
   "feet:pedicure-no-polish": { ...clean, why: "甘皮ケア、フットスクラブ、マッサージ、温かいタオルラップ。カラーはなしです。", also: ["足の爪のカットと形整えだけでいいですか？"] },
-  "feet:spa-pedicure-normal-polish": { ...normal, why: "甘皮ケア、フットスクラブ、マッサージ、温かいタオルラップ。ポリッシュで仕上げます。通常のポリッシュの持ちは約 1 週間です。", also: ["手早くお手入れとポリッシュだけでいいですか？"] },
+  "feet:spa-pedicure-normal-polish": { ...normal, why: "甘皮ケア、フットスクラブ、マッサージ、温かいタオルラップ。ポリッシュで仕上げます。通常のポリッシュの持ちは数日です。", also: ["手早くお手入れとポリッシュだけでいいですか？"] },
   "feet:gel-spa-pedicure": { ...gel, why: "甘皮ケア、フットスクラブ、マッサージ、温かいタオルラップ。ジェルカラーで仕上げます。", also: ["足の爪にジェルカラーだけでいいですか？", "足の爪を長くしたいですか？"] },
   "both": { label: "手と足", hint: "セット料金", ask: "仕上げはどうしますか？" },
   "both:pedi-mani-no-polish": { ...clean, why: "マニキュアとペディキュアを一緒に。カラーはなしです。" },

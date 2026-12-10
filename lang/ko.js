@@ -1,8 +1,9 @@
 /* 한국어 (Korean). English is in services.js and index.html; anything missing here shows in English.
-   svc: service id -> [name, description]. chooser: question id, and "question id:service id" for each answer. */
+   time: appointment times, by the English text in services.js. svc: service id -> [name, description].
+   chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "깔끔하고 자연스럽게", hint: "컬러 없음" };
-const normal = { label: "일반 폴리시", hint: "보통 1주일 정도 유지" };
+const normal = { label: "일반 폴리시", hint: "보통 며칠 유지" };
 const gel = { label: "젤 컬러", hint: "보통 2~3주 유지" };
 const refillNote = "지금 하고 계신 네일과 같은 종류의 리필을 선택하세요.";
 const redoNote = "제거 후 바로 새로 하시나요? ‘제거 및 재시술’ 비용은 새 세트 가격에 추가됩니다.";
@@ -12,10 +13,10 @@ ui: {
   title: "서비스 및 가격 | Glamorous Nails & Beauty",
   logo: "Glamorous Nails & Beauty, 맨 위로",
   language: "언어",
-  h1: "오늘은 무엇을 받고 싶으세요?",
-  intro: "하나를 고르시면 잘 맞는 서비스를 가격과 함께 보여 드려요. 원하는 게 이미 있으신가요?",
-  seeAll: "전체 가격 보기",
-  menuH: "전체 서비스와 가격",
+  menuH: "서비스와 가격",
+  searchLabel: "서비스 검색", searchPh: "예: 젤, 페디큐어, 눈썹", clear: "지우기",
+  found1: "서비스 1개를 찾았어요", foundN: "서비스 {n}개를 찾았어요",
+  emptyA: "‘{q}’에 맞는 서비스가 없어요. 다른 단어로 찾아보시거나", emptyB: "전체 서비스 보기",
   legFixed: "정가", legFrom: "시작 가격", legAdd: "기본 서비스에 추가",
   types: "서비스 종류", goTo: "바로 가기:", chooseType: "서비스 종류 선택",
   small: "가격은 호주 달러 기준이며 변경될 수 있어요. ‘유지 기간’은 일반적인 기준이에요. 2026년 12월 메뉴 기준 가격이에요.",
@@ -24,16 +25,8 @@ ui: {
   nFrom: "시작 가격", nAdd: "추가 요금",
   sFixed: "{n}달러", sFrom: "{n}달러부터", sAdd: "{n}달러, 기본 서비스에 추가", sEach: "개당 {n}달러, 기본 서비스에 추가",
   back: "등",
-  diagram: "왁싱 부위 그림: {name}",
   add: "추가", addSr: "{name}을(를) 내 선택에 추가", added: "추가됨", addedSr: "추가됨: {name}. 누르면 취소돼요",
   what: "어떤 서비스인가요?", lasts: "유지 기간", goodFor: "이런 분께 좋아요",
-  chooseWhat: "받고 싶은 서비스를 고르세요",
-  youChose: "선택한 항목", change: "변경", again: "처음부터 다시",
-  saving: "따로 예약하는 것보다 ${diff} 저렴해요 (따로 하면 ${sum}).",
-  suggestion: "추천 서비스: {name}", suits: "가장 잘 맞아요",
-  also: "이것도 살펴보세요", extras: "함께 추가하면 좋아요",
-  one: "이 서비스가 딱 맞아요", many: "이 {n}가지 중에서 고르세요",
-  resSub: "각 서비스에 가격이 나와 있어요. 원하시는 것을 추가하세요.",
   catFrom: "{short}, ${n}부터",
   count1: "서비스 1개 선택", countN: "서비스 {n}개 선택",
   est: "예상 ${n}", estFrom: "예상 ${n}부터",
@@ -42,36 +35,25 @@ ui: {
   total: "예상 합계", tot: "${n}", totFrom: "${n}부터",
   cNote: "‘부터’ 또는 ‘+’가 붙은 가격은 디자인에 따라 달라져요. 시작하기 전에 직원이 최종 가격을 확인해 드려요.",
   cShow: "매장에 계신가요? 이 화면을 카운터 직원에게 보여 주세요.",
-  keep: "계속 보기", clear: "내 선택 비우기",
+  keep: "계속 보기", clear2: "내 선택 비우기",
   empty: "아직 선택한 서비스가 없어요. 원하는 서비스에서 ‘추가’를 누르세요."
-},
-alt: {
-  "img/hand-scrub.webp": "슈거 스크럽 중인 자연스러운 핑크색 손톱의 손",
-  "img/nails-mocha-gel.webp": "윤기 나는 모카 브라운 손톱의 손",
-  "img/gold-water.webp": "따뜻한 황금빛 물",
-  "img/nails-care-tools.webp": "단정한 누드 톤 손톱의 손과 네일 케어 도구",
-  "img/nails-filing.webp": "네일 파일로 모양을 다듬는 손톱",
-  "img/nails-nude-sparkle.webp": "새틴 위에 놓인 부드러운 누드 톤 손톱의 두 손",
-  "img/nails-gel-kit.webp": "젤 폴리시 병과 도구, 옆에 모카색 손톱의 손",
-  "img/nails-natural-builder.webp": "짧고 자연스러운 누드 톤 손톱의 손",
-  "img/nails-long-almond.webp": "윤기 나는 피치색의 긴 아몬드형 손톱",
-  "img/nails-ombre.webp": "핑크에서 화이트로 부드럽게 이어지는 옴브레 아몬드형 손톱",
-  "img/nails-art-flowers.webp": "작은 꽃이 그려진 손톱"
 },
 cats: {
   "hand-foot": { name: "손발 케어", short: "매니큐어와 페디큐어",
     what: "매니큐어는 손과 손톱 케어, 페디큐어는 발과 발톱 케어예요. 둘 다 큐티클 케어와 마사지가 포함되고, 마무리는 컬러 없음, 일반 폴리시, 젤 컬러 중에서 고르실 수 있어요.",
-    lasts: "일반 폴리시는 보통 1주일 정도 유지돼요. 젤 컬러는 보통 2~3주 동안 벗겨지지 않아요.",
-    goodFor: "단정하게 관리된 손발, 그리고 나를 위한 편안한 한 시간." },
+    lasts: "일반 폴리시는 보통 며칠 유지돼요. 젤 컬러는 보통 2~3주 동안 벗겨지지 않아요.",
+    goodFor: "단정하게 관리된 손발, 그리고 나를 위한 편안한 휴식.",
+    note: "일반 폴리시는 가시기 전에 15~20분 정도 말려야 해요. 추가 트리트먼트를 하면 시간이 조금 더 걸릴 수 있어요." },
   "packages": { name: "패키지", short: "손과 발을 함께",
     what: "패키지는 매니큐어와 페디큐어를 함께 받는 것으로, 따로 예약하는 것보다 저렴해요.",
-    lasts: "일반 폴리시는 보통 1주일 정도 유지돼요. 젤 컬러는 보통 2~3주 유지돼요.",
-    goodFor: "제대로 된 휴식, 특별한 날, 또는 휴가 전에." },
+    lasts: "일반 폴리시는 보통 며칠 유지돼요. 젤 컬러는 보통 2~3주 유지돼요.",
+    goodFor: "제대로 된 휴식, 특별한 날, 또는 휴가 전에.",
+    note: "일반 폴리시는 가시기 전에 15~20분 정도 말려야 해요." },
   "toes-natural": { name: "발톱 및 자연 손톱 케어", short: "간단한 정리와 발톱 젤",
     what: "자연 손톱을 위한 빠르고 간단한 서비스예요. 커트, 버핑, 모양 정리를 하고 폴리시는 선택하실 수 있어요. 발톱 젤 컬러와 젤 연장도 있어요.",
     lasts: "정리하면 손톱이 자랄 때까지 단정하게 유지돼요. 발톱 젤 컬러는 보통 2~3주 유지돼요.",
     goodFor: "손톱을 짧고 단정하게 유지하거나, 정식 관리 사이에 빠르게 정돈하고 싶을 때.",
-    note: "키즈 서비스는 13세 이하 어린이용이에요. 14세 이상은 성인 일반 가격이 적용돼요." },
+    note: "일반 폴리시는 가시기 전에 15~20분 정도 말려야 해요. 키즈 서비스는 13세 이하 어린이용이에요. 14세 이상은 성인 일반 가격이 적용돼요." },
   "biab": { name: "BIAB 젤", short: "더 튼튼한 자연 손톱",
     what: "BIAB는 ‘Builder In A Bottle’의 줄임말이에요. 자연 손톱 위에 바르는 두꺼운 젤로 손톱을 튼튼하게 해 주어, 부러지지 않고 기를 수 있어요. 길이를 조금 더할 수도 있어요.",
     lasts: "보통 3~4주예요. 대부분 손톱이 자라면 리필하러 다시 오세요.",
@@ -91,11 +73,26 @@ cats: {
   "nail-art": { name: "네일 아트 및 추가 옵션", short: "마무리 포인트",
     what: "네일 서비스 위에 더하는 옵션이에요. 프렌치 팁, 미러 광택, 쉬머, 손으로 그리는 디자인 등. ‘+’가 붙은 가격은 기본 서비스 가격에 추가돼요.",
     lasts: "바탕이 되는 네일 서비스만큼 유지돼요.",
-    goodFor: "생일, 결혼식, 휴가, 아니면 그냥 기분 전환으로." },
+    goodFor: "생일, 결혼식, 휴가, 아니면 그냥 기분 전환으로.",
+    note: "추가 옵션마다 시술 시간이 조금씩 늘어나요. 얼마나 걸리는지는 디자인에 따라 다르니 물어봐 주세요." },
   "waxing": { name: "왁싱", short: "얼굴과 몸, 매끈한 피부",
     what: "따뜻한 왁스를 피부에 바른 뒤 떼어 내어 털을 뿌리째 제거해요. 각 그림에 왁싱 부위가 표시되어 있어요.",
     lasts: "털이 자라는 속도에 따라 보통 3~6주예요.",
     goodFor: "면도보다 오래가는 매끈한 피부." }
+},
+time: {
+  "About 35 to 50 min": "약 35~50분",
+  "About 50 to 60 min": "약 50~60분",
+  "About 15 to 20 min": "약 15~20분",
+  "About 25 to 35 min, plus 15 to 20 min to dry": "약 25~35분, 건조 15~20분 추가",
+  "About 30 min": "약 30분",
+  "About 40 to 45 min, plus 15 to 20 min to dry": "약 40~45분, 건조 15~20분 추가",
+  "About 1 hr to 1 hr 20 min": "약 1시간~1시간 20분",
+  "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry": "약 1시간~1시간 20분, 건조 15~20분 추가",
+  "About 45 min, 55 min with shellac": "약 45분, 쉘락이 있으면 55분",
+  "About 50 min, 60 min with shellac": "약 50분, 쉘락이 있으면 60분",
+  "About 40 min, 50 min with shellac": "약 40분, 쉘락이 있으면 50분",
+  "About 40 to 45 min": "약 40~45분"
 },
 svc: {
   "gel-manicure": ["젤 매니큐어", "손톱 모양을 예쁘게 다듬고 큐티클 케어와 편안한 핸드 마사지 후, 원하시는 젤 컬러로 마무리해요."],
@@ -166,11 +163,11 @@ svc: {
 chooser: {
   "hands": { label: "손", hint: "매니큐어", ask: "손톱 마무리는 어떻게 할까요?" },
   "hands:manicure-no-polish": { ...clean, why: "모양 정리, 큐티클 케어, 편안한 핸드 마사지, 컬러 없이. 깔끔하고 자연스러워요.", also: ["간단히 커트와 모양 정리만 필요하세요?"] },
-  "hands:manicure-normal-polish": { ...normal, why: "모양 정리, 큐티클 케어, 핸드 마사지 후 원하시는 클래식 폴리시로 마무리해요. 일반 폴리시는 보통 1주일 정도 유지돼요.", also: ["간단한 정리와 폴리시만 필요하세요?"] },
+  "hands:manicure-normal-polish": { ...normal, why: "모양 정리, 큐티클 케어, 핸드 마사지 후 원하시는 클래식 폴리시로 마무리해요. 일반 폴리시는 보통 며칠 유지돼요.", also: ["간단한 정리와 폴리시만 필요하세요?"] },
   "hands:gel-manicure": { ...gel, why: "벗겨지지 않고 윤기가 오래가는 컬러에 모양 정리, 큐티클 케어, 편안한 핸드 마사지까지.", also: ["손톱이 약하거나 잘 부러지세요? BIAB가 컬러 아래에서 손톱을 튼튼하게 해 줘요."] },
   "feet": { label: "발", hint: "페디큐어", ask: "발톱 마무리는 어떻게 할까요?" },
   "feet:pedicure-no-polish": { ...clean, why: "큐티클 케어, 발 스크럽, 마사지, 따뜻한 타월 랩, 컬러 없이.", also: ["발톱 커트와 모양 정리만 필요하세요?"] },
-  "feet:spa-pedicure-normal-polish": { ...normal, why: "큐티클 케어, 발 스크럽, 마사지, 따뜻한 타월 랩 후 일반 폴리시로 마무리해요. 일반 폴리시는 보통 1주일 정도 유지돼요.", also: ["간단한 정리와 폴리시만 필요하세요?"] },
+  "feet:spa-pedicure-normal-polish": { ...normal, why: "큐티클 케어, 발 스크럽, 마사지, 따뜻한 타월 랩 후 일반 폴리시로 마무리해요. 일반 폴리시는 보통 며칠 유지돼요.", also: ["간단한 정리와 폴리시만 필요하세요?"] },
   "feet:gel-spa-pedicure": { ...gel, why: "큐티클 케어, 발 스크럽, 마사지, 따뜻한 타월 랩 후 젤 컬러로 마무리해요.", also: ["발톱에 젤 컬러만 원하세요?", "발톱을 더 길게 하고 싶으세요?"] },
   "both": { label: "손과 발", hint: "패키지 가격", ask: "마무리는 어떻게 할까요?" },
   "both:pedi-mani-no-polish": { ...clean, why: "매니큐어와 페디큐어를 함께, 컬러 없이." },

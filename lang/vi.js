@@ -1,8 +1,9 @@
 /* Tiếng Việt (Vietnamese). English is in services.js and index.html; anything missing here shows in English.
-   svc: service id -> [name, description]. chooser: question id, and "question id:service id" for each answer. */
+   time: appointment times, by the English text in services.js. svc: service id -> [name, description].
+   chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "Sạch và tự nhiên", hint: "Không sơn" };
-const normal = { label: "Sơn thường", hint: "Thường giữ được khoảng một tuần" };
+const normal = { label: "Sơn thường", hint: "Thường giữ được vài ngày" };
 const gel = { label: "Sơn gel", hint: "Thường giữ được 2 đến 3 tuần" };
 const refillNote = "Chọn loại dặm phù hợp với bộ móng bạn đang có.";
 const redoNote = "Làm bộ mới ngay sau đó? Phí “Tháo & làm lại” được cộng vào giá bộ mới.";
@@ -12,10 +13,10 @@ ui: {
   title: "Dịch vụ & Bảng giá | Glamorous Nails & Beauty",
   logo: "Glamorous Nails & Beauty, về đầu trang",
   language: "Ngôn ngữ",
-  h1: "Hôm nay bạn muốn làm gì?",
-  intro: "Chọn một mục, chúng tôi sẽ gợi ý các dịch vụ phù hợp kèm giá. Đã biết mình muốn gì?",
-  seeAll: "Xem toàn bộ bảng giá",
-  menuH: "Tất cả dịch vụ và giá",
+  menuH: "Dịch vụ và bảng giá",
+  searchLabel: "Tìm dịch vụ", searchPh: "Ví dụ: gel, pedicure, lông mày", clear: "Xóa",
+  found1: "Tìm thấy 1 dịch vụ", foundN: "Tìm thấy {n} dịch vụ",
+  emptyA: "Không có dịch vụ nào khớp với “{q}”. Hãy thử từ khác, hoặc", emptyB: "xem tất cả dịch vụ",
   legFixed: "giá cố định", legFrom: "giá khởi điểm", legAdd: "cộng thêm vào dịch vụ chính",
   types: "Các loại dịch vụ", goTo: "Đi tới:", chooseType: "Chọn loại dịch vụ",
   small: "Giá tính bằng đô la Úc và có thể thay đổi. “Giữ được bao lâu” chỉ là ước tính chung. Giá theo bảng giá tháng 12 năm 2026.",
@@ -24,16 +25,8 @@ ui: {
   nFrom: "giá khởi điểm", nAdd: "cộng thêm",
   sFixed: "{n} đô la", sFrom: "từ {n} đô la", sAdd: "{n} đô la, cộng thêm vào dịch vụ chính", sEach: "{n} đô la mỗi cái, cộng thêm vào dịch vụ chính",
   back: "LƯNG",
-  diagram: "Hình minh họa vùng được wax: {name}",
   add: "Thêm", addSr: "Thêm {name} vào lựa chọn của tôi", added: "Đã thêm", addedSr: "Đã thêm: {name}. Chạm để bỏ",
   what: "Đây là gì?", lasts: "Giữ được bao lâu", goodFor: "Phù hợp cho",
-  chooseWhat: "Chọn dịch vụ bạn muốn làm",
-  youChose: "Bạn đã chọn", change: "Đổi", again: "Chọn lại",
-  saving: "Rẻ hơn ${diff} so với làm từng dịch vụ riêng (${sum}).",
-  suggestion: "Gợi ý cho bạn: {name}", suits: "Phù hợp nhất với bạn",
-  also: "Cũng nên tham khảo", extras: "Nên làm thêm",
-  one: "Đây là dịch vụ dành cho bạn", many: "Chọn trong {n} dịch vụ này",
-  resSub: "Giá ghi trên từng dịch vụ. Hãy thêm những dịch vụ bạn muốn.",
   catFrom: "{short}, từ ${n}",
   count1: "Đã chọn 1 dịch vụ", countN: "Đã chọn {n} dịch vụ",
   est: "Ước tính ${n}", estFrom: "Ước tính từ ${n}",
@@ -42,36 +35,25 @@ ui: {
   total: "Tổng ước tính", tot: "${n}", totFrom: "từ ${n}",
   cNote: "Giá ghi “Từ” hoặc “+” tùy theo mẫu bạn chọn. Nhân viên sẽ báo giá cuối cùng trước khi bắt đầu.",
   cShow: "Đang ở tiệm? Hãy đưa màn hình này cho nhân viên tại quầy.",
-  keep: "Xem tiếp", clear: "Xóa lựa chọn",
+  keep: "Xem tiếp", clear2: "Xóa lựa chọn",
   empty: "Bạn chưa chọn dịch vụ nào. Nhấn “Thêm” ở bất kỳ dịch vụ nào."
-},
-alt: {
-  "img/hand-scrub.webp": "Bàn tay với móng hồng tự nhiên đang được tẩy da chết bằng đường",
-  "img/nails-mocha-gel.webp": "Bàn tay với móng màu nâu mocha bóng",
-  "img/gold-water.webp": "Nước ấm màu vàng óng",
-  "img/nails-care-tools.webp": "Bàn tay với móng màu nude gọn gàng bên cạnh dụng cụ làm móng",
-  "img/nails-filing.webp": "Móng tay đang được dũa dáng",
-  "img/nails-nude-sparkle.webp": "Hai bàn tay trên nền satin với móng màu nude nhẹ nhàng",
-  "img/nails-gel-kit.webp": "Các chai sơn gel và dụng cụ bên cạnh bàn tay với móng màu mocha",
-  "img/nails-natural-builder.webp": "Bàn tay với móng ngắn màu nude trông tự nhiên",
-  "img/nails-long-almond.webp": "Móng dài hình hạnh nhân màu đào bóng",
-  "img/nails-ombre.webp": "Móng hình hạnh nhân với ombre hồng chuyển trắng nhẹ nhàng",
-  "img/nails-art-flowers.webp": "Móng được vẽ những bông hoa nhỏ"
 },
 cats: {
   "hand-foot": { name: "Chăm sóc tay & chân", short: "Làm móng tay và móng chân",
     what: "Manicure là chăm sóc bàn tay và móng tay. Pedicure là chăm sóc bàn chân và móng chân. Cả hai đều có chăm sóc da quanh móng và massage, và bạn có thể chọn không sơn, sơn thường hoặc sơn gel.",
-    lasts: "Sơn thường thường giữ được khoảng một tuần. Sơn gel thường giữ được 2 đến 3 tuần mà không bị bong tróc.",
-    goodFor: "Đôi tay, đôi chân gọn gàng, được chăm sóc, và một giờ thư giãn cho bản thân." },
+    lasts: "Sơn thường thường giữ được vài ngày. Sơn gel thường giữ được 2 đến 3 tuần mà không bị bong tróc.",
+    goodFor: "Đôi tay, đôi chân gọn gàng, được chăm sóc, và một khoảng thời gian thư giãn cho bản thân.",
+    note: "Sơn thường cần 15 đến 20 phút để khô trước khi bạn về. Các dịch vụ làm thêm có thể kéo dài thêm thời gian." },
   "packages": { name: "Combo", short: "Làm cả tay và chân",
     what: "Combo là làm móng tay và móng chân cùng lúc, với giá thấp hơn so với làm từng dịch vụ riêng.",
-    lasts: "Sơn thường thường giữ được khoảng một tuần. Sơn gel thường giữ được 2 đến 3 tuần.",
-    goodFor: "Một buổi chăm sóc trọn vẹn, dịp đặc biệt, hoặc trước kỳ nghỉ." },
+    lasts: "Sơn thường thường giữ được vài ngày. Sơn gel thường giữ được 2 đến 3 tuần.",
+    goodFor: "Một buổi chăm sóc trọn vẹn, dịp đặc biệt, hoặc trước kỳ nghỉ.",
+    note: "Sơn thường cần 15 đến 20 phút để khô trước khi bạn về." },
   "toes-natural": { name: "Móng chân & chăm sóc móng thật", short: "Sửa móng nhanh và sơn gel móng chân",
     what: "Các dịch vụ nhanh, đơn giản cho móng thật của bạn: cắt, đánh bóng và dũa dáng, có hoặc không sơn. Ngoài ra còn có sơn gel và nối móng gel cho móng chân.",
     lasts: "Sửa móng giúp móng gọn gàng cho đến khi móng dài ra. Sơn gel trên móng chân thường giữ được 2 đến 3 tuần.",
     goodFor: "Giữ móng ngắn và gọn, hoặc làm mới nhanh giữa các lần chăm sóc đầy đủ.",
-    note: "Dịch vụ trẻ em dành cho trẻ từ 13 tuổi trở xuống. Từ 14 tuổi trở lên tính giá người lớn." },
+    note: "Sơn thường cần 15 đến 20 phút để khô trước khi bạn về. Dịch vụ trẻ em dành cho trẻ từ 13 tuổi trở xuống. Từ 14 tuổi trở lên tính giá người lớn." },
   "biab": { name: "Gel BIAB", short: "Móng thật chắc khỏe hơn",
     what: "BIAB là viết tắt của “Builder In A Bottle”. Đây là lớp gel dày hơn được quét lên móng thật để làm móng chắc hơn, giúp móng dài ra mà không bị gãy. Gel này cũng có thể làm móng dài thêm một chút.",
     lasts: "Thường 3 đến 4 tuần. Hầu hết khách quay lại để dặm khi móng dài ra.",
@@ -91,11 +73,26 @@ cats: {
   "nail-art": { name: "Vẽ móng & làm thêm", short: "Điểm nhấn hoàn thiện",
     what: "Những phần làm thêm trên một dịch vụ móng: đầu móng kiểu Pháp, tráng gương, ánh nhũ hoặc vẽ tay. Giá có dấu + được cộng thêm vào giá dịch vụ chính.",
     lasts: "Bền bằng dịch vụ móng bên dưới.",
-    goodFor: "Sinh nhật, đám cưới, kỳ nghỉ, hoặc đơn giản là vì bạn thích." },
+    goodFor: "Sinh nhật, đám cưới, kỳ nghỉ, hoặc đơn giản là vì bạn thích.",
+    note: "Mỗi dịch vụ làm thêm sẽ cộng thêm thời gian vào buổi hẹn. Thêm bao lâu tùy theo mẫu, hãy hỏi chúng tôi." },
   "waxing": { name: "Wax lông", short: "Da mịn màng, mặt và cơ thể",
     what: "Sáp ấm được phết lên da rồi lột ra, lấy lông tận gốc. Mỗi hình minh họa cho thấy vùng được wax.",
     lasts: "Thường 3 đến 6 tuần, tùy tốc độ mọc lông của bạn.",
     goodFor: "Da mịn lâu hơn so với cạo." }
+},
+time: {
+  "About 35 to 50 min": "Khoảng 35 đến 50 phút",
+  "About 50 to 60 min": "Khoảng 50 đến 60 phút",
+  "About 15 to 20 min": "Khoảng 15 đến 20 phút",
+  "About 25 to 35 min, plus 15 to 20 min to dry": "Khoảng 25 đến 35 phút, cộng 15 đến 20 phút để khô",
+  "About 30 min": "Khoảng 30 phút",
+  "About 40 to 45 min, plus 15 to 20 min to dry": "Khoảng 40 đến 45 phút, cộng 15 đến 20 phút để khô",
+  "About 1 hr to 1 hr 20 min": "Khoảng 1 tiếng đến 1 tiếng 20 phút",
+  "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry": "Khoảng 1 tiếng đến 1 tiếng 20 phút, cộng 15 đến 20 phút để khô",
+  "About 45 min, 55 min with shellac": "Khoảng 45 phút, 55 phút nếu có shellac",
+  "About 50 min, 60 min with shellac": "Khoảng 50 phút, 60 phút nếu có shellac",
+  "About 40 min, 50 min with shellac": "Khoảng 40 phút, 50 phút nếu có shellac",
+  "About 40 to 45 min": "Khoảng 40 đến 45 phút"
 },
 svc: {
   "gel-manicure": ["Làm móng tay sơn gel", "Dũa dáng móng đẹp, chăm sóc da quanh móng và massage tay thư giãn, hoàn thiện với màu sơn gel bạn chọn."],
@@ -166,11 +163,11 @@ svc: {
 chooser: {
   "hands": { label: "Tay của tôi", hint: "Làm móng tay", ask: "Bạn muốn hoàn thiện móng tay như thế nào?" },
   "hands:manicure-no-polish": { ...clean, why: "Dũa dáng, chăm sóc da quanh móng và massage tay thư giãn, không sơn. Vẻ sạch sẽ, tự nhiên.", also: ["Chỉ cần cắt và dũa nhanh?"] },
-  "hands:manicure-normal-polish": { ...normal, why: "Dũa dáng, chăm sóc da quanh móng và massage tay, hoàn thiện với màu sơn thường bạn chọn. Sơn thường thường giữ được khoảng một tuần.", also: ["Chỉ cần sửa móng và sơn nhanh?"] },
+  "hands:manicure-normal-polish": { ...normal, why: "Dũa dáng, chăm sóc da quanh móng và massage tay, hoàn thiện với màu sơn thường bạn chọn. Sơn thường thường giữ được vài ngày.", also: ["Chỉ cần sửa móng và sơn nhanh?"] },
   "hands:gel-manicure": { ...gel, why: "Màu sơn bóng lâu mà không bong tróc, kèm dũa dáng, chăm sóc da quanh móng và massage tay thư giãn.", also: ["Móng mềm hoặc dễ gãy? BIAB giúp móng chắc hơn dưới lớp màu."] },
   "feet": { label: "Chân của tôi", hint: "Làm móng chân", ask: "Bạn muốn hoàn thiện móng chân như thế nào?" },
   "feet:pedicure-no-polish": { ...clean, why: "Chăm sóc da quanh móng, tẩy da chết chân, massage và quấn khăn ấm, không sơn.", also: ["Chỉ cần cắt và dũa móng chân?"] },
-  "feet:spa-pedicure-normal-polish": { ...normal, why: "Chăm sóc da quanh móng, tẩy da chết chân, massage và quấn khăn ấm, hoàn thiện với sơn thường. Sơn thường thường giữ được khoảng một tuần.", also: ["Chỉ cần sửa móng và sơn nhanh?"] },
+  "feet:spa-pedicure-normal-polish": { ...normal, why: "Chăm sóc da quanh móng, tẩy da chết chân, massage và quấn khăn ấm, hoàn thiện với sơn thường. Sơn thường thường giữ được vài ngày.", also: ["Chỉ cần sửa móng và sơn nhanh?"] },
   "feet:gel-spa-pedicure": { ...gel, why: "Chăm sóc da quanh móng, tẩy da chết chân, massage và quấn khăn ấm, hoàn thiện với sơn gel.", also: ["Chỉ muốn sơn gel móng chân?", "Bạn muốn móng chân dài hơn?"] },
   "both": { label: "Tay và chân", hint: "Giá combo", ask: "Bạn muốn hoàn thiện như thế nào?" },
   "both:pedi-mani-no-polish": { ...clean, why: "Làm móng tay và móng chân cùng lúc, không sơn." },

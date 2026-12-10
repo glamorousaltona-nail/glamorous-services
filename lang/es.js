@@ -1,8 +1,9 @@
 /* Español (Spanish). English is in services.js and index.html; anything missing here shows in English.
-   svc: service id -> [name, description]. chooser: question id, and "question id:service id" for each answer. */
+   time: appointment times, by the English text in services.js. svc: service id -> [name, description].
+   chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "Limpias y naturales", hint: "Sin esmalte" };
-const normal = { label: "Esmalte normal", hint: "Suele durar una semana" };
+const normal = { label: "Esmalte normal", hint: "Suele durar unos días" };
 const gel = { label: "Color en gel", hint: "Suele durar de 2 a 3 semanas" };
 const refillNote = "Elige el relleno que corresponde a las uñas que llevas ahora.";
 const redoNote = "¿Te harás un juego nuevo justo después? “Retirada y nuevo juego” se suma al precio del juego nuevo.";
@@ -12,10 +13,10 @@ ui: {
   title: "Servicios y precios | Glamorous Nails & Beauty",
   logo: "Glamorous Nails & Beauty, volver arriba",
   language: "Idioma",
-  h1: "¿Qué te gustaría hacerte hoy?",
-  intro: "Elige una opción y te mostraremos los servicios que te convienen, con precios. ¿Ya sabes lo que quieres?",
-  seeAll: "Ver todos los precios",
-  menuH: "Todos los servicios y precios",
+  menuH: "Servicios y precios",
+  searchLabel: "Buscar un servicio", searchPh: "Por ejemplo: gel, pedicura, cejas", clear: "Borrar",
+  found1: "1 servicio encontrado", foundN: "{n} servicios encontrados",
+  emptyA: "Ningún servicio coincide con “{q}”. Prueba otra palabra o", emptyB: "ve todos los servicios",
   legFixed: "el precio total", legFrom: "un precio inicial", legAdd: "se suma a tu servicio principal",
   types: "Tipos de servicio", goTo: "Ir a:", chooseType: "Elige un tipo de servicio",
   small: "Los precios están en dólares australianos y pueden cambiar. “Cuánto dura” es una guía general. Precios de nuestra lista de diciembre de 2026.",
@@ -24,16 +25,8 @@ ui: {
   nFrom: "precio inicial", nAdd: "adicional",
   sFixed: "{n} dólares", sFrom: "desde {n} dólares", sAdd: "{n} dólares que se suman a tu servicio principal", sEach: "{n} dólares cada una, que se suman a tu servicio principal",
   back: "ESPALDA",
-  diagram: "Dibujo de la zona que se depila: {name}",
   add: "Añadir", addSr: "Añadir {name} a mis elecciones", added: "Añadido", addedSr: "Añadido: {name}. Toca para quitar",
   what: "¿Qué es?", lasts: "Cuánto dura", goodFor: "Ideal para",
-  chooseWhat: "Elige lo que te gustaría hacerte",
-  youChose: "Elegiste", change: "Cambiar", again: "Empezar de nuevo",
-  saving: "${diff} menos que reservarlos por separado (${sum}).",
-  suggestion: "Nuestra sugerencia para ti: {name}", suits: "El ideal para ti",
-  also: "También te puede interesar", extras: "Para añadir",
-  one: "Este es el tuyo", many: "Elige entre estos {n}",
-  resSub: "Cada uno muestra su precio. Añade los que quieras.",
   catFrom: "{short}, desde ${n}",
   count1: "1 servicio elegido", countN: "{n} servicios elegidos",
   est: "Estimado ${n}", estFrom: "Estimado desde ${n}",
@@ -42,36 +35,25 @@ ui: {
   total: "Total estimado", tot: "${n}", totFrom: "desde ${n}",
   cNote: "Los precios con “Desde” o “+” dependen de tu diseño. Nuestro equipo te confirmará el precio final antes de empezar.",
   cShow: "¿Estás en el salón? Muestra esta pantalla a nuestro equipo en el mostrador.",
-  keep: "Seguir mirando", clear: "Borrar mis elecciones",
+  keep: "Seguir mirando", clear2: "Borrar mis elecciones",
   empty: "Todavía no has elegido ningún servicio. Pulsa “Añadir” en cualquier servicio."
-},
-alt: {
-  "img/hand-scrub.webp": "Una mano con uñas rosadas naturales durante una exfoliación con azúcar",
-  "img/nails-mocha-gel.webp": "Una mano con uñas marrón moca brillantes",
-  "img/gold-water.webp": "Agua tibia dorada",
-  "img/nails-care-tools.webp": "Manos con uñas nude cuidadas junto a herramientas de manicura",
-  "img/nails-filing.webp": "Una uña dándole forma con una lima",
-  "img/nails-nude-sparkle.webp": "Dos manos sobre satén con uñas en un nude suave",
-  "img/nails-gel-kit.webp": "Frascos de esmalte en gel y herramientas junto a una mano con uñas moca",
-  "img/nails-natural-builder.webp": "Una mano con uñas nude cortas y de aspecto natural",
-  "img/nails-long-almond.webp": "Uñas largas y brillantes color melocotón en forma de almendra",
-  "img/nails-ombre.webp": "Uñas almendradas con un ombré suave de rosa a blanco",
-  "img/nails-art-flowers.webp": "Uñas pintadas con flores pequeñas"
 },
 cats: {
   "hand-foot": { name: "Manos y pies", short: "Manicuras y pedicuras",
     what: "Una manicura es el cuidado de las manos y las uñas de las manos. Una pedicura es lo mismo para los pies y las uñas de los pies. Las dos incluyen cuidado de cutículas y masaje, y puedes terminar sin esmalte, con esmalte normal o con color en gel.",
-    lasts: "El esmalte normal suele durar una semana. El color en gel suele durar de 2 a 3 semanas sin descascarillarse.",
-    goodFor: "Manos y pies cuidados y una hora de relax para ti." },
+    lasts: "El esmalte normal suele durar unos días. El color en gel suele durar de 2 a 3 semanas sin descascarillarse.",
+    goodFor: "Manos y pies cuidados y un rato de relax para ti.",
+    note: "El esmalte normal necesita de 15 a 20 minutos para secarse antes de irte. Los tratamientos adicionales pueden añadir algo de tiempo." },
   "packages": { name: "Paquetes", short: "Manos y pies juntos",
     what: "Un paquete es una manicura y una pedicura juntas, a un precio menor que reservarlas por separado.",
-    lasts: "El esmalte normal suele durar una semana. El color en gel suele durar de 2 a 3 semanas.",
-    goodFor: "Un mimo completo, una ocasión especial o antes de las vacaciones." },
+    lasts: "El esmalte normal suele durar unos días. El color en gel suele durar de 2 a 3 semanas.",
+    goodFor: "Un mimo completo, una ocasión especial o antes de las vacaciones.",
+    note: "El esmalte normal necesita de 15 a 20 minutos para secarse antes de irte." },
   "toes-natural": { name: "Pies y uñas naturales", short: "Arreglos rápidos y gel en los pies",
     what: "Servicios rápidos y sencillos para tus propias uñas: cortar, pulir y limar, con o sin esmalte. También color en gel y extensiones de gel para las uñas de los pies.",
     lasts: "Un arreglo mantiene las uñas cuidadas hasta que crecen. El gel en los pies suele durar de 2 a 3 semanas.",
     goodFor: "Mantener las uñas cortas y cuidadas, o un retoque rápido entre tratamientos completos.",
-    note: "El servicio infantil es para niños de hasta 13 años. A partir de 14 años se cobra el precio normal de adulto." },
+    note: "El esmalte normal necesita de 15 a 20 minutos para secarse antes de irte. El servicio infantil es para niños de hasta 13 años. A partir de 14 años se cobra el precio normal de adulto." },
   "biab": { name: "Gel BIAB", short: "Uñas naturales más fuertes",
     what: "BIAB significa “Builder In A Bottle”. Es un gel más espeso que se aplica sobre tus uñas para hacerlas más fuertes, para que crezcan sin romperse. También puede dar un poco de largo.",
     lasts: "Suele durar de 3 a 4 semanas. La mayoría vuelve para un relleno cuando las uñas crecen.",
@@ -91,11 +73,26 @@ cats: {
   "nail-art": { name: "Nail art y extras", short: "Los toques finales",
     what: "Extras que se añaden a un servicio de uñas: punta francesa, brillo espejo, destellos o un diseño pintado a mano. Los precios con + se suman al precio de tu servicio principal.",
     lasts: "Lo mismo que el servicio de uñas que lleva debajo.",
-    goodFor: "Cumpleaños, bodas, vacaciones o simplemente porque sí." },
+    goodFor: "Cumpleaños, bodas, vacaciones o simplemente porque sí.",
+    note: "Cada extra añade algo de tiempo a tu cita. Cuánto depende del diseño, así que pregúntanos." },
   "waxing": { name: "Depilación con cera", short: "Piel suave, cara y cuerpo",
     what: "Se extiende cera tibia sobre la piel y se retira, quitando el vello de raíz. Cada dibujo muestra la zona que se depila.",
     lasts: "Suele durar de 3 a 6 semanas, según lo rápido que crezca tu vello.",
     goodFor: "Piel suave por más tiempo que con cuchilla." }
+},
+time: {
+  "About 35 to 50 min": "Unos 35 a 50 min",
+  "About 50 to 60 min": "Unos 50 a 60 min",
+  "About 15 to 20 min": "Unos 15 a 20 min",
+  "About 25 to 35 min, plus 15 to 20 min to dry": "Unos 25 a 35 min, más 15 a 20 min para secar",
+  "About 30 min": "Unos 30 min",
+  "About 40 to 45 min, plus 15 to 20 min to dry": "Unos 40 a 45 min, más 15 a 20 min para secar",
+  "About 1 hr to 1 hr 20 min": "De 1 h a 1 h 20 min aprox.",
+  "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry": "De 1 h a 1 h 20 min aprox., más 15 a 20 min para secar",
+  "About 45 min, 55 min with shellac": "Unos 45 min, 55 min con shellac",
+  "About 50 min, 60 min with shellac": "Unos 50 min, 60 min con shellac",
+  "About 40 min, 50 min with shellac": "Unos 40 min, 50 min con shellac",
+  "About 40 to 45 min": "Unos 40 a 45 min"
 },
 svc: {
   "gel-manicure": ["Manicura en gel", "Uñas con una forma preciosa, cuidado de cutículas y un masaje de manos relajante, terminadas con el color en gel que elijas."],
@@ -166,11 +163,11 @@ svc: {
 chooser: {
   "hands": { label: "Mis manos", hint: "Manicura", ask: "¿Cómo quieres el acabado de tus uñas?" },
   "hands:manicure-no-polish": { ...clean, why: "Forma, cuidado de cutículas y un masaje de manos relajante, sin esmalte. Un look limpio y natural.", also: ["¿Solo necesitas cortar y limar rápido?"] },
-  "hands:manicure-normal-polish": { ...normal, why: "Forma, cuidado de cutículas y masaje de manos, terminados con el esmalte clásico que elijas. El esmalte normal suele durar una semana.", also: ["¿Solo necesitas un arreglo rápido y esmalte?"] },
+  "hands:manicure-normal-polish": { ...normal, why: "Forma, cuidado de cutículas y masaje de manos, terminados con el esmalte clásico que elijas. El esmalte normal suele durar unos días.", also: ["¿Solo necesitas un arreglo rápido y esmalte?"] },
   "hands:gel-manicure": { ...gel, why: "Color que se mantiene brillante sin descascarillarse, con forma, cuidado de cutículas y un masaje de manos relajante.", also: ["¿Uñas blandas o que se rompen? El BIAB las refuerza bajo el color."] },
   "feet": { label: "Mis pies", hint: "Pedicura", ask: "¿Cómo quieres el acabado de las uñas de los pies?" },
   "feet:pedicure-no-polish": { ...clean, why: "Cuidado de cutículas, exfoliación de pies, masaje y toalla tibia, sin esmalte.", also: ["¿Solo necesitas cortar y limar las uñas de los pies?"] },
-  "feet:spa-pedicure-normal-polish": { ...normal, why: "Cuidado de cutículas, exfoliación de pies, masaje y toalla tibia, terminados con esmalte normal. El esmalte normal suele durar una semana.", also: ["¿Solo necesitas un arreglo rápido y esmalte?"] },
+  "feet:spa-pedicure-normal-polish": { ...normal, why: "Cuidado de cutículas, exfoliación de pies, masaje y toalla tibia, terminados con esmalte normal. El esmalte normal suele durar unos días.", also: ["¿Solo necesitas un arreglo rápido y esmalte?"] },
   "feet:gel-spa-pedicure": { ...gel, why: "Cuidado de cutículas, exfoliación de pies, masaje y toalla tibia, terminados con color en gel.", also: ["¿Solo quieres color en gel en las uñas de los pies?", "¿Te gustarían las uñas de los pies más largas?"] },
   "both": { label: "Manos y pies", hint: "Precio de paquete", ask: "¿Cómo quieres el acabado?" },
   "both:pedi-mani-no-polish": { ...clean, why: "Una manicura y una pedicura juntas, sin esmalte." },

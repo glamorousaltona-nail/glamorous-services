@@ -1,8 +1,9 @@
 /* 中文（简体） (Simplified Chinese). English is in services.js and index.html; anything missing here shows in English.
-   svc: service id -> [name, description]. chooser: question id, and "question id:service id" for each answer. */
+   time: appointment times, by the English text in services.js. svc: service id -> [name, description].
+   chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "干净自然", hint: "不涂甲油" };
-const normal = { label: "普通甲油", hint: "一般可保持约一周" };
+const normal = { label: "普通甲油", hint: "一般可保持几天" };
 const gel = { label: "凝胶甲油", hint: "一般可保持 2 到 3 周" };
 const refillNote = "请选择与您现在所做款式相同的补甲服务。";
 const redoNote = "卸除后马上做新的一套？“卸除并重做”的费用加在新的一套的价格上。";
@@ -12,10 +13,10 @@ ui: {
   title: "服务与价格 | Glamorous Nails & Beauty",
   logo: "Glamorous Nails & Beauty，返回页首",
   language: "语言",
-  h1: "今天想做什么？",
-  intro: "选一项，我们就为您推荐合适的服务并标明价格。已经知道想做什么？",
-  seeAll: "查看全部价格",
-  menuH: "全部服务与价格",
+  menuH: "服务与价格",
+  searchLabel: "搜索服务", searchPh: "例如：凝胶、修脚甲、眉毛", clear: "清除",
+  found1: "找到 1 项服务", foundN: "找到 {n} 项服务",
+  emptyA: "没有与“{q}”相符的服务。换个词试试，或者", emptyB: "查看全部服务",
   legFixed: "固定价格", legFrom: "起步价", legAdd: "加在主要服务上",
   types: "服务类别", goTo: "跳转到：", chooseType: "选择服务类别",
   small: "价格以澳元计算，可能会有变动。“可保持多久”仅供参考。价格来自我们 2026 年 12 月的价目表。",
@@ -24,16 +25,8 @@ ui: {
   nFrom: "起步价", nAdd: "附加",
   sFixed: "{n} 澳元", sFrom: "{n} 澳元起", sAdd: "{n} 澳元，加在主要服务上", sEach: "每个 {n} 澳元，加在主要服务上",
   back: "背部",
-  diagram: "蜜蜡脱毛部位示意图：{name}",
   add: "添加", addSr: "将{name}添加到我的选择", added: "已添加", addedSr: "已添加：{name}。轻点可移除",
   what: "这是什么？", lasts: "可保持多久", goodFor: "适合",
-  chooseWhat: "选择您想做的项目",
-  youChose: "您选择了", change: "更改", again: "重新选择",
-  saving: "比分开单独做便宜 ${diff}（单独做共 ${sum}）。",
-  suggestion: "为您推荐：{name}", suits: "最适合您",
-  also: "也可以看看", extras: "推荐加选",
-  one: "这就是适合您的服务", many: "从这 {n} 项中选择",
-  resSub: "每项都标有价格。请添加您想要的项目。",
   catFrom: "{short}，${n} 起",
   count1: "已选 1 项服务", countN: "已选 {n} 项服务",
   est: "预计 ${n}", estFrom: "预计 ${n} 起",
@@ -42,36 +35,25 @@ ui: {
   total: "预计总价", tot: "${n}", totFrom: "${n} 起",
   cNote: "标有“起”或“+”的价格视款式而定。开始之前，我们的员工会确认最终价格。",
   cShow: "在店里？请把这个画面给前台的员工看。",
-  keep: "继续浏览", clear: "清空我的选择",
+  keep: "继续浏览", clear2: "清空我的选择",
   empty: "您还没有选择任何服务。在任意服务上点“添加”即可。"
-},
-alt: {
-  "img/hand-scrub.webp": "正在做砂糖磨砂的手，指甲是自然的粉色",
-  "img/nails-mocha-gel.webp": "一只手，指甲是有光泽的摩卡棕色",
-  "img/gold-water.webp": "温暖的金色泡脚水",
-  "img/nails-care-tools.webp": "指甲整齐的裸色双手，旁边是美甲护理工具",
-  "img/nails-filing.webp": "正在用指甲锉修整的指甲",
-  "img/nails-nude-sparkle.webp": "放在缎面上的双手，指甲是柔和的裸色",
-  "img/nails-gel-kit.webp": "凝胶甲油瓶和工具，旁边是一只摩卡色指甲的手",
-  "img/nails-natural-builder.webp": "一只手，指甲短而自然的裸色",
-  "img/nails-long-almond.webp": "有光泽的蜜桃色长杏仁形指甲",
-  "img/nails-ombre.webp": "粉色渐变到白色的杏仁形指甲",
-  "img/nails-art-flowers.webp": "画有小花的指甲"
 },
 cats: {
   "hand-foot": { name: "手足护理", short: "修手甲和修脚甲",
     what: "修手甲（Manicure）是护理双手和手指甲，修脚甲（Pedicure）是护理双脚和脚趾甲。两者都包括死皮护理和按摩，最后可以选择不涂、普通甲油或凝胶甲油。",
-    lasts: "普通甲油一般可保持约一周。凝胶甲油一般可保持 2 到 3 周不掉色。",
-    goodFor: "让双手双脚干净整洁，也给自己一个小时的放松时间。" },
+    lasts: "普通甲油一般可保持几天。凝胶甲油一般可保持 2 到 3 周不掉色。",
+    goodFor: "让双手双脚干净整洁，也给自己一段放松的时间。",
+    note: "普通甲油需要 15 到 20 分钟晾干后才能离开。 加选护理可能会多花一些时间。" },
   "packages": { name: "套餐", short: "手脚一起做",
     what: "套餐就是修手甲和修脚甲一起做，比分开单独做更便宜。",
-    lasts: "普通甲油一般可保持约一周。凝胶甲油一般可保持 2 到 3 周。",
-    goodFor: "全面呵护、特别的日子，或者度假之前。" },
+    lasts: "普通甲油一般可保持几天。凝胶甲油一般可保持 2 到 3 周。",
+    goodFor: "全面呵护、特别的日子，或者度假之前。",
+    note: "普通甲油需要 15 到 20 分钟晾干后才能离开。" },
   "toes-natural": { name: "脚趾甲与真甲护理", short: "快速修整与脚趾凝胶",
     what: "为您自己的指甲做的快速简单服务：修剪、抛光和修形，可涂或不涂甲油。也有脚趾甲的凝胶甲油和凝胶延长。",
     lasts: "修整能让指甲保持整洁，直到长长。脚趾上的凝胶甲油一般可保持 2 到 3 周。",
     goodFor: "保持指甲短而整齐，或在两次完整护理之间快速焕新。",
-    note: "儿童服务适用于 13 岁及以下。14 岁及以上按成人标准价格收费。" },
+    note: "普通甲油需要 15 到 20 分钟晾干后才能离开。 儿童服务适用于 13 岁及以下。14 岁及以上按成人标准价格收费。" },
   "biab": { name: "BIAB 加固凝胶", short: "让真甲更坚固",
     what: "BIAB 是 “Builder In A Bottle” 的缩写。这是一种较厚的凝胶，刷在您自己的指甲上让它更坚固，指甲就能长长而不易断。也可以稍微增加一点长度。",
     lasts: "一般 3 到 4 周。大多数人会在指甲长出来后回来补甲。",
@@ -91,11 +73,26 @@ cats: {
   "nail-art": { name: "美甲图案与加选", short: "画龙点睛",
     what: "加在美甲服务上的额外项目：法式甲尖、镜面效果、闪粉或手绘图案。带 + 的价格要加在主要服务的价格上。",
     lasts: "和底下的美甲服务保持一样久。",
-    goodFor: "生日、婚礼、度假，或只是想犒劳自己。" },
+    goodFor: "生日、婚礼、度假，或只是想犒劳自己。",
+    note: "每项加选都会让预约时间长一些。具体多久视图案而定，请问我们。" },
   "waxing": { name: "蜜蜡脱毛", short: "脸部和身体光滑肌肤",
     what: "把温热的蜜蜡涂在皮肤上再撕下，把毛发连根去除。每张图都标出了脱毛的部位。",
     lasts: "一般 3 到 6 周，取决于您毛发生长的速度。",
     goodFor: "比剃毛保持光滑更久。" }
+},
+time: {
+  "About 35 to 50 min": "约 35 到 50 分钟",
+  "About 50 to 60 min": "约 50 到 60 分钟",
+  "About 15 to 20 min": "约 15 到 20 分钟",
+  "About 25 to 35 min, plus 15 to 20 min to dry": "约 25 到 35 分钟，另需 15 到 20 分钟晾干",
+  "About 30 min": "约 30 分钟",
+  "About 40 to 45 min, plus 15 to 20 min to dry": "约 40 到 45 分钟，另需 15 到 20 分钟晾干",
+  "About 1 hr to 1 hr 20 min": "约 1 小时到 1 小时 20 分钟",
+  "About 1 hr to 1 hr 20 min, plus 15 to 20 min to dry": "约 1 小时到 1 小时 20 分钟，另需 15 到 20 分钟晾干",
+  "About 45 min, 55 min with shellac": "约 45 分钟，有 shellac 则 55 分钟",
+  "About 50 min, 60 min with shellac": "约 50 分钟，有 shellac 则 60 分钟",
+  "About 40 min, 50 min with shellac": "约 40 分钟，有 shellac 则 50 分钟",
+  "About 40 to 45 min": "约 40 到 45 分钟"
 },
 svc: {
   "gel-manicure": ["凝胶修手甲", "精心修形、死皮护理和放松的手部按摩，最后涂上您选的凝胶颜色。"],
@@ -166,11 +163,11 @@ svc: {
 chooser: {
   "hands": { label: "我的手", hint: "修手甲", ask: "您希望手指甲怎么收尾？" },
   "hands:manicure-no-polish": { ...clean, why: "修形、死皮护理和放松的手部按摩，不涂甲油。干净自然。", also: ["只需要快速修剪和修形？"] },
-  "hands:manicure-normal-polish": { ...normal, why: "修形、死皮护理和手部按摩，最后涂上您选的经典甲油。普通甲油一般可保持约一周。", also: ["只需要快速修整和涂甲油？"] },
+  "hands:manicure-normal-polish": { ...normal, why: "修形、死皮护理和手部按摩，最后涂上您选的经典甲油。普通甲油一般可保持几天。", also: ["只需要快速修整和涂甲油？"] },
   "hands:gel-manicure": { ...gel, why: "颜色持久亮泽不掉色，还有修形、死皮护理和放松的手部按摩。", also: ["指甲软或容易断？BIAB 可在颜色下面加固。"] },
   "feet": { label: "我的脚", hint: "修脚甲", ask: "您希望脚趾甲怎么收尾？" },
   "feet:pedicure-no-polish": { ...clean, why: "死皮护理、足部磨砂、按摩和热毛巾包裹，不涂甲油。", also: ["只需要修剪和修形脚趾甲？"] },
-  "feet:spa-pedicure-normal-polish": { ...normal, why: "死皮护理、足部磨砂、按摩和热毛巾包裹，最后涂普通甲油。普通甲油一般可保持约一周。", also: ["只需要快速修整和涂甲油？"] },
+  "feet:spa-pedicure-normal-polish": { ...normal, why: "死皮护理、足部磨砂、按摩和热毛巾包裹，最后涂普通甲油。普通甲油一般可保持几天。", also: ["只需要快速修整和涂甲油？"] },
   "feet:gel-spa-pedicure": { ...gel, why: "死皮护理、足部磨砂、按摩和热毛巾包裹，最后涂凝胶甲油。", also: ["只想在脚趾甲上涂凝胶颜色？", "想要更长的脚趾甲？"] },
   "both": { label: "手和脚", hint: "套餐价", ask: "您希望怎么收尾？" },
   "both:pedi-mani-no-polish": { ...clean, why: "修手甲和修脚甲一起做，不涂甲油。" },
