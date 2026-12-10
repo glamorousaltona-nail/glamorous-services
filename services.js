@@ -12,6 +12,8 @@
    photo:      a file in the img/ folder. To use a new photo, put it in
                img/ and change the file name here.
    area:       waxing only: which body area the diagram highlights.
+   time:       optional: how long it takes, shown with a clock, for example
+               time: "About 45 min, 55 min with shellac"
    ===================================================================== */
 
 /* Salons and opening hours: not shown on the page at the moment. */
@@ -149,11 +151,11 @@ window.CATEGORIES = [
     lasts: "Usually 3 to 4 weeks. Most people come back for a refill as their nails grow.",
     goodFor: "Thin, soft or breaking nails, and growing your own nails longer.",
     services: [
-      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", photo: "img/nails-natural-builder.webp",
+      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", time: "About 45 min, 55 min with shellac", photo: "img/nails-natural-builder.webp",
         desc: "Cuticle care and strengthening builder gel on your own nails, shaped and finished in your choice of gel colour." },
-      { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", photo: "img/nails-long-almond.webp",
+      { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", time: "About 50 min, 60 min with shellac", photo: "img/nails-long-almond.webp",
         desc: "Tips for extra length, cuticle care and builder gel, shaped and finished in your choice of gel colour." },
-      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", photo: "img/nails-nude-sparkle.webp",
+      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", time: "About 40 min, 50 min with shellac", photo: "img/nails-nude-sparkle.webp",
         desc: "Your old colour removed, cuticle care and a fresh layer of builder gel, shaped and finished in your choice of gel colour." },
       { id: "biab-removal-redone", name: "BIAB Gel Removal & Redone", price: 10, priceType: "add", photo: "img/nails-filing.webp",
         desc: "Removal of your existing BIAB before a fresh BIAB service. This is added to the price of your new BIAB service." },
