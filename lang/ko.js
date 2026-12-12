@@ -14,6 +14,7 @@ ui: {
   logo: "Glamorous Nails & Beauty, 맨 위로",
   language: "언어",
   menuH: "서비스와 가격",
+  greetH: "어서 오세요", greetP: "네일과 뷰티 서비스 전체를 가격과 함께 보실 수 있어요.", greetGo: "서비스와 가격 보기",
   searchLabel: "서비스 검색", searchPh: "예: 젤, 페디큐어, 눈썹", clear: "지우기",
   found1: "서비스 1개를 찾았어요", foundN: "서비스 {n}개를 찾았어요",
   emptyA: "‘{q}’에 맞는 서비스가 없어요. 다른 단어로 찾아보시거나", emptyB: "전체 서비스 보기",

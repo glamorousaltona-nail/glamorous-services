@@ -14,6 +14,7 @@ ui: {
   logo: "Glamorous Nails & Beauty、ページの先頭へ",
   language: "言語",
   menuH: "メニューと料金",
+  greetH: "ようこそ", greetP: "ネイルとビューティーの全メニューを、料金と一緒にご覧いただけます。", greetGo: "メニューと料金を見る",
   searchLabel: "メニューを探す", searchPh: "例：ジェル、ペディキュア、眉", clear: "クリア",
   found1: "1 件見つかりました", foundN: "{n} 件見つかりました",
   emptyA: "「{q}」に合うメニューはありません。別の言葉で探すか、", emptyB: "すべてのメニューを見る",

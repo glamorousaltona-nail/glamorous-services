@@ -14,6 +14,7 @@ ui: {
   logo: "Glamorous Nails & Beauty, về đầu trang",
   language: "Ngôn ngữ",
   menuH: "Dịch vụ và bảng giá",
+  greetH: "Xin chào", greetP: "Xem tất cả dịch vụ làm móng và làm đẹp của chúng tôi, kèm giá.", greetGo: "Xem dịch vụ và bảng giá",
   searchLabel: "Tìm dịch vụ", searchPh: "Ví dụ: gel, pedicure, lông mày", clear: "Xóa",
   found1: "Tìm thấy 1 dịch vụ", foundN: "Tìm thấy {n} dịch vụ",
   emptyA: "Không có dịch vụ nào khớp với “{q}”. Hãy thử từ khác, hoặc", emptyB: "xem tất cả dịch vụ",

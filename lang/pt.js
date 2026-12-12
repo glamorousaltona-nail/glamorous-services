@@ -14,6 +14,7 @@ ui: {
   logo: "Glamorous Nails & Beauty, voltar ao topo",
   language: "Idioma",
   menuH: "Serviços e preços",
+  greetH: "Boas-vindas", greetP: "Veja todos os nossos serviços de unhas e beleza, com os preços.", greetGo: "Ver serviços e preços",
   searchLabel: "Buscar um serviço", searchPh: "Por exemplo: gel, pedicure, sobrancelha", clear: "Limpar",
   found1: "1 serviço encontrado", foundN: "{n} serviços encontrados",
   emptyA: "Nenhum serviço corresponde a “{q}”. Tente outra palavra ou", emptyB: "veja todos os serviços",

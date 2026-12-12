@@ -80,3 +80,17 @@
   and a Choose button; the sheet asks "Choose one" (radio cards with time and price), then
   "Add an extra treatment" (tick boxes) and adds or updates in one press, then closes.
 - Search finds a card by its versions and extras too ("deluxe" finds Manicure, Spa Pedicure, Package).
+
+## v5 (Dec 2026): greeting screen
+- Owner: "create a greeting screen for the app, showing Glamorous Nail and let customers know they can
+  view services there, with animation", with the logo SVG. Mode: component, size S, solo.
+- Contract change, by the owner: the first screen is now a greeting, not the list. It is not a hero:
+  no photo, no marketing line, one plain sentence and one button. Shown once a visit
+  (sessionStorage), always in store mode and again after its reset; skipped for links to a part of the page.
+- Logo: the uploaded file sets its wordmark as live text in Noto Serif Display, which phones do not
+  have, so the outlined img/logo.svg (same drawing) is inlined, coordinates rounded to 0.1 for size.
+  Its three parts animate: wordmark, top half of the G, bottom half.
+- A11y: role=dialog, aria-modal, page behind inert, button focused without a ring, Esc/Enter/tap
+  anywhere close it; reduced motion shows it complete and closes it at once.
+- Words: greetH, greetP, greetGo in index.html and all seven lang files.
+- Checked at 390, 820, 1440; Vietnamese; reduced motion; no console errors. Shots: .unslop/shots/greet/.

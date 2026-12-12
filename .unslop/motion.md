@@ -25,6 +25,9 @@ Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops)
 | Close the sheet | Drops back down on phones (240ms ease-in), fades elsewhere | Back to the list | 240 / 200ms | Instant |
 | Scroll to a new type | The type bar scrolls sideways to keep the current chip in view | Where you are in the menu | Smooth scroll | Jumps |
 
+| Page opens (once a visit, or after a store-mode reset) | Greeting: the wordmark opens from its centre, then the two halves of the G open out of it, top and bottom; then "Welcome", the line and the button rise 90ms apart | This is Glamorous, and the way in is this button | Wipe 900ms, G 1000ms (from 550ms), words 640ms from 1150ms, once | Static, all shown |
+| Tap the greeting, its button, Enter or Esc | Words fade up and out, then the cover lifts off the price list (gold edge visible while it moves); the list's own opening plays underneath | The price list was under here | 200ms ease-in, lift 620ms in-out | Gone at once |
+
 Removed or refused: hover lift on rows (the scroll-in animation owns translate), image zoom, looping or
 ambient motion, staggered entrances on every section, number tickers.
 

@@ -14,6 +14,7 @@ ui: {
   logo: "Glamorous Nails & Beauty，返回页首",
   language: "语言",
   menuH: "服务与价格",
+  greetH: "欢迎光临", greetP: "在这里查看我们所有的美甲和美容服务及价格。", greetGo: "查看服务与价格",
   searchLabel: "搜索服务", searchPh: "例如：凝胶、修脚甲、眉毛", clear: "清除",
   found1: "找到 1 项服务", foundN: "找到 {n} 项服务",
   emptyA: "没有与“{q}”相符的服务。换个词试试，或者", emptyB: "查看全部服务",
