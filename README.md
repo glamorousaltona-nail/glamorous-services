@@ -3,7 +3,7 @@
 A simple, large-print service and price list for customers in the salon (on an iPad) and online.
 It opens on a short greeting: the Glamorous logo draws itself in, with "Welcome" and a
 "See services and prices" button (a tap anywhere also works). The greeting shows once per visit,
-in the customer's language, then lifts away to "Services and prices", with a search box: type a word such as "gel" or
+in the customer's language, and comes back after 2 minutes without a touch (search and choices are kept), then lifts away to "Services and prices", with a search box: type a word such as "gel" or
 "brows" and only the matching services stay on the page. Below that is every service and price,
 grouped by type, each with short bullet points of what you get. Tap a service to see it in full:
 a bigger photo, the price, the time and every bullet point, with a button to add it. There is no booking, calling or salon information on the page. Customers can
@@ -19,7 +19,7 @@ In "My choices", each service also shows its English name so the team can read i
 Open the site with `?store` at the end of the address, for example
 `https://<your-github-name>.github.io/<repo-name>/?store`.
 In store mode the page always starts in English, and resets itself (search and choices cleared,
-back to English, greeting shown again) for the next customer after 3 minutes without a touch.
+back to English, greeting shown again) for the next customer after 2 minutes without a touch.
 Tip: add it to the iPad home screen (Share, then Add to Home Screen) and turn on Guided
 Access so customers stay on this page.
 

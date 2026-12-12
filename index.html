@@ -942,22 +942,25 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   for (const l of navigator.languages || [navigator.language || "en"]) { const c = String(l).slice(0, 2).toLowerCase(); if (LANGS[c]) { first = c; break; } }
   try { first = localStorage.getItem("glam-lang") || first; } catch (e) {}
 
-  /* ---------- store mode: open the page with ?store on the salon iPad ----------
-     It always starts in English. After 3 minutes without a touch, the page resets for the next customer. */
-  if (new URLSearchParams(location.search).has("store")) {
-    first = "en";
-    let idle;
-    const reset = () => {
-      if (dlg.open) dlg.close();
-      if (dlgSvc.open) dlgSvc.close();
-      [...chosen].forEach((id) => setChosen(id, false));
-      clearSearch();
-      setLang("en", false).then(() => { window.scrollTo({ top: 0, behavior: "auto" }); showGreeting(); });
-    };
-    const poke = () => { clearTimeout(idle); idle = setTimeout(reset, 180000); };
-    ["pointerdown", "keydown", "scroll", "touchstart"].forEach((x) => addEventListener(x, poke, { passive: true }));
-    poke();
-  }
+  /* ---------- back to the greeting after 2 minutes without a touch ----------
+     On a customer's own phone only the greeting comes back: search, choices and place are kept.
+     Store mode (open the page with ?store on the salon iPad) always starts in English and also resets
+     for the next customer: search and choices cleared, back to English and the top. */
+  const IDLE = 2 * 60 * 1000;
+  const store = new URLSearchParams(location.search).has("store");
+  if (store) first = "en";
+  let idle;
+  const backToGreeting = () => {
+    if (dlg.open) dlg.close();
+    if (dlgSvc.open) dlgSvc.close();
+    if (!store) return showGreeting();
+    [...chosen].forEach((id) => setChosen(id, false));
+    clearSearch();
+    setLang("en", false).then(() => { window.scrollTo({ top: 0, behavior: "auto" }); showGreeting(); });
+  };
+  const poke = () => { clearTimeout(idle); idle = setTimeout(backToGreeting, IDLE); };
+  ["pointerdown", "pointermove", "keydown", "scroll", "touchstart", "input"].forEach((x) => addEventListener(x, poke, { passive: true }));
+  poke();
   setLang(first, false);
 })();
 </script>

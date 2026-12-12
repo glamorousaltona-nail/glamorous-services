@@ -94,3 +94,6 @@
   anywhere close it; reduced motion shows it complete and closes it at once.
 - Words: greetH, greetP, greetGo in index.html and all seven lang files.
 - Checked at 390, 820, 1440; Vietnamese; reduced motion; no console errors. Shots: .unslop/shots/greet/.
+- v5.1: owner asked for the greeting to come back after 2 minutes idle. One timer for everyone:
+  open sheets close and the greeting returns, nothing else changes; in store mode the reset
+  (English, search and choices cleared, top) moved from 3 to 2 minutes and runs with it.
