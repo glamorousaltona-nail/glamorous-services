@@ -109,3 +109,7 @@
   so it fits without scrolling on every iPad size checked.
 - Greeting larger on tablets. Kiosk: no double-tap zoom (pinch kept), no tap flash, no long-press
   photo menu; home-screen web app tags and img/apple-touch-icon.png (rendered from img/icon.svg).
+- v6.1: owner confirmed the iPad stands upright. Upright tablets (700 to 1099px, portrait) now show
+  all type chips on two lines instead of one sideways-scrolling line (which hid four of nine);
+  the sliding dark pill follows onto the second line; jumps leave 8.5rem for the taller bar.
+  Checked in English, Vietnamese and Korean on the 10.9" iPad and iPad mini.

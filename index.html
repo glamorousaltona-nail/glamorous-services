@@ -332,6 +332,14 @@ html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .opt-l small { font-size: 0.875rem; }
   .cat-head { top: 4.9rem; }
 }
+/* iPad upright (the salon's iPad): every type of service shows at once, on two lines, instead of a
+   line that runs off the edge; jumps to a type leave room for the taller bar */
+@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
+  .jump-scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .jump-track { width: auto; }
+  .jump-chips { flex-wrap: wrap; row-gap: 0.45rem; }
+  [id] { scroll-margin-top: 8.5rem; }
+}
 /* the service sheet: wider when upright; sideways, photo on the left and everything else on the right, no scrolling for most services */
 @media (min-width: 700px) { #dlg-svc { width: min(36rem, calc(100vw - 4rem)); } }
 @media (min-width: 900px) and (orientation: landscape) {
