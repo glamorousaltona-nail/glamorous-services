@@ -352,7 +352,16 @@ html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .sv-media { aspect-ratio: auto; max-height: none; height: auto; min-height: 26rem; }
   .sv-body { max-height: calc(100dvh - 2.4rem); overflow: auto; overscroll-behavior: contain; padding-top: 1.4rem; }
   .sv-cat { padding-right: 7.5rem; }
-  .sv-add { position: sticky; bottom: 0; box-shadow: 0 -1rem 1rem -0.4rem var(--card); }
+  .sv-add { position: sticky; bottom: 0; margin-top: 0.9rem; box-shadow: 0 -1rem 1rem -0.4rem var(--card); }
+  /* tighter, so the longest service (three versions and two extras) fits a sideways iPad Air, even in Safari */
+  .sv-body { padding-block: 1.2rem 1rem; }
+  .sv-meta { margin-top: 0.35rem; }
+  .sv-body h3 { margin-top: 0.8rem; }
+  .sv-gets { display: flex; flex-wrap: wrap; gap: 0.25rem 1.2rem; margin-top: 0.3rem; }
+  .sv-opts { margin-top: 0.8rem; }
+  .sv-opts legend { margin-bottom: 0.35rem; }
+  .opt { min-height: 2.85rem; padding-block: 0.45rem; }
+  .opt + .opt { margin-top: 0.35rem; }
 }
 /* the greeting fills an iPad screen better */
 @media (min-width: 700px) {

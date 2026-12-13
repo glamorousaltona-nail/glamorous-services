@@ -25,6 +25,11 @@ without Safari's address bar, under the name "Glamorous". Turn on Guided Access 
 stay on this page. The page is laid out for the iPad standing sideways (how the salon uses it): every type of
 service shows at once at the top, never cut off. It also works upright. Sideways, a
 service opens with its photo on the left and everything else on the right.
+Checked for the salon's iPad Air (4th generation) standing sideways, both from the home screen
+and in Safari: every service, even Manicure with its three versions and two extras, fits on the
+screen without scrolling. It works best on iPadOS 16 or newer (Settings, General, Software Update).
+For the counter: set Settings, Display & Brightness, Auto-Lock to Never while Guided Access is on,
+so the screen stays on between customers.
 
 ## Changing a price, bullet point or photo
 Everything is in `services.js`. Find the service, change the number after `price:`, or the

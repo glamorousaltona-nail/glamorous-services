@@ -118,3 +118,9 @@
   on one line (iPad mini and 10.2" wrap Waxing to a second line rather than shrink the text).
   The bar's height is measured (--bar-h) for the sticky type column and jumps. The first type
   is current from the start (short sideways screens had none highlighted until a scroll).
+- v6.3: the salon's iPad is an iPad Air 4th gen (10.9", 1180 x 820 sideways). Tested at the three
+  heights it really has sideways: home screen 796, Safari compact tabs 770, Safari separate tab bar 725.
+  The longest service sheet (Manicure: 3 versions, 2 extras) hid its last extra behind the sticky Add
+  (16 to 87px over); sideways sheet tightened (What you get on one line, smaller gaps, options 2.85rem,
+  still 44px+): 650px tall, fits all three. WebKit not available here: features checked by hand against
+  iPadOS (inert 15.5, dialog 15.4, container queries 16, individual transforms 14.5); best on 16+.
