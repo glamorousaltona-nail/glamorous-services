@@ -177,3 +177,9 @@
   picked version and extras ("Add to my choices · $60"); the My choices total stays pinned in view while a long
   list scrolls. Kept: the language select (K07 keep-when: rarely changed, 8 options).
 - Lint: 4 findings, all false positives (h1 balance comes from the shared h1-h3 rule; prices have tabular figures).
+- v8.1: owner's new photos replace the blurry 348px ones (the old 174px originals upscaled): manicure-care
+  (Manicure, Deluxe, Hand & foot type), pedicure-bowl (Spa Pedicure, Package, toe tidy), nails-buffing (tidy,
+  removals, repair), nails-milky-biab (BIAB), nails-ombre-almond (Acrylic full set, Ombre), nails-cat-eye
+  (Cat Eye). WebP, never enlarged, long side at most 1400px. The waxing picture was not used: waxing shows
+  body-area diagrams, and its tubes carry made-up brand text. Still old and soft: SNS, Soft gel / Gel-X,
+  French tips, chrome, nail art, 3D flower, extra long, toe gel full set, kids, glove / sock, BIAB extension.

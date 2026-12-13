@@ -78,11 +78,11 @@ window.CATEGORIES = [
     from: 25,          /* the "from $" price shown on the menu tile */
     name: "Hand & foot treatments",
     short: "Manicures and pedicures",
-    photo: "img/hand-scrub.webp",
-    alt: "A hand with natural pink nails during a sugar scrub",
+    photo: "img/manicure-care.webp",
+    alt: "A hand on a linen towel during cuticle care, with a lemon soak and cuticle oil",
     points: ["Cuticle care and a massage in every manicure and pedicure", "Normal polish lasts a few days", "Gel colour lasts 2 to 3 weeks", "Normal polish needs 15 to 20 min to dry"],
     services: [
-      { id: "manicure", name: "Manicure", photo: "img/nails-mocha-gel.webp",
+      { id: "manicure", name: "Manicure", photo: "img/manicure-care.webp",
         gets: ["Nail shaping", "Cuticle care", "Hand massage"],
         options: [
           { id: "manicure-no-polish", label: "No polish", name: "Manicure – No Polish", price: 25, priceType: "fixed", time: "About 15 to 20 min" },
@@ -90,7 +90,7 @@ window.CATEGORIES = [
           { id: "gel-manicure", label: "Gel colour (shellac)", name: "Gel Manicure", price: 40, priceType: "fixed", time: "About 35 to 50 min" }
         ],
         extras: ["extra-deluxe", "glove-sock"] },
-      { id: "spa-pedicure", name: "Spa Pedicure", photo: "img/gold-water.webp",
+      { id: "spa-pedicure", name: "Spa Pedicure", photo: "img/pedicure-bowl.webp",
         gets: ["Cuticle care", "Foot scrub", "Foot massage", "Warm towel wrap"],
         options: [
           { id: "pedicure-no-polish", label: "No polish", name: "Pedicure – No Polish", price: 40, priceType: "fixed", time: "About 30 min" },
@@ -98,9 +98,9 @@ window.CATEGORIES = [
           { id: "gel-spa-pedicure", label: "Gel colour (shellac)", name: "Gel Spa Pedicure", price: 60, priceType: "fixed", time: "About 50 to 60 min" }
         ],
         extras: ["extra-deluxe", "glove-sock"] },
-      { id: "shellac-removal", name: "Shellac Removal Only", price: 15, priceType: "fixed", photo: "img/nails-filing.webp",
+      { id: "shellac-removal", name: "Shellac Removal Only", price: 15, priceType: "fixed", photo: "img/nails-buffing.webp",
         gets: ["Shellac (gel polish) gently removed", "No new colour"] },
-      { id: "extra-deluxe", extra: true, name: "Extra Deluxe Treatment", price: 20, priceType: "fixed", photo: "img/hand-scrub.webp",
+      { id: "extra-deluxe", extra: true, name: "Extra Deluxe Treatment", price: 20, priceType: "fixed", photo: "img/manicure-care.webp",
         gets: ["Organic detox soak", "Sugar scrub", "Collagen mask"] },
       { id: "glove-sock", extra: true, name: "Extra Glove / Sock Treatment", price: 14, priceType: "fixed", photo: "img/nails-care-tools.webp",
         gets: ["Treatment gloves or socks", "Softens and moisturises dry skin"] }
@@ -111,11 +111,11 @@ window.CATEGORIES = [
     from: 60,          /* the "from $" price shown on the menu tile */
     name: "Packages",
     short: "Hands and feet together",
-    photo: "img/nails-nude-sparkle.webp",
-    alt: "Two hands resting on satin with soft nude nails",
+    photo: "img/pedicure-bowl.webp",
+    alt: "Hands and feet in a warm pedicure bowl with rose petals",
     points: ["A manicure and a pedicure together", "Costs less than booking them one by one", "Normal polish needs 15 to 20 min to dry"],
     services: [
-      { id: "pedi-mani", name: "Pedicure & Manicure", photo: "img/nails-nude-sparkle.webp",
+      { id: "pedi-mani", name: "Pedicure & Manicure", photo: "img/pedicure-bowl.webp",
         gets: ["Manicure", "Pedicure"],
         options: [
           { id: "pedi-mani-no-polish", label: "No polish", name: "Pedicure & Manicure – No Polish", price: 60, priceType: "fixed", time: "About 1 hr to 1 hr 20 min" },
@@ -130,17 +130,17 @@ window.CATEGORIES = [
     from: 15,          /* the "from $" price shown on the menu tile */
     name: "Toes & natural nail care",
     short: "Quick tidy-ups and toe gel",
-    photo: "img/nails-filing.webp",
-    alt: "A nail being shaped with a nail file",
+    photo: "img/nails-buffing.webp",
+    alt: "Natural nails being buffed to a soft shine",
     points: ["Quick tidy-ups for your own nails", "Gel colour and gel extensions for toes", "Kids price is for ages 13 and under"],
     services: [
-      { id: "nail-tidy", name: "Nail Cut, Buff & Shape", photo: "img/nails-filing.webp",
+      { id: "nail-tidy", name: "Nail Cut, Buff & Shape", photo: "img/nails-buffing.webp",
         gets: ["Fingernails cut, buffed and shaped"],
         options: [
           { id: "nail-cbs-no-polish", label: "No polish", name: "Nail Cut, Buff & Shape – No Polish", price: 15, priceType: "fixed" },
           { id: "nail-cbs-polish", label: "Normal polish", name: "Nail Cut, Buff & Shape + Normal Polish", price: 20, priceType: "fixed" }
         ] },
-      { id: "toe-tidy", name: "Toe Nail Cut, Buff & Shape", photo: "img/gold-water.webp",
+      { id: "toe-tidy", name: "Toe Nail Cut, Buff & Shape", photo: "img/pedicure-bowl.webp",
         gets: ["Toenails cut, buffed and shaped"],
         options: [
           { id: "toe-cbs-no-polish", label: "No polish", name: "Toe Nail Cut, Buff & Shape – No Polish", price: 20, priceType: "fixed" },
@@ -158,17 +158,17 @@ window.CATEGORIES = [
     from: 70,          /* the "from $" price shown on the menu tile */
     name: "BIAB gel",
     short: "Stronger natural nails",
-    photo: "img/nails-natural-builder.webp",
-    alt: "A hand with short, natural-looking nude nails",
+    photo: "img/nails-milky-biab.webp",
+    alt: "Short oval nails in a glossy milky white builder gel",
     points: ["Builder gel that makes your own nails stronger", "Helps nails grow without breaking", "Lasts 3 to 4 weeks, then a refill"],
     services: [
-      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", time: "About 45 min, 55 min with shellac", photo: "img/nails-natural-builder.webp",
+      { id: "biab-manicure", name: "BIAB Gel Manicure", price: 70, priceType: "fixed", time: "About 45 min, 55 min with shellac", photo: "img/nails-milky-biab.webp",
         gets: ["Cuticle care", "Builder gel on your own nails", "Nail shaping", "Gel colour of your choice"] },
       { id: "biab-extension", name: "BIAB Gel Extension", price: 80, priceType: "fixed", time: "About 50 min, 60 min with shellac", photo: "img/nails-long-almond.webp",
         gets: ["Tips for extra length", "Cuticle care", "Builder gel", "Nail shaping", "Gel colour of your choice"] },
-      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", time: "About 40 min, 50 min with shellac", photo: "img/nails-nude-sparkle.webp",
+      { id: "biab-refill", name: "BIAB Gel Refill", price: 70, priceType: "fixed", time: "About 40 min, 50 min with shellac", photo: "img/nails-milky-biab.webp",
         gets: ["Old colour removed", "Cuticle care", "Fresh layer of builder gel", "Nail shaping", "Gel colour of your choice"] },
-      { id: "biab-removals", name: "BIAB Gel Removal", photo: "img/nails-filing.webp",
+      { id: "biab-removals", name: "BIAB Gel Removal", photo: "img/nails-buffing.webp",
         gets: ["Your BIAB gently removed"],
         options: [
           { id: "biab-removal", label: "Removal only", name: "BIAB Gel Removal Only", price: 15, priceType: "fixed" },
@@ -189,7 +189,7 @@ window.CATEGORIES = [
         gets: ["SNS over your own nails", "Nail shaping", "SNS colour of your choice"] },
       { id: "sns-extensions", name: "SNS Extensions", price: 60, priceType: "fixed", photo: "img/nails-long-almond.webp",
         gets: ["SNS extensions for length", "Nail shaping", "SNS colour of your choice"] },
-      { id: "sns-removals", name: "SNS Removal", photo: "img/nails-filing.webp",
+      { id: "sns-removals", name: "SNS Removal", photo: "img/nails-buffing.webp",
         gets: ["Your SNS gently removed"],
         options: [
           { id: "sns-removal", label: "Removal only", name: "SNS Removal Only", price: 15, priceType: "fixed" },
@@ -208,7 +208,7 @@ window.CATEGORIES = [
     services: [
       { id: "gelx-full-set", name: "Soft Gel / Gel-X Full Set", price: 65, priceType: "fixed", photo: "img/nails-long-almond.webp",
         gets: ["Soft gel extensions", "Nail shaping", "Gel colour of your choice"] },
-      { id: "gelx-removals", name: "Soft Gel / Gel-X Removal", photo: "img/nails-filing.webp",
+      { id: "gelx-removals", name: "Soft Gel / Gel-X Removal", photo: "img/nails-buffing.webp",
         gets: ["Your Soft Gel / Gel-X gently removed"],
         options: [
           { id: "gelx-removal", label: "Removal only", name: "Soft Gel / Gel-X Removal Only", price: 20, priceType: "fixed" },
@@ -221,11 +221,11 @@ window.CATEGORIES = [
     from: 55,          /* the "from $" price shown on the menu tile */
     name: "Acrylic",
     short: "Strong, long nails",
-    photo: "img/nails-ombre.webp",
-    alt: "Almond nails with a soft pink-to-white ombre",
+    photo: "img/nails-ombre-almond.webp",
+    alt: "Long almond nails, pink fading to white with a little sparkle",
     points: ["The strongest option, in any shape", "Length with an extension", "Lasts 2 to 3 weeks before a refill"],
     services: [
-      { id: "acrylic-sets", name: "Full Set Acrylic with Extension", photo: "img/nails-long-almond.webp",
+      { id: "acrylic-sets", name: "Full Set Acrylic with Extension", photo: "img/nails-ombre-almond.webp",
         gets: ["Tips for extra length", "Built up with acrylic", "Nail shaping"],
         options: [
           { id: "acrylic-full-set", label: "Gel colour", name: "Full Set Acrylic with Extension", price: 65, priceType: "fixed", time: "About 40 to 45 min" },
@@ -239,7 +239,7 @@ window.CATEGORIES = [
           { id: "acrylic-refill", label: "Gel colour", name: "Acrylic Refill + Gel Colour", price: 55, priceType: "fixed", time: "About 40 to 45 min" },
           { id: "acrylic-ombre-refill", label: "Ombre", name: "Refill Ombre on Acrylic", price: 60, priceType: "fixed", time: "About 40 to 45 min" }
         ] },
-      { id: "acrylic-removals", name: "Acrylic Removal", photo: "img/nails-filing.webp",
+      { id: "acrylic-removals", name: "Acrylic Removal", photo: "img/nails-buffing.webp",
         gets: ["Your acrylic gently removed"],
         options: [
           { id: "acrylic-removal", label: "Removal only", name: "Acrylic Removal Only", price: 20, priceType: "fixed" },
@@ -264,15 +264,15 @@ window.CATEGORIES = [
           { id: "chrome", label: "Classic chrome", name: "Chrome", price: 25, priceType: "add" },
           { id: "coloured-chrome", label: "Coloured chrome", name: "Coloured Chrome", price: 30, priceType: "add" }
         ] },
-      { id: "cat-eye", name: "Cat Eye", price: 25, priceType: "add", photo: "img/nails-long-almond.webp",
+      { id: "cat-eye", name: "Cat Eye", price: 25, priceType: "add", photo: "img/nails-cat-eye.webp",
         gets: ["Magnetic gel polish", "A band of light that moves with your hand"] },
-      { id: "ombre", name: "Ombre", price: 20, priceType: "add", photo: "img/nails-ombre.webp",
+      { id: "ombre", name: "Ombre", price: 20, priceType: "add", photo: "img/nails-ombre-almond.webp",
         gets: ["Two colours blended softly", "Often pink fading to white"] },
       { id: "3d-flower", name: "3D Flower", price: 10, priceType: "each", photo: "img/nails-art-flowers.webp",
         gets: ["Small raised flowers", "Priced per flower"] },
       { id: "nail-art", name: "Nail Art", price: 5, priceType: "from", photo: "img/nails-art-flowers.webp",
         gets: ["Your own custom design", "Price depends on the design: show us a picture"] },
-      { id: "nail-repair", name: "Nail Repair", price: 5, priceType: "fixed", photo: "img/nails-filing.webp",
+      { id: "nail-repair", name: "Nail Repair", price: 5, priceType: "fixed", photo: "img/nails-buffing.webp",
         gets: ["A broken or chipped nail fixed"] },
       { id: "extra-long", name: "Extra Long", price: 10, priceType: "from", photo: "img/nails-long-almond.webp",
         gets: ["Extra length", "Price depends on the length"] }
