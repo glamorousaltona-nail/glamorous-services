@@ -124,3 +124,16 @@
   (16 to 87px over); sideways sheet tightened (What you get on one line, smaller gaps, options 2.85rem,
   still 44px+): 650px tall, fits all three. WebKit not available here: features checked by hand against
   iPadOS (inert 15.5, dialog 15.4, container queries 16, individual transforms 14.5); best on 16+.
+
+## v7 (Dec 2026): living greeting
+- Owner: "make the greeting screen live by having the word Welcome animated and change language like
+  Apple's first greeting screen". The mechanic only (a welcome word cycling through languages); not
+  Apple's handwritten "hello" lettering or stroke animation. Our own: Onest (system fonts for CJK and
+  Devanagari), blur-rise in, blur-lift out, letter spacing settling.
+- Contract change, by the owner: one repeating animation is allowed, only on the greeting, only while it
+  shows; it stops when the greeting closes. Reduced motion: no change of word.
+- Words: Welcome, Xin chào, 欢迎光临, 어서 오세요, ようこそ, स्वागत है, Bienvenidos, Boas-vindas (Spanish
+  shortened from "Te damos la bienvenida" for the big type). The heading's accessible text stays greetH in
+  the page language; the changing word is aria-hidden. Words share one grid cell: heading and button never move.
+- Checked: 1180x820 sideways iPad frames, mid-change frame, 360 phone (widest word 288px), reduced motion,
+  close stops it, idle return restarts it in the page language.

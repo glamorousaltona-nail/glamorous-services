@@ -26,6 +26,7 @@ Tokens: --ease-out (entrances, travel), --ease-in (exits), --spring (small pops)
 | Scroll to a new type | The type bar scrolls sideways to keep the current chip in view | Where you are in the menu | Smooth scroll | Jumps |
 
 | Page opens (once a visit), or 2 minutes without a touch | Greeting: the wordmark opens from its centre, then the two halves of the G open out of it, top and bottom; then "Welcome", the line and the button rise 90ms apart | This is Glamorous, and the way in is this button | Wipe 900ms, G 1000ms (from 550ms), words 640ms from 1150ms, once | Static, all shown |
+| Greeting showing | "Welcome" changes language: the old word blurs up and out, the new one rises in and settles (letter spacing closes up); starts with the customer's language, then all eight in turn | Every language is welcome here, and the page speaks yours | Every 2.6s after a 3.6s first hold; in 900ms ease-out, out 520ms ease-in; stops when the greeting closes | One word, the page language, no change |
 | Tap the greeting, its button, Enter or Esc | Words fade up and out, then the cover lifts off the price list (gold edge visible while it moves); the list's own opening plays underneath | The price list was under here | 200ms ease-in, lift 620ms in-out | Gone at once |
 
 Removed or refused: hover lift on rows (the scroll-in animation owns translate), image zoom, looping or

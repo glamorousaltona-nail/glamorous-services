@@ -1,7 +1,9 @@
 # Glamorous Nails & Beauty: services and prices
 
 A simple, large-print service and price list for customers in the salon (on an iPad) and online.
-It opens on a short greeting: the Glamorous logo draws itself in, with "Welcome" and a
+It opens on a short greeting: the Glamorous logo draws itself in, then "Welcome" changes
+gently through all eight languages (Xin chào, 欢迎光临, 어서 오세요, ...), starting with the
+customer's own, with a
 "See services and prices" button (a tap anywhere also works). The greeting shows once per visit,
 in the customer's language, and comes back after 2 minutes without a touch (search and choices are kept), then lifts away to "Services and prices", with a search box: type a word such as "gel" or
 "brows" and only the matching services stay on the page. Below that is every service and price,
