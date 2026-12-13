@@ -113,3 +113,8 @@
   all type chips on two lines instead of one sideways-scrolling line (which hid four of nine);
   the sliding dark pill follows onto the second line; jumps leave 8.5rem for the taller bar.
   Checked in English, Vietnamese and Korean on the 10.9" iPad and iPad mini.
+- v6.2: owner corrected it: the salon iPad stands sideways. Type chips wrap on every touch tablet
+  (never cut off at the edge), slightly more compact sideways so the 10.9" and 11"/13" Pro fit all nine
+  on one line (iPad mini and 10.2" wrap Waxing to a second line rather than shrink the text).
+  The bar's height is measured (--bar-h) for the sticky type column and jumps. The first type
+  is current from the start (short sideways screens had none highlighted until a scroll).

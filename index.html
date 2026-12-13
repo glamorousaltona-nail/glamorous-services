@@ -55,7 +55,7 @@ button, select { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; text-align: inherit; }
 a { color: inherit; }
 img { display: block; max-width: 100%; }
-[id] { scroll-margin-top: 4rem; }
+[id] { scroll-margin-top: calc(var(--bar-h, 3.5rem) + 0.6rem); }
 [tabindex="-1"]:focus:not(:focus-visible) { outline: none; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 0.6rem; }
 svg.i { width: 1.2rem; height: 1.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -150,7 +150,7 @@ p { text-wrap: pretty; }
 @media (min-width: 700px) { .pts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   .cat { grid-template-columns: 14.5rem minmax(0, 1fr); gap: 2.2rem; padding-block: 1.8rem; }
-  .cat-head { position: sticky; top: 4.4rem; align-self: start; }
+  .cat-head { position: sticky; top: calc(var(--bar-h, 3.5rem) + 0.9rem); align-self: start; }
   .pts { grid-template-columns: 1fr; }
 }
 
@@ -330,15 +330,19 @@ html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
   .row .th { width: 4.25rem; height: 4.25rem; border-radius: calc(var(--r) - 0.75rem); }
   .open { font-size: 1.0625rem; } .row .price { font-size: 1.0625rem; }
   .opt-l small { font-size: 0.875rem; }
-  .cat-head { top: 4.9rem; }
 }
-/* iPad upright (the salon's iPad): every type of service shows at once, on two lines, instead of a
-   line that runs off the edge; jumps to a type leave room for the taller bar */
-@media (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
+/* iPad (the salon's iPad stands sideways): every type of service shows at once, never cut off at the
+   edge. Sideways they are a little more compact so they usually fit one line; when they do not
+   (iPad mini, longer languages, upright) they wrap onto a second line. The page measures the bar
+   (--bar-h), so jumps and the sticky type column always clear it. */
+@media (min-width: 700px) and (pointer: coarse), (min-width: 700px) and (max-width: 1099px) and (orientation: portrait) {
   .jump-scroll { overflow: visible; -webkit-mask-image: none; mask-image: none; }
   .jump-track { width: auto; }
   .jump-chips { flex-wrap: wrap; row-gap: 0.45rem; }
-  [id] { scroll-margin-top: 8.5rem; }
+}
+@media (min-width: 900px) and (orientation: landscape) and (pointer: coarse) {
+  .jump-chips { gap: 0.3rem; }
+  .jump-chips a, .ink-copy.jump-chips span { font-size: 0.875rem; padding-inline: 0.85rem; }
 }
 /* the service sheet: wider when upright; sideways, photo on the left and everything else on the right, no scrolling for most services */
 @media (min-width: 700px) { #dlg-svc { width: min(36rem, calc(100vw - 4rem)); } }
@@ -714,7 +718,8 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
     inkTo($("#jump-ink"), $("#jump-track"), chips.find((a) => a.getAttribute("aria-current") === "true"));
   };
   function renderMenu() {
-    const cur = $('#jump-chips a[aria-current="true"]')?.getAttribute("href");
+    /* the first type is current until the reader scrolls (short sideways screens start with it below the reading line) */
+    const cur = $('#jump-chips a[aria-current="true"]')?.getAttribute("href") || "#cat-" + CATS[0].id;
     $("#jump-chips").innerHTML = CATS.map((c) => `<a href="#cat-${c.id}"${cur === "#cat-" + c.id ? ' aria-current="true"' : ""}>${esc(c.name)}</a>`).join("");
     $("#jump-ink").innerHTML = CATS.map((c) => `<span>${esc(c.name)}</span>`).join("");
     io.disconnect();
@@ -970,6 +975,8 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
     };
   }
   addEventListener("resize", () => { placeJumpInk(); showChip(); });
+  /* the type bar's real height (one or two lines), for the sticky type column and jumps to a type */
+  new ResizeObserver(([e]) => document.documentElement.style.setProperty("--bar-h", Math.ceil(e.target.getBoundingClientRect().height) + "px")).observe($(".jump"));
   document.fonts?.ready.then(placeJumpInk);
 
   /* ---------- greeting ----------

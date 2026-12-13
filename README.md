@@ -22,8 +22,8 @@ In store mode the page always starts in English, and resets itself (search and c
 back to English, greeting shown again) for the next customer after 2 minutes without a touch.
 Tip: add it to the iPad home screen (Share, then Add to Home Screen): it then opens full screen,
 without Safari's address bar, under the name "Glamorous". Turn on Guided Access so customers
-stay on this page. The page is laid out for the iPad held upright (how the salon uses it): every type of service
-shows at once at the top, on two lines. It also works sideways: sideways, a
+stay on this page. The page is laid out for the iPad standing sideways (how the salon uses it): every type of
+service shows at once at the top, never cut off. It also works upright. Sideways, a
 service opens with its photo on the left and everything else on the right.
 
 ## Changing a price, bullet point or photo
