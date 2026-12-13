@@ -7,6 +7,11 @@
 <meta name="description" content="Every nail and beauty service at Glamorous Nails &amp; Beauty, with prices. Search for a service or browse by type.">
 <meta name="theme-color" content="#F5EFE8">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Glamorous">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>
 /* greeting: shown once a visit, before the first paint; always on the salon iPad (?store); not for a link to a part of the page */
 (() => { let seen = false; try { seen = !!sessionStorage.getItem("glam-greeted"); } catch (e) {}
@@ -150,7 +155,7 @@ p { text-wrap: pretty; }
 }
 
 /* a service: the whole card opens its details; Add sits on top of that */
-.rows { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.rows { list-style: none; padding: 0; display: grid; gap: 0.5rem; align-content: start; align-self: start; }
 @media (min-width: 700px) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; } }
 .row { position: relative; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.75rem; padding: 0.6rem 0.7rem 0.6rem 0.6rem; border-radius: var(--r); background: var(--card); box-shadow: var(--sh); transition: box-shadow var(--t2) var(--ease-out), scale var(--t1) var(--ease-out); }
 .row .th { width: 3.5rem; height: 3.5rem; border-radius: calc(var(--r) - 0.6rem); }
@@ -164,6 +169,13 @@ p { text-wrap: pretty; }
 .rbody.has-opts { grid-template-areas: "line line" "gets gets" "opts add"; }
 .opts { grid-area: opts; align-self: end; list-style: none; padding: 0; margin-top: 0.45rem; display: flex; flex-wrap: wrap; gap: 0.3rem; font-size: 0.8rem; line-height: 1.3; }
 .opts li { padding: 0.2rem 0.55rem; border-radius: var(--r-pill); background: var(--panel); color: var(--ink-2); transition: background-color var(--t1) var(--ease), color var(--t1) var(--ease); }
+/* a narrow card: the version tags take the full width (two can share a line), Choose sits below them,
+   so a tag never breaks in two ("Gel colour (shellac)" / "$40") */
+.row { container: row / inline-size; }
+@container row (max-width: 24.5rem) {
+  .rbody.has-opts { grid-template-rows: auto auto 1fr auto; grid-template-areas: "line line" "gets gets" "opts opts" ". add"; }
+  .rbody.has-opts .opts li { white-space: nowrap; }
+}
 .opts b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .opts li.on { background: var(--dark); color: var(--on-dark-2); } .opts li.on b { color: var(--on-dark); }
 .rline { grid-area: line; display: flex; align-items: baseline; align-items: last baseline; gap: 0.5rem; }
@@ -295,6 +307,47 @@ html.greeting .greet { display: grid; position: fixed; inset: 0; z-index: 60; pl
 @keyframes g-drop { from { translate: 0 -140px; } }
 @keyframes g-fade-out { to { opacity: 0; translate: 0 -10px; } }
 @keyframes g-lift { to { translate: 0 -100%; } }
+
+/* ---------- iPad (the salon's own device): touch, upright and sideways ----------
+   Fingers, not a mouse: every control at least 44px, no double-tap zoom (pinch still works),
+   no grey tap flash, no long-press menu on photos. Tablet widths get the small text one step up. */
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.th img, .sv-media img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+:is(.btn, .add, .jump-chips a, .close, .opt, .greet) { -webkit-user-select: none; user-select: none; }
+@media (pointer: coarse) {
+  .add, .jump-chips a, .ink-copy.jump-chips span, .close { min-height: 2.75rem; height: auto; }
+  .lang select { height: 44px; }
+  .search .clr { height: 2.6rem; }
+  .jump-chips { gap: 0.4rem; }
+}
+@media (min-width: 700px) and (pointer: coarse) {
+  .logo img { height: 44px; }
+  .gets, .pts { font-size: 0.9375rem; }
+  .time { font-size: 0.875rem; }
+  .legend { font-size: 0.9375rem; }
+  .jump-chips a, .ink-copy.jump-chips span { font-size: 0.9375rem; padding-inline: 1.05rem; }
+  .row { padding: 0.75rem 0.85rem 0.75rem 0.75rem; grid-template-columns: 4.25rem minmax(0, 1fr); gap: 0.9rem; }
+  .row .th { width: 4.25rem; height: 4.25rem; border-radius: calc(var(--r) - 0.75rem); }
+  .open { font-size: 1.0625rem; } .row .price { font-size: 1.0625rem; }
+  .opt-l small { font-size: 0.875rem; }
+  .cat-head { top: 4.9rem; }
+}
+/* the service sheet: wider when upright; sideways, photo on the left and everything else on the right, no scrolling for most services */
+@media (min-width: 700px) { #dlg-svc { width: min(36rem, calc(100vw - 4rem)); } }
+@media (min-width: 900px) and (orientation: landscape) {
+  #dlg-svc { width: min(62rem, calc(100vw - 4rem)); overflow: hidden; }
+  #sv-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); }
+  .sv-media { aspect-ratio: auto; max-height: none; height: auto; min-height: 26rem; }
+  .sv-body { max-height: calc(100dvh - 2.4rem); overflow: auto; overscroll-behavior: contain; padding-top: 1.4rem; }
+  .sv-cat { padding-right: 7.5rem; }
+  .sv-add { position: sticky; bottom: 0; box-shadow: 0 -1rem 1rem -0.4rem var(--card); }
+}
+/* the greeting fills an iPad screen better */
+@media (min-width: 700px) {
+  .greet-in { width: min(42rem, 100%); gap: 1.1rem; }
+  .greet p { max-width: 30rem; font-size: 1.25rem; }
+  .greet .btn { min-height: 3.6rem; padding-inline: 1.9rem 1.6rem; font-size: 1.125rem; }
+}
 
 /* ---------- motion (each one has a job: see .unslop/motion.md) ---------- */
 /* sliding ink: a dark copy of the type chips, clipped to the current one */

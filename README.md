@@ -20,8 +20,10 @@ Open the site with `?store` at the end of the address, for example
 `https://<your-github-name>.github.io/<repo-name>/?store`.
 In store mode the page always starts in English, and resets itself (search and choices cleared,
 back to English, greeting shown again) for the next customer after 2 minutes without a touch.
-Tip: add it to the iPad home screen (Share, then Add to Home Screen) and turn on Guided
-Access so customers stay on this page.
+Tip: add it to the iPad home screen (Share, then Add to Home Screen): it then opens full screen,
+without Safari's address bar, under the name "Glamorous". Turn on Guided Access so customers
+stay on this page. The page is laid out for the iPad held upright or sideways: sideways, a
+service opens with its photo on the left and everything else on the right.
 
 ## Changing a price, bullet point or photo
 Everything is in `services.js`. Find the service, change the number after `price:`, or the

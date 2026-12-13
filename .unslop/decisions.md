@@ -97,3 +97,15 @@
 - v5.1: owner asked for the greeting to come back after 2 minutes idle. One timer for everyone:
   open sheets close and the greeting returns, nothing else changes; in store mode the reset
   (English, search and choices cleared, top) moved from 3 to 2 minutes and runs with it.
+
+## v6 (Dec 2026): iPad first
+- Owner: "optimise on iPad the most, it is the only device we are using right now". Mode: polish, size S, solo.
+- Shot at iPad mini 744, 10.9" 820, Pro 12.9" 1024, upright and sideways, as a touch device.
+- Fixes: cards no longer stretch to the height of the sticky type column (empty gaps sideways);
+  44px touch targets (Add, Choose, chips, Close, language); small text one step up on tablets
+  (bullets 15px), bigger thumbnails; version tags never break in two (narrow cards give the tags
+  the full width, Choose below: container query, also fixes two tags on phones).
+- Service sheet: 576px wide upright; sideways two columns (photo left, details right, Add sticky),
+  so it fits without scrolling on every iPad size checked.
+- Greeting larger on tablets. Kiosk: no double-tap zoom (pinch kept), no tap flash, no long-press
+  photo menu; home-screen web app tags and img/apple-touch-icon.png (rendered from img/icon.svg).
