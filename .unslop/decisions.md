@@ -137,3 +137,13 @@
   the page language; the changing word is aria-hidden. Words share one grid cell: heading and button never move.
 - Checked: 1180x820 sideways iPad frames, mid-change frame, 360 phone (widest word 288px), reduced motion,
   close stops it, idle return restarts it in the page language.
+- v7.1: owner: "a more aesthetic font and font animation". Font: Noto Serif Display Light, the logo's
+  own typeface (the uploaded logo names NotoSerifDisplay), self-hosted latin + vietnamese; Noto Serif
+  SC/JP/KR/Devanagari Light subset to their greeting's letters only (Google Fonts text= subsets, 1.8 to
+  3.9 KB each, OFL, fonts/OFL-NotoSerif.txt). One family, "Greet Serif", split by unicode-range; all
+  fetched when the greeting starts. Size up to 5.2rem.
+- Animation: whole-word, so kerning and Devanagari conjuncts survive (no per-letter spans). In: a
+  feathered mask sweeps left to right (written in) while blur, rise and tracking (0.14em to 0.005em,
+  the wordmark's spacing) settle. Frame-stepped with paused animations: the first version overlapped old
+  and new words for ~300ms (muddled); now the old word leaves first (420ms) and the new starts at 380ms.
+  Each word's turn 3.4s so it rests ~1.3s readable. The first Welcome is written too (h2 no longer rises).

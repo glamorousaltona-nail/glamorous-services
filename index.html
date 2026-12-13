@@ -18,14 +18,23 @@
   if (new URLSearchParams(location.search).has("store") || (!seen && !location.hash)) document.documentElement.classList.add("greeting"); })();
 </script>
 <link rel="preload" href="fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-serif-display-latin-300.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* VOICE: warm, plain, unhurried; the receptionist asking "what are you after today?"
    IDEA: the printed price list, with a search box at the top
    COLOUR+TYPE: cream paper, brown ink, Glamorous gold for lines, leaders and selected state only; Onest only
    FONT: Onest, SIL Open Font License 1.1 (fonts/OFL.txt), self-hosted from Fontsource.
    Vietnamese: Be Vietnam Pro (fonts/OFL-BeVietnamPro.txt), as Onest has no Vietnamese accents.
-   Chinese, Japanese, Korean, Hindi: the device's own font drawn for that script. */
+   Chinese, Japanese, Korean, Hindi: the device's own font drawn for that script.
+   GREETING WORD: Noto Serif Display Light, the logo's own typeface (fonts/OFL-NotoSerif.txt, SIL OFL 1.1),
+   with Noto Serif SC, JP, KR and Devanagari Light cut down to the letters of their greeting only. */
 @font-face { font-family: "Onest"; src: url("fonts/onest-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/noto-serif-display-latin-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/noto-serif-display-vietnamese-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/greet-noto-serif-sc-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+4E34,U+5149,U+6B22,U+8FCE; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/greet-noto-serif-jp-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+3046,U+3053,U+305D,U+3088; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/greet-noto-serif-kr-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+C11C,U+C138,U+C5B4,U+C624,U+C694; }
+@font-face { font-family: "Greet Serif"; src: url("fonts/greet-noto-serif-deva-300.woff2") format("woff2"); font-weight: 300; font-display: swap; unicode-range: U+0900-097F,U+200C-200D,U+25CC; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-vietnamese-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-vietnamese-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
 @font-face { font-family: "Be Vietnam Pro"; src: url("fonts/be-vietnam-pro-vietnamese-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
@@ -283,22 +292,24 @@ html.greeting { overflow: hidden; }
 html.greeting .greet { display: grid; position: fixed; inset: 0; z-index: 60; place-items: center; overflow: auto; padding: max(1.5rem, env(safe-area-inset-top)) var(--pad) max(1.5rem, env(safe-area-inset-bottom)); background: var(--bg); cursor: pointer; }
 .greet-in { display: grid; justify-items: center; gap: 0.9rem; width: min(34rem, 100%); text-align: center; }
 .greet-logo { width: 100%; height: auto; fill: var(--gold); overflow: visible; margin-bottom: clamp(0.6rem, 3vh, 1.6rem); }
-.greet h2 { font-size: clamp(2.3rem, 1.5rem + 4vw, 3.6rem); }
-/* "Welcome" in each of the page's languages, one at a time: the words share one grid cell, so the
-   heading never changes size or position as they change */
-.greet-word { display: grid; place-items: center; min-height: 1.5em; line-height: 1.3; }
-.greet-word > span { grid-area: 1 / 1; white-space: nowrap; }
-.greet-word :lang(vi) { font-family: "Be Vietnam Pro", "Onest", sans-serif; }
-.greet-word :lang(zh) { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif; letter-spacing: 0.02em; }
-.greet-word :lang(ja) { font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", sans-serif; letter-spacing: 0.02em; }
-.greet-word :lang(ko) { font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; letter-spacing: 0; }
-.greet-word :lang(hi) { font-family: "Kohinoor Devanagari", "Devanagari Sangam MN", "Nirmala UI", "Noto Sans Devanagari", sans-serif; letter-spacing: 0; }
+/* "Welcome" in each of the page's languages, one at a time, in the logo's own serif. The words share
+   one grid cell, so the heading never changes size or position as they change. */
+.greet h2 { font-size: clamp(2.9rem, 1.7rem + 5.5vw, 5.2rem); }
+.greet-word { display: grid; place-items: center; min-height: 1.5em; line-height: 1.3; font-family: "Greet Serif", "Noto Serif Display", "Songti SC", "Hiragino Mincho ProN", "AppleMyungjo", Georgia, serif; font-weight: 300; letter-spacing: 0.005em; color: var(--ink); }
+.greet-word > span { grid-area: 1 / 1; white-space: nowrap; padding-inline: 0.15em; }
 @media (prefers-reduced-motion: no-preference) {
-  .greet-word > .in { animation: gw-in 900ms var(--ease-out) both; }
-  .greet-word > .out { animation: gw-out 520ms var(--ease-in) forwards; }
+  /* written in: a soft-edged sweep from left to right, the word coming into focus as its letters draw
+     together from wide spacing (the logo's tracking) to normal */
+  .greet-word > .in { -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%); mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+    -webkit-mask-size: 260% 100%; mask-size: 260% 100%;
+    animation: gw-sweep 1250ms cubic-bezier(.45,.05,.3,1) 380ms both, gw-settle 1700ms cubic-bezier(.2,.75,.2,1) 380ms both; }
+  .greet-word > .in.first { animation-delay: 1150ms; }
+  /* the old word leaves first, so the two never sit on top of each other */
+  .greet-word > .out { animation: gw-out 420ms var(--ease-in) forwards; }
 }
-@keyframes gw-in { from { opacity: 0; translate: 0 0.32em; filter: blur(10px); letter-spacing: 0.06em; } }
-@keyframes gw-out { to { opacity: 0; translate: 0 -0.26em; filter: blur(10px); } }
+@keyframes gw-sweep { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@keyframes gw-settle { from { opacity: 0.5; filter: blur(6px); translate: 0 0.1em; letter-spacing: 0.14em; } 65% { filter: blur(0); } to { opacity: 1; filter: blur(0); translate: 0 0; letter-spacing: 0.005em; } }
+@keyframes gw-out { to { opacity: 0; filter: blur(6px); translate: 0 -0.14em; letter-spacing: 0.05em; } }
 .greet p { max-width: 24rem; color: var(--ink-2); font-size: 1.0625rem; }
 .greet .btn { margin-top: 0.6rem; min-height: 3.2rem; padding-inline: 1.5rem 1.25rem; }
 @media (prefers-reduced-motion: no-preference) {
@@ -307,9 +318,8 @@ html.greeting .greet { display: grid; position: fixed; inset: 0; z-index: 60; pl
   .greeting .g-arc-t { animation: g-rise 1000ms var(--ease-out) 550ms backwards; }
   .greeting .g-arc-b { animation: g-drop 1000ms var(--ease-out) 550ms backwards; }
   /* then the words and the way in, 90ms apart */
-  .greeting .greet-in > :not(svg) { animation: rise 640ms var(--ease-out) 1150ms backwards; }
-  .greeting .greet-in > p { animation-delay: 1240ms; }
-  .greeting .greet-in > .btn { animation-delay: 1330ms; }
+  .greeting .greet-in > :is(p, .btn) { animation: rise 640ms var(--ease-out) 1650ms backwards; }
+  .greeting .greet-in > .btn { animation-delay: 1750ms; }
   /* leaving: the words go first, then the cover lifts off the price list */
   .greeting.greet-out .greet-in { animation: g-fade-out 200ms var(--ease-in) forwards; }
   .greeting.greet-out .greet { box-shadow: 0 1px 0 var(--gold); animation: g-lift 620ms cubic-bezier(.65,0,.3,1) 90ms forwards; }
@@ -1016,16 +1026,17 @@ html:lang(ja) :is(h1, h2, h3) { word-break: auto-phrase; }
   const setWord = (i, move) => {
     const box = $("#greet-word"), [, tag, word] = WELCOME[i];
     const el = document.createElement("span"); el.lang = tag; el.textContent = word;
-    if (!move) { box.replaceChildren(el); return; }
-    [...box.children].forEach((old) => { old.className = "out"; setTimeout(() => old.remove(), 600); });
+    if (!move) { el.className = "in first"; box.replaceChildren(el); return; }
+    [...box.children].forEach((old) => { old.className = "out"; setTimeout(() => old.remove(), 500); });
     el.className = "in"; box.appendChild(el);
   };
-  const nextWord = () => { wordAt = (wordAt + 1) % WELCOME.length; setWord(wordAt, true); wordTimer = setTimeout(nextWord, 2600); };
+  const nextWord = () => { wordAt = (wordAt + 1) % WELCOME.length; setWord(wordAt, true); wordTimer = setTimeout(nextWord, 3400); };
   function startWords(code) {
     clearTimeout(wordTimer);
     wordAt = Math.max(0, WELCOME.findIndex((w) => w[0] === code));
+    WELCOME.forEach((w) => document.fonts?.load('300 48px "Greet Serif"', w[2]));   // fetch each script's letters before its turn
     setWord(wordAt, false);
-    if (smooth()) wordTimer = setTimeout(nextWord, 3600);   // after the greeting's own entrance has settled
+    if (smooth()) wordTimer = setTimeout(nextWord, 4200);   // after the greeting's own entrance has settled
   }
   function showGreeting(code = lang) {
     startWords(code);
