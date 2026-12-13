@@ -6,7 +6,7 @@
   chip, dot labels, sticky header pattern, mobile menu). Rebuilt for a service catalogue.
 - Library components used: none from components/ (no effects needed; contract says calm).
 - Logo: the site's logo.svg used live text in Noto Serif Display, which is not installed on
-  most devices. Rebuilt with outlined glyphs (img/logo.svg) and a wide lockup (img/logo-wide.svg).
+  most devices. Rebuilt with outlined glyphs (img/logo.svg), used in the greeting and the header.
 - Photos: all from the salon's own website and Zenoti booking page. Gallery photos are 174px
   originals, upscaled 2x with Lanczos.
 - Waxing has no photos, so each card shows a body-area diagram that highlights what is waxed.

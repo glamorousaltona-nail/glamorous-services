@@ -1,5 +1,5 @@
 /* 한국어 (Korean). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "깔끔하고 자연스럽게", hint: "컬러 없음" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty, 맨 위로",
   language: "언어",
   menuH: "서비스와 가격",
-  greetH: "어서 오세요", greetP: "네일과 뷰티 서비스 전체를 가격과 함께 보실 수 있어요.", greetGo: "서비스와 가격 보기",
+  greetH: "어서 오세요", greetP: "모든 서비스를 가격과 함께 보거나, BIAB, SNS, 소프트 젤, 아크릴 중에서 고르는 걸 도와드릴게요.", greetGo: "서비스와 가격 보기",
+  greetHelp: "고르는 걸 도와주세요", helpBtn: "나에게 맞는 네일은?",
+  guideH: "나에게 맞는 네일은?", guideP: "BIAB, SNS, 소프트 젤, 아크릴 모두 손톱을 튼튼하게 하고 몇 주 동안 유지돼요. 차이는 이래요.", guideQ: "가장 중요한 건 무엇인가요?", gBest: "가장 잘 맞아요",
+  gFeel: "느낌", gLength: "길이", gLasts: "유지", gSet: "새로 하기", gNext: "다음번", gRefill: "리필", gRedo: "제거 + 새로 하기",
+  gSee: "{name} 가격 보기", gSeeShort: "가격 보기", gLink: "BIAB, SNS, 소프트 젤, 아크릴 비교하기", gColourQ: "자연 손톱에 컬러만 원하시나요?", gColourBtn: "매니큐어 보기",
   searchLabel: "서비스 검색", searchPh: "예: 젤, 페디큐어, 눈썹", clear: "지우기",
   found1: "서비스 1개를 찾았어요", foundN: "서비스 {n}개를 찾았어요",
   emptyA: "‘{q}’에 맞는 서비스가 없어요. 다른 단어로 찾아보시거나", emptyB: "전체 서비스 보기",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "새 SNS 세트와 함께",
   "Classic chrome": "클래식 크롬",
   "Coloured chrome": "컬러 크롬"
+},
+guide: {
+  "biab": { pick: "더 튼튼하게, 자연스럽게", what: "자연 손톱 위에 빌더 젤", feel: "내 손톱처럼 자연스러워요", length: "내 손톱 길이, 또는 팁으로 연장", lasts: "3~4주, 이후 리필" },
+  "sns": { pick: "튼튼하고 UV 램프 없이", what: "딥 파우더 컬러, UV 램프 없이", feel: "튼튼하고 가벼워요", length: "내 손톱 길이, 또는 연장", lasts: "3~4주" },
+  "gel-x": { pick: "길지만 가벼운 손톱", what: "모양이 잡힌 소프트 젤 팁", feel: "아크릴보다 가볍고 유연해요", length: "항상 길이가 늘어나요", lasts: "3~4주" },
+  "acrylic": { pick: "길고, 최대한 튼튼하게", what: "팁이나 자연 손톱 위에 아크릴", feel: "가장 튼튼한 선택", length: "어떤 길이와 모양이든, 연장 없이도", lasts: "2~3주, 이후 리필" }
 },
 svc: {
   "manicure": ["매니큐어"],

@@ -1,5 +1,5 @@
 /* 中文（简体） (Simplified Chinese). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "干净自然", hint: "不涂甲油" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty，返回页首",
   language: "语言",
   menuH: "服务与价格",
-  greetH: "欢迎光临", greetP: "在这里查看我们所有的美甲和美容服务及价格。", greetGo: "查看服务与价格",
+  greetH: "欢迎光临", greetP: "查看所有服务及价格，或让我们帮您在 BIAB、SNS、软凝胶和水晶甲之间做选择。", greetGo: "查看服务与价格",
+  greetHelp: "帮我选择", helpBtn: "哪种指甲适合我？",
+  guideH: "哪种指甲适合您？", guideP: "BIAB、SNS、软凝胶和水晶甲都能让指甲坚固，并保持数周。以下是它们的区别。", guideQ: "您最看重什么？", gBest: "最适合您",
+  gFeel: "感觉", gLength: "长度", gLasts: "保持", gSet: "新做一套", gNext: "下次", gRefill: "补甲", gRedo: "卸除 + 新做一套",
+  gSee: "查看{name}价格", gSeeShort: "查看价格", gLink: "比较 BIAB、SNS、软凝胶和水晶甲", gColourQ: "只想在真甲上涂颜色？", gColourBtn: "查看修手服务",
   searchLabel: "搜索服务", searchPh: "例如：凝胶、修脚甲、眉毛", clear: "清除",
   found1: "找到 1 项服务", foundN: "找到 {n} 项服务",
   emptyA: "没有与“{q}”相符的服务。换个词试试，或者", emptyB: "查看全部服务",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "卸除后做一套新的 SNS",
   "Classic chrome": "经典镜面",
   "Coloured chrome": "彩色镜面"
+},
+guide: {
+  "biab": { pick: "更坚固，看起来自然", what: "在真甲上做加固凝胶", feel: "自然，像自己的指甲", length: "真甲长度，或加甲片延长", lasts: "3 到 4 周，之后补甲" },
+  "sns": { pick: "耐用，不用 UV 灯", what: "浸粉上色，不用 UV 灯", feel: "耐用又轻盈", length: "真甲长度，或做延长", lasts: "3 到 4 周" },
+  "gel-x": { pick: "长指甲，戴着轻盈", what: "预先做好形状的软凝胶甲片", feel: "比水晶甲更轻、更有弹性", length: "一定会增加长度", lasts: "3 到 4 周" },
+  "acrylic": { pick: "长指甲，越坚固越好", what: "在甲片或真甲上做水晶甲", feel: "最坚固的选择", length: "任何长度和形状，也可不延长", lasts: "2 到 3 周，之后补甲" }
 },
 svc: {
   "manicure": ["修手甲"],

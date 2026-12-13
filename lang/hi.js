@@ -1,5 +1,5 @@
 /* हिन्दी (Hindi). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "साफ़ और नेचुरल", hint: "बिना पॉलिश" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty, ऊपर वापस जाएँ",
   language: "भाषा",
   menuH: "सेवाएँ और क़ीमतें",
-  greetH: "स्वागत है", greetP: "हमारी सभी नेल और ब्यूटी सेवाएँ, उनकी क़ीमतों के साथ, यहाँ देखें।", greetGo: "सेवाएँ और क़ीमतें देखें",
+  greetH: "स्वागत है", greetP: "हर सेवा उसकी क़ीमत के साथ देखें, या BIAB, SNS, सॉफ़्ट जेल और ऐक्रेलिक में से चुनने में हमारी मदद लें।", greetGo: "सेवाएँ और क़ीमतें देखें",
+  greetHelp: "चुनने में मदद करें", helpBtn: "कौन-से नाखून मुझ पर जँचेंगे?",
+  guideH: "कौन-से नाखून आप पर जँचेंगे?", guideP: "BIAB, SNS, सॉफ़्ट जेल और ऐक्रेलिक, सभी नाखूनों को मज़बूत बनाते हैं और हफ़्तों चलते हैं। इनमें फ़र्क़ यह है।", guideQ: "आपके लिए सबसे ज़रूरी क्या है?", gBest: "आपके लिए सबसे अच्छा",
+  gFeel: "एहसास", gLength: "लंबाई", gLasts: "चलता है", gSet: "नया सेट", gNext: "अगली बार", gRefill: "रीफ़िल", gRedo: "हटाना + नया सेट",
+  gSee: "{name} की क़ीमतें देखें", gSeeShort: "क़ीमतें देखें", gLink: "BIAB, SNS, सॉफ़्ट जेल और ऐक्रेलिक की तुलना करें", gColourQ: "बस अपने नाखूनों पर रंग चाहिए?", gColourBtn: "मैनीक्योर देखें",
   searchLabel: "सेवा खोजें", searchPh: "जैसे: जेल, पेडीक्योर, आइब्रो", clear: "साफ़ करें",
   found1: "1 सेवा मिली", foundN: "{n} सेवाएँ मिलीं",
   emptyA: "“{q}” से मेल खाती कोई सेवा नहीं मिली। कोई और शब्द आज़माएँ, या", emptyB: "सारी सेवाएँ देखें",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "SNS के नए सेट के साथ",
   "Classic chrome": "क्लासिक क्रोम",
   "Coloured chrome": "रंगीन क्रोम"
+},
+guide: {
+  "biab": { pick: "मज़बूत नाखून, नेचुरल लुक", what: "आपके अपने नाखूनों पर बिल्डर जेल", feel: "नेचुरल, आपके अपने नाखूनों जैसा", length: "आपकी अपनी लंबाई, या टिप्स से ज़्यादा", lasts: "3 से 4 हफ़्ते, फिर रीफ़िल" },
+  "sns": { pick: "टिकाऊ, UV लैंप नहीं", what: "डिप पाउडर रंग, UV लैंप नहीं", feel: "टिकाऊ और हल्का", length: "आपकी अपनी लंबाई, या एक्सटेंशन", lasts: "3 से 4 हफ़्ते" },
+  "gel-x": { pick: "लंबे नाखून जो हल्के लगें", what: "पहले से आकार वाली सॉफ़्ट जेल टिप्स", feel: "ऐक्रेलिक से हल्का और लचीला", length: "हमेशा लंबाई जोड़ता है", lasts: "3 से 4 हफ़्ते" },
+  "acrylic": { pick: "लंबे नाखून, जितने हो सके मज़बूत", what: "टिप्स या आपके नाखूनों पर ऐक्रेलिक", feel: "सबसे मज़बूत विकल्प", length: "कोई भी लंबाई और आकार, या बिना लंबाई", lasts: "2 से 3 हफ़्ते, फिर रीफ़िल" }
 },
 svc: {
   "manicure": ["मैनीक्योर"],

@@ -1,5 +1,5 @@
 /* Español (Spanish). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "Limpias y naturales", hint: "Sin esmalte" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty, volver arriba",
   language: "Idioma",
   menuH: "Servicios y precios",
-  greetH: "Te damos la bienvenida", greetP: "Mira todos nuestros servicios de uñas y belleza, con sus precios.", greetGo: "Ver servicios y precios",
+  greetH: "Te damos la bienvenida", greetP: "Mira todos los servicios con sus precios, o deja que te ayudemos a elegir entre BIAB, SNS, soft gel y acrílico.", greetGo: "Ver servicios y precios",
+  greetHelp: "Ayúdame a elegir", helpBtn: "¿Qué uñas me van mejor?",
+  guideH: "¿Qué uñas te van mejor?", guideP: "BIAB, SNS, soft gel y acrílico dejan las uñas fuertes y duran semanas. Así se diferencian.", guideQ: "¿Qué es lo más importante para ti?", gBest: "La que más te conviene",
+  gFeel: "Sensación", gLength: "Largo", gLasts: "Dura", gSet: "Juego nuevo", gNext: "La próxima vez", gRefill: "Relleno", gRedo: "Retirada + juego nuevo",
+  gSee: "Ver precios de {name}", gSeeShort: "Ver precios", gLink: "Compara BIAB, SNS, soft gel y acrílico", gColourQ: "¿Solo quieres color en tus uñas naturales?", gColourBtn: "Ver la manicura",
   searchLabel: "Buscar un servicio", searchPh: "Por ejemplo: gel, pedicura, cejas", clear: "Borrar",
   found1: "1 servicio encontrado", foundN: "{n} servicios encontrados",
   emptyA: "Ningún servicio coincide con “{q}”. Prueba otra palabra o", emptyB: "ve todos los servicios",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "Con un juego nuevo de SNS",
   "Classic chrome": "Cromado clásico",
   "Coloured chrome": "Cromado de color"
+},
+guide: {
+  "biab": { pick: "Uñas más fuertes, aspecto natural", what: "Gel constructor sobre tus uñas", feel: "Natural, como tus uñas", length: "Tu largo, o tips para más", lasts: "3 a 4 semanas, luego relleno" },
+  "sns": { pick: "Resistente, sin lámpara UV", what: "Color en polvo de inmersión, sin lámpara UV", feel: "Resistente y ligero", length: "Tu largo, o extensiones", lasts: "3 a 4 semanas" },
+  "gel-x": { pick: "Uñas largas y ligeras", what: "Tips de gel blando ya moldeados", feel: "Más ligero y flexible que el acrílico", length: "Siempre añade largo", lasts: "3 a 4 semanas" },
+  "acrylic": { pick: "Uñas largas, lo más fuertes posible", what: "Acrílico sobre tips o tus uñas", feel: "La opción más fuerte", length: "Cualquier largo y forma, o ninguno", lasts: "2 a 3 semanas, luego relleno" }
 },
 svc: {
   "manicure": ["Manicura"],

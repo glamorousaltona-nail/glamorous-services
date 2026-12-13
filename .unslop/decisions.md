@@ -4,7 +4,7 @@
 - Size: M (one page app). Team run solo by the creative director, role files read in turn
   (no subagents spawned: the user did not ask for them).
 - Driver: frontend-web-design -> unslop, installed at .claude/skills/unslop from
-  kylev202/uiux-skills @ b169df4 (without evals/).
+  kylev202/uiux-skills @ b169df4 (without evals/); updated to @ 84cde06 in v8.
 - Starting point: templates/website-library/10-marlo-salon (system: tokens, pill buttons with
   arrow chip, dot labels, glass on photos, dark bands). Layout rebuilt for a service catalogue.
 - Brand wins: Glamorous gold #A07A56, cream #F5F0EB, brown #59422D, the existing logo.
@@ -147,3 +147,33 @@
   the wordmark's spacing) settle. Frame-stepped with paused animations: the first version overlapped old
   and new words for ~300ms (muddled); now the old word leaves first (420ms) and the new starts at 380ms.
   Each word's turn 3.4s so it rests ~1.3s readable. The first Welcome is written too (h2 no longer rises).
+
+## v8 (Dec 2026): Help me choose, the owner's logo in the header, the Dec 12 skill update
+- Owner: "lots of customers don't know BIAB, acrylic, soft gel and SNS and what is different: include the
+  help choosing service option in the greeting screen next to view all services; change the logo in the
+  service screen to the attached; the ui ux repo got updated yesterday, use that to optimise the UI/UX".
+  Mode: component + polish, size M, solo (no subagents requested).
+- Skill update synced (kylev202/uiux-skills 177156c, 84cde06): Instagram study, "Screens built around one
+  question", SLOP-L08/L09/K06/K07/W09, PER-SELECTIVE, LAW-PARKINSON, screen-question test in the rubric.
+- Contract change, by the owner: one helper is back, scoped to the four nail systems only (the old
+  nine-way CHOOSER stays unused). Direction 2 ("comparison table") was rejected in v2 as the frame of the
+  page; here it is the right tool for one question, so it lives in a sheet, not on the page.
+- Help me choose (#dlg-guide). The screen's question: "Which nails suit me?" One question on the screen,
+  "What matters most to you?", with its four answers as buttons (K07: no dropdowns); the answer is the card
+  that lights up with "Suits you best" (on a phone it moves up under the question). Four cards with label |
+  value rows (K06: no tile grid), lined up across the cards with subgrid on a sideways iPad, 2 x 2 upright,
+  stacked on phones. Money in the unit people decide on (W09): "New set" is the lowest new-set price, not the
+  category's refill "from"; "Next time" is the whole amount (refill, or removal + new set added up). All
+  words come from the menu's own bullets and the old chooser; prices are worked out from services.js.
+  A quiet last row for "only want colour" (the gel manicure; opens its sheet with Gel colour picked).
+  Opened from the greeting (second button), beside the search box and under BIAB, SNS, Soft gel and Acrylic.
+- Fit: whole sheet without scrolling on the iPad Air sideways at 820 and Safari 725 (English, Hindi,
+  Korean; Vietnamese scrolls 14px of bottom padding in Safari). Photos shrink on short screens.
+- Logo: the attached file is the same drawing as img/logo.svg, with its wordmark as live text in Noto
+  Serif Display (not on devices), so the outlined img/logo.svg is used. It is tall (the G behind the name),
+  so it is 104px high on tablets (92 desktop, 60-66 phones) to keep the name readable. img/logo-wide.svg removed.
+- Screen-question test on every screen: greeting, list and service sheet pass. Two fixes from the checkout rule
+  ("total on the button, pinned above it"): the service sheet's Add button shows the running total of the
+  picked version and extras ("Add to my choices · $60"); the My choices total stays pinned in view while a long
+  list scrolls. Kept: the language select (K07 keep-when: rarely changed, 8 options).
+- Lint: 4 findings, all false positives (h1 balance comes from the shared h1-h3 rule; prices have tabular figures).

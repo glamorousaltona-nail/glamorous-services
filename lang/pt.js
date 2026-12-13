@@ -1,5 +1,5 @@
 /* Português (Portuguese, Brazil). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "Limpa e natural", hint: "Sem esmalte" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty, voltar ao topo",
   language: "Idioma",
   menuH: "Serviços e preços",
-  greetH: "Boas-vindas", greetP: "Veja todos os nossos serviços de unhas e beleza, com os preços.", greetGo: "Ver serviços e preços",
+  greetH: "Boas-vindas", greetP: "Veja todos os serviços com os preços, ou deixe a gente ajudar você a escolher entre BIAB, SNS, soft gel e acrílico.", greetGo: "Ver serviços e preços",
+  greetHelp: "Me ajude a escolher", helpBtn: "Quais unhas combinam comigo?",
+  guideH: "Quais unhas combinam com você?", guideP: "BIAB, SNS, soft gel e acrílico deixam as unhas fortes e duram semanas. Veja a diferença.", guideQ: "O que é mais importante para você?", gBest: "Combina mais com você",
+  gFeel: "Sensação", gLength: "Comprimento", gLasts: "Dura", gSet: "Conjunto novo", gNext: "Na próxima", gRefill: "Manutenção", gRedo: "Remoção + conjunto novo",
+  gSee: "Ver preços de {name}", gSeeShort: "Ver preços", gLink: "Compare BIAB, SNS, soft gel e acrílico", gColourQ: "Só quer cor nas unhas naturais?", gColourBtn: "Ver a manicure",
   searchLabel: "Buscar um serviço", searchPh: "Por exemplo: gel, pedicure, sobrancelha", clear: "Limpar",
   found1: "1 serviço encontrado", foundN: "{n} serviços encontrados",
   emptyA: "Nenhum serviço corresponde a “{q}”. Tente outra palavra ou", emptyB: "veja todos os serviços",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "Com um conjunto novo de SNS",
   "Classic chrome": "Cromado clássico",
   "Coloured chrome": "Cromado colorido"
+},
+guide: {
+  "biab": { pick: "Unhas mais fortes, visual natural", what: "Gel construtor sobre suas unhas", feel: "Natural, como suas unhas", length: "Seu comprimento, ou tips para mais", lasts: "3 a 4 semanas, depois manutenção" },
+  "sns": { pick: "Resistente, sem lâmpada UV", what: "Cor em pó de imersão, sem lâmpada UV", feel: "Resistente e leve", length: "Seu comprimento, ou alongamento", lasts: "3 a 4 semanas" },
+  "gel-x": { pick: "Unhas longas e leves", what: "Tips de gel macio já modelados", feel: "Mais leve e flexível que o acrílico", length: "Sempre dá comprimento", lasts: "3 a 4 semanas" },
+  "acrylic": { pick: "Unhas longas, o mais fortes possível", what: "Acrílico sobre tips ou suas unhas", feel: "A opção mais resistente", length: "Qualquer comprimento e formato, ou nenhum", lasts: "2 a 3 semanas, depois manutenção" }
 },
 svc: {
   "manicure": ["Manicure"],

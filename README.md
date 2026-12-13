@@ -4,12 +4,22 @@ A simple, large-print service and price list for customers in the salon (on an i
 It opens on a short greeting: the Glamorous logo draws itself in, then "Welcome", in the
 logo's own serif (Noto Serif Display Light), writes itself in and changes gently through all eight languages (Xin chào, 欢迎光临, 어서 오세요, ...), starting with the
 customer's own, with a
-"See services and prices" button (a tap anywhere also works). The greeting shows once per visit,
+"See services and prices" button (a tap anywhere also works) and a "Help me choose" button beside it. The greeting shows once per visit,
 in the customer's language, and comes back after 2 minutes without a touch (search and choices are kept), then lifts away to "Services and prices", with a search box: type a word such as "gel" or
 "brows" and only the matching services stay on the page. Below that is every service and price,
 grouped by type, each with short bullet points of what you get. Tap a service to see it in full:
 a bigger photo, the price, the time and every bullet point, with a button to add it. There is no booking, calling or salon information on the page. Customers can
 add services to "My choices" and show the list to the team at the counter.
+
+## Help me choose
+Many customers do not know the difference between BIAB, SNS, soft gel / Gel-X and acrylic.
+"Help me choose" (on the greeting, beside the search box, and under each of those four types in
+the list) shows the four side by side: what each one is, how it feels, the length, how long it
+lasts, the price of a new set and what you pay next time (a refill, or a removal and a new set).
+One question, "What matters most to you?", lights up the one that suits best. A last line points
+people who only want colour on their own nails to the gel manicure. The words are in `GUIDE` in
+`services.js` (translations in `guide:` in each `lang/` file); every price is worked out from the
+menu, so a price change in `services.js` shows here too.
 
 ## Languages
 The globe button at the top switches the whole page between English, Vietnamese, Chinese

@@ -1,5 +1,5 @@
 /* 日本語 (Japanese). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "すっきりナチュラル", hint: "カラーなし" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty、ページの先頭へ",
   language: "言語",
   menuH: "メニューと料金",
-  greetH: "ようこそ", greetP: "ネイルとビューティーの全メニューを、料金と一緒にご覧いただけます。", greetGo: "メニューと料金を見る",
+  greetH: "ようこそ", greetP: "全メニューを料金と一緒に見る、または BIAB・SNS・ソフトジェル・アクリルから選ぶお手伝いをします。", greetGo: "メニューと料金を見る",
+  greetHelp: "選ぶのを手伝って", helpBtn: "私に合うネイルは？",
+  guideH: "あなたに合うネイルは？", guideP: "BIAB・SNS・ソフトジェル・アクリルは、どれも爪を丈夫にして数週間持ちます。違いはこちらです。", guideQ: "いちばん大事なことは？", gBest: "いちばんおすすめ",
+  gFeel: "つけ心地", gLength: "長さ", gLasts: "持ち", gSet: "新しく付ける", gNext: "次回", gRefill: "リフィル", gRedo: "オフ + 付け直し",
+  gSee: "{name}の料金を見る", gSeeShort: "料金を見る", gLink: "BIAB・SNS・ソフトジェル・アクリルを比べる", gColourQ: "自爪にカラーだけ塗りたい方は", gColourBtn: "マニキュアを見る",
   searchLabel: "メニューを探す", searchPh: "例：ジェル、ペディキュア、眉", clear: "クリア",
   found1: "1 件見つかりました", foundN: "{n} 件見つかりました",
   emptyA: "「{q}」に合うメニューはありません。別の言葉で探すか、", emptyB: "すべてのメニューを見る",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "新しい SNS のセット付き",
   "Classic chrome": "クラシック ミラー",
   "Coloured chrome": "カラー ミラー"
+},
+guide: {
+  "biab": { pick: "丈夫に、自然な見た目で", what: "自爪の上にビルダージェル", feel: "自爪のように自然", length: "自爪の長さ、またはチップで長く", lasts: "3〜4 週間、その後リフィル" },
+  "sns": { pick: "丈夫で、UV ライト不要", what: "ディップパウダーのカラー、UV ライト不要", feel: "丈夫で軽い", length: "自爪の長さ、または長さ出し", lasts: "3〜4 週間" },
+  "gel-x": { pick: "長くて軽い爪", what: "形の整ったソフトジェルチップ", feel: "アクリルより軽くしなやか", length: "必ず長さが出る", lasts: "3〜4 週間" },
+  "acrylic": { pick: "長く、できるだけ丈夫に", what: "チップか自爪の上にアクリル", feel: "いちばん丈夫", length: "どんな長さ・形でも、長さ出しなしも可", lasts: "2〜3 週間、その後リフィル" }
 },
 svc: {
   "manicure": ["マニキュア"],

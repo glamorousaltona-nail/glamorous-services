@@ -326,6 +326,40 @@ window.CATEGORIES = [
 ];
 
 /* =====================================================================
+   HELP ME CHOOSE: BIAB, SNS, soft gel and acrylic side by side.
+   Opened from the greeting ("Help me choose"), beside the search box and
+   under each of these four types in the price list.
+     cat:    the type of service (id: in CATEGORIES above)
+     pick:   the answer button for "What matters most to you?"
+     what / feel / length / lasts:  one short line each
+     set:    the services for a new set; the page shows the lowest price
+     next:   what you pay next time: a refill, or a removal with a new set
+             (the prices of these services are added up)
+   The prices are worked out from the menu above, so they are never out of date.
+   Translations are in lang/*.js under guide:, by the cat id.
+   ===================================================================== */
+window.GUIDE = [
+  { cat: "biab", pick: "Stronger nails, natural look",
+    what: "Builder gel over your own nails", feel: "Natural, like your own nails",
+    length: "Your own length, or tips for extra", lasts: "3 to 4 weeks, then a refill",
+    set: ["biab-manicure", "biab-extension"], next: { kind: "refill", ids: ["biab-refill"] } },
+  { cat: "sns", pick: "Hard-wearing, no UV lamp",
+    what: "Dip powder colour, no UV lamp", feel: "Hard-wearing and light",
+    length: "Your own length, or extensions", lasts: "3 to 4 weeks",
+    set: ["sns-overlay", "sns-extensions"], next: { kind: "redo", ids: ["sns-removal-new"] } },
+  { cat: "gel-x", pick: "Long nails that feel light",
+    what: "Ready-shaped soft gel tips", feel: "Lighter and more flexible than acrylic",
+    length: "Always adds length", lasts: "3 to 4 weeks",
+    set: ["gelx-full-set"], next: { kind: "redo", ids: ["gelx-full-set", "gelx-removal-redone"] } },
+  { cat: "acrylic", pick: "Long nails, as strong as possible",
+    what: "Acrylic over tips or your own nails", feel: "The strongest option",
+    length: "Any length and shape, or none", lasts: "2 to 3 weeks, then a refill",
+    set: ["acrylic-overlay", "acrylic-full-set", "acrylic-ombre-full"], next: { kind: "refill", ids: ["acrylic-refill"] } }
+];
+/* the quiet line under the four: for people who only want colour on their own nails */
+window.GUIDE_COLOUR = "gel-manicure";
+
+/* =====================================================================
    THE CHOOSER: not shown on the page at the moment (the owner asked for a
    plain price list with a search box). Kept so it can come back.
    Each answer can ask one more question (ask + options). Each option shows:

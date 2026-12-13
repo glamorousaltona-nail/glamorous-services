@@ -1,5 +1,5 @@
 /* Tiếng Việt (Vietnamese). English is in services.js and index.html; anything missing here shows in English.
-   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name].
+   time: appointment times, by the English text in services.js. bul: bullet points (gets: and points: in services.js), by their English text. svc: service id -> [name]. guide: the Help me choose cards, by type id.
    chooser (not on the page at the moment, kept with the CHOOSER in services.js): question id, and "question id:service id" for each answer. */
 (() => {
 const clean = { label: "Sạch và tự nhiên", hint: "Không sơn" };
@@ -14,7 +14,11 @@ ui: {
   logo: "Glamorous Nails & Beauty, về đầu trang",
   language: "Ngôn ngữ",
   menuH: "Dịch vụ và bảng giá",
-  greetH: "Xin chào", greetP: "Xem tất cả dịch vụ làm móng và làm đẹp của chúng tôi, kèm giá.", greetGo: "Xem dịch vụ và bảng giá",
+  greetH: "Xin chào", greetP: "Xem tất cả dịch vụ kèm giá, hoặc để chúng tôi giúp bạn chọn giữa BIAB, SNS, soft gel và acrylic.", greetGo: "Xem dịch vụ và bảng giá",
+  greetHelp: "Giúp tôi chọn", helpBtn: "Loại móng nào hợp với tôi?",
+  guideH: "Loại móng nào hợp với bạn?", guideP: "BIAB, SNS, soft gel và acrylic đều cho bộ móng chắc, giữ được nhiều tuần. Đây là điểm khác nhau.", guideQ: "Điều gì quan trọng nhất với bạn?", gBest: "Hợp với bạn nhất",
+  gFeel: "Cảm giác", gLength: "Độ dài", gLasts: "Giữ được", gSet: "Bộ mới", gNext: "Lần sau", gRefill: "Dặm", gRedo: "Tháo + làm bộ mới",
+  gSee: "Xem giá {name}", gSeeShort: "Xem giá", gLink: "So sánh BIAB, SNS, soft gel và acrylic", gColourQ: "Chỉ muốn sơn màu trên móng thật?", gColourBtn: "Xem dịch vụ manicure",
   searchLabel: "Tìm dịch vụ", searchPh: "Ví dụ: gel, pedicure, lông mày", clear: "Xóa",
   found1: "Tìm thấy 1 dịch vụ", foundN: "Tìm thấy {n} dịch vụ",
   emptyA: "Không có dịch vụ nào khớp với “{q}”. Hãy thử từ khác, hoặc", emptyB: "xem tất cả dịch vụ",
@@ -180,6 +184,12 @@ bul: {
   "With a new set of SNS": "Kèm bộ SNS mới",
   "Classic chrome": "Tráng gương cổ điển",
   "Coloured chrome": "Tráng gương màu"
+},
+guide: {
+  "biab": { pick: "Móng chắc hơn, trông tự nhiên", what: "Gel builder phủ lên móng thật", feel: "Tự nhiên như móng thật", length: "Độ dài móng thật, hoặc nối thêm", lasts: "3 đến 4 tuần, sau đó dặm" },
+  "sns": { pick: "Bền, không dùng đèn UV", what: "Màu bột nhúng, không dùng đèn UV", feel: "Bền và nhẹ", length: "Độ dài móng thật, hoặc nối thêm", lasts: "3 đến 4 tuần" },
+  "gel-x": { pick: "Móng dài mà vẫn nhẹ", what: "Móng úp soft gel có sẵn dáng", feel: "Nhẹ và mềm dẻo hơn acrylic", length: "Luôn thêm độ dài", lasts: "3 đến 4 tuần" },
+  "acrylic": { pick: "Móng dài, chắc nhất có thể", what: "Acrylic đắp trên móng nối hoặc móng thật", feel: "Lựa chọn chắc nhất", length: "Mọi độ dài và dáng, hoặc không nối", lasts: "2 đến 3 tuần, sau đó dặm" }
 },
 svc: {
   "manicure": ["Làm móng tay"],
